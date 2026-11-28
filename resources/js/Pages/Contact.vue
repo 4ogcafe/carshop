@@ -124,8 +124,11 @@
               <div class="text-xs text-gray-500 mt-2 font-medium">{{ locale === 'ja' ? '月〜土 9:00–18:00　日・祝定休' : 'Mon–Sat 9:00–18:00 · Closed Sun & holidays' }}</div>
             </div>
             <a :href="mapsLink" target="_blank" rel="noopener noreferrer"
-              class="shrink-0 text-xs font-black text-blue-700 hover:text-blue-900">
-              {{ locale === 'ja' ? '経路' : 'Route' }}
+              class="shrink-0 inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-black px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 11l18-8-8 18-2-8-8-2z" />
+              </svg>
+              {{ locale === 'ja' ? '経路を見る' : 'Get directions' }}
             </a>
           </div>
         </div>

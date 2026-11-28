@@ -98,7 +98,7 @@
               <div class="text-3xl font-black leading-none">¥{{ car.price.toLocaleString() }}</div>
               <div class="text-blue-300 text-xs mt-1">{{ locale === 'ja' ? '※ 消費税込・別途諸費用' : '* incl. tax, excl. fees' }}</div>
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div v-if="$page.props.phone || $page.props.line_id" class="grid gap-2" :class="$page.props.phone && $page.props.line_id ? 'grid-cols-2' : 'grid-cols-1'">
               <a v-if="$page.props.phone" :href="`tel:${$page.props.phone}`"
                 class="flex flex-col items-center justify-center gap-1 bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl text-center transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -204,7 +204,7 @@
           </div>
 
           <!-- Quick contacts -->
-          <div class="grid grid-cols-2 gap-2">
+          <div v-if="$page.props.phone || $page.props.line_id" class="grid gap-2" :class="$page.props.phone && $page.props.line_id ? 'grid-cols-2' : 'grid-cols-1'">
             <a v-if="$page.props.phone" :href="`tel:${$page.props.phone}`"
               class="flex flex-col items-center justify-center gap-1 bg-gray-900 hover:bg-gray-800 text-white py-4 rounded-xl text-center transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -234,14 +234,6 @@
             </div>
             <div v-show="formOpen">
               <form @submit.prevent="submitInquiry" class="p-4 space-y-3">
-                <a v-if="$page.props.phone" :href="`tel:${$page.props.phone}`"
-                  class="flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 rounded-lg text-sm transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  {{ locale === 'ja' ? '今すぐ電話する' : 'Call now' }}
-                  <span class="font-semibold text-gray-300">{{ $page.props.phone }}</span>
-                </a>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
                     <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">{{ locale === 'ja' ? 'お名前 *' : 'Name *' }}</label>
