@@ -4,7 +4,7 @@
       <div class="relative bg-gray-100 shrink-0 overflow-hidden sm:w-48" style="aspect-ratio: 4/3">
         <img
           v-if="car.photos && car.photos.length"
-          :src="`/storage/${car.photos[0]}`"
+          :src="mediaUrl(car.photos[0])"
           :alt="`${car.make} ${car.model}`"
           class="w-full h-full object-cover"
         />
@@ -108,6 +108,7 @@ import { ref, computed } from 'vue'
 import { Link } from '@inertiajs/vue3'
 import SoldWatermark from '@/Components/SoldWatermark.vue'
 import { makeLabel } from '@/labels'
+import { mediaUrl } from '@/media'
 
 const props = defineProps({
   car:    { type: Object, required: true },

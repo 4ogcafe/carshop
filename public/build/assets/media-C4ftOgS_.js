@@ -1,0 +1,1 @@
+function e(e){return e?/^(https?:)?\/\//i.test(e)||e.startsWith(`/`)?e:`/media/${String(e).replace(/^\/+/,``)}`:``}export{e as t};

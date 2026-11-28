@@ -17,7 +17,7 @@
         <Link v-for="post in posts" :key="post.slug" :href="`/${locale}/blog/${post.slug}`"
           class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:border-blue-300 hover:shadow-md transition-all">
           <div class="bg-gray-100 aspect-[16/9]">
-            <img v-if="post.cover" :src="`/storage/${post.cover}`" :alt="post.title" class="w-full h-full object-cover" />
+            <img v-if="post.cover" :src="mediaUrl(post.cover)" :alt="post.title" class="w-full h-full object-cover" />
             <div v-else class="w-full h-full flex items-center justify-center text-xs font-black tracking-[0.2em] text-gray-400">BAKURI</div>
           </div>
           <div class="p-5">
@@ -38,6 +38,7 @@
 import { computed } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
+import { mediaUrl } from '@/media'
 
 defineProps({
   posts: { type: Array, default: () => [] },

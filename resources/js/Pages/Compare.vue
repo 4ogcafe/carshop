@@ -54,7 +54,7 @@
               <td v-for="car in cars" :key="car.id" class="p-3 border border-gray-200 bg-white">
                 <Link :href="`/${locale}/cars/${car.id}`" class="relative block h-28 rounded-lg overflow-hidden">
                   <img v-if="car.photos && car.photos.length"
-                    :src="`/storage/${car.photos[0]}`" :alt="`${car.make} ${car.model}`"
+                    :src="mediaUrl(car.photos[0])" :alt="`${car.make} ${car.model}`"
                     class="w-full h-28 object-cover" />
                   <div v-else class="w-full h-28 bg-gray-100 flex items-center justify-center text-gray-300 text-xs">
                     {{ locale === 'ja' ? '写真なし' : 'No photo' }}
@@ -182,6 +182,7 @@ import { Link, usePage, router } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import SoldWatermark from '@/Components/SoldWatermark.vue'
 import { makeLabel } from '@/labels'
+import { mediaUrl } from '@/media'
 
 const page   = usePage()
 const locale = computed(() => page.props.locale ?? 'ja')

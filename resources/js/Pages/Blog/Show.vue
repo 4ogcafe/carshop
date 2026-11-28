@@ -12,7 +12,7 @@
       </section>
 
       <div class="max-w-3xl mx-auto px-4 py-10">
-        <img v-if="post.cover" :src="`/storage/${post.cover}`" :alt="post.title" class="w-full rounded-2xl mb-8 object-cover max-h-[420px]" />
+        <img v-if="post.cover" :src="mediaUrl(post.cover)" :alt="post.title" class="w-full rounded-2xl mb-8 object-cover max-h-[420px]" />
         <RichText :html="post.body" />
       </div>
     </article>
@@ -34,6 +34,7 @@
 import { computed } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
+import { mediaUrl } from '@/media'
 import RichText from '@/Components/RichText.vue'
 
 defineProps({

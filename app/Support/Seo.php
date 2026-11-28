@@ -45,7 +45,7 @@ class Seo
                 : "{$car->year} {$car->make} {$car->model}, ".number_format($car->mileage)." km, ¥".number_format($car->price).". Stock No.{$car->id} at Bakuri Motor, Tochigi City.";
             $ogType = 'product';
             if (! empty($car->photos[0])) {
-                $image = url('/storage/'.$car->photos[0]);
+                $image = url(Media::url($car->photos[0]));
             }
             $crumbs[] = ['name' => $ja ? '在庫一覧' : 'Inventory', 'url' => url("/{$locale}/cars")];
             $crumbs[] = ['name' => "{$make} {$car->model}", 'url' => $canonical];
@@ -60,6 +60,9 @@ class Seo
             $title = $post->title($locale).' | '.$brand;
             $description = $post->excerpt($locale) ?: $description;
             $ogType = 'article';
+            if ($post->cover) {
+                $image = url(Media::url($post->cover));
+            }
             $crumbs[] = ['name' => $ja ? 'ブログ' : 'Blog', 'url' => url("/{$locale}/blog")];
             $crumbs[] = ['name' => $post->title($locale), 'url' => $canonical];
             $extra[] = self::article($post, $locale, $canonical, $description);

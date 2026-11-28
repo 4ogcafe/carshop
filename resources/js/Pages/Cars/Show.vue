@@ -24,7 +24,7 @@
               style="aspect-ratio: 4/3" @click="lightboxOpen = true">
               <img
                 v-if="car.photos && car.photos.length"
-                :src="`/storage/${car.photos[activePhoto]}`"
+                :src="mediaUrl(car.photos[activePhoto])"
                 :alt="`${car.make} ${car.model}`"
                 class="w-full h-full object-cover"
               />
@@ -67,7 +67,7 @@
                 @click="activePhoto = i"
                 :class="['relative shrink-0 w-16 h-14 rounded-lg overflow-hidden border-2 transition-all',
                   i === activePhoto ? 'border-blue-700 shadow' : 'border-transparent opacity-60 hover:opacity-90']">
-                <img :src="`/storage/${p}`" class="w-full h-full object-cover" />
+                <img :src="mediaUrl(p)" class="w-full h-full object-cover" />
                 <SoldWatermark v-if="car.status === 'sold'" />
               </button>
             </div>
@@ -360,7 +360,7 @@
           </svg>
         </button>
         <div class="relative max-h-[90vh] max-w-[90vw]">
-          <img :src="`/storage/${car.photos[activePhoto]}`" :alt="`${car.make} ${car.model}`"
+          <img :src="mediaUrl(car.photos[activePhoto])" :alt="`${car.make} ${car.model}`"
             class="max-h-[90vh] max-w-[90vw] object-contain" />
           <SoldWatermark v-if="car.status === 'sold'" />
         </div>
@@ -381,6 +381,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { Link, router, usePage } from '@inertiajs/vue3'
 import { makeLabel } from '@/labels'
+import { mediaUrl } from '@/media'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import CarCard from '@/Components/CarCard.vue'
 import SoldWatermark from '@/Components/SoldWatermark.vue'

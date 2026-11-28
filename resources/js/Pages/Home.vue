@@ -160,7 +160,7 @@
                   <Link :href="`/${locale}/cars/${car.id}`">
                     <div class="relative" style="aspect-ratio: 16/9">
                       <img v-if="car.photos && car.photos.length"
-                        :src="`/storage/${car.photos[0]}`"
+                        :src="mediaUrl(car.photos[0])"
                         :alt="`${car.make} ${car.model}`"
                         class="w-full h-full object-cover" />
                       <div v-else
@@ -421,7 +421,7 @@
           class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm relative">
           <div class="relative bg-gray-100" style="aspect-ratio:4/3">
             <img v-if="car.photos && car.photos.length"
-              :src="`/storage/${car.photos[0]}`" :alt="`${car.make} ${car.model}`"
+              :src="mediaUrl(car.photos[0])" :alt="`${car.make} ${car.model}`"
               class="w-full h-full object-cover" />
             <div v-else class="w-full h-full bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
@@ -502,6 +502,7 @@ import AppLayout from '@/Layouts/AppLayout.vue'
 import CarCard from '@/Components/CarCard.vue'
 import SoldWatermark from '@/Components/SoldWatermark.vue'
 import { makeLabel } from '@/labels'
+import { mediaUrl } from '@/media'
 import CatalogIcon from '@/Components/CatalogIcon.vue'
 
 const page = usePage()

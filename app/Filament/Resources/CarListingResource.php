@@ -127,6 +127,7 @@ class CarListingResource extends Resource
                             Forms\Components\View::make('filament.forms.car-camera'),
                             Forms\Components\FileUpload::make('photos')
                                 ->label('写真')
+                                ->disk('public')
                                 ->helperText('「カメラで撮影」でその場の写真を追加できます。最大20枚。先頭の写真がカバー画像になります。')
                                 ->multiple()
                                 ->maxFiles(20)
@@ -139,7 +140,7 @@ class CarListingResource extends Resource
                                 ->imageResizeMode('contain')
                                 ->imageResizeTargetWidth('1600')
                                 ->imageResizeTargetHeight('1200')
-                                ->directory('car-photos')
+                                ->directory('cars')
                                 ->extraAttributes(['data-camera-target' => 'car-photos'])
                                 ->columnSpanFull(),
                             Forms\Components\Grid::make(2)->schema([
@@ -293,6 +294,7 @@ class CarListingResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('photos')
                     ->label('')
+                    ->disk('public')
                     ->getStateUsing(fn ($record) => $record->photos[0] ?? null)
                     ->circular(false)
                     ->width(80)

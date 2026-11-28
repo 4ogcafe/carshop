@@ -15,6 +15,11 @@ use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/ja');
+Route::get('/storage/{path}', function (string $path) {
+    abort_if(str_contains($path, '..'), 404);
+
+    return redirect('/media/'.$path, 301);
+})->where('path', '.*');
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
 Route::get('/llms.txt', [LlmsController::class, 'index']);
 Route::get('/robots.txt', function () {

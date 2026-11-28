@@ -20,6 +20,7 @@ class RecentCarsWidget extends BaseWidget
             ->columns([
                 Tables\Columns\ImageColumn::make('photos')
                     ->label('')
+                    ->disk('public')
                     ->getStateUsing(fn ($record) => $record->photos[0] ?? null)
                     ->width(72)
                     ->height(54)

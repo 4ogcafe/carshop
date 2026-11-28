@@ -54,6 +54,7 @@ class PostResource extends Resource
                     ->default(true),
                 Forms\Components\FileUpload::make('cover')
                     ->label('カバー画像')
+                    ->disk('public')
                     ->image()
                     ->directory('blog-covers')
                     ->imageResizeMode('contain')
@@ -87,7 +88,7 @@ class PostResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('cover')->label('画像')->square(),
+                Tables\Columns\ImageColumn::make('cover')->label('画像')->disk('public')->square(),
                 Tables\Columns\TextColumn::make('title_ja')->label('タイトル')->searchable()->sortable(),
                 Tables\Columns\IconColumn::make('published')->label('公開')->boolean(),
                 Tables\Columns\TextColumn::make('published_at')->label('公開日時')->dateTime('Y/m/d H:i')->sortable(),

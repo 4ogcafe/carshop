@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Older photo links used /storage. Files now live in /media.
+    RewriteRule ^storage/(.*)$ media/$1 [L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
