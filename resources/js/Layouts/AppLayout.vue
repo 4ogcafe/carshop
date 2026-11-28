@@ -1,0 +1,243 @@
+<template>
+  <Head>
+    <title>{{ seo.title }}</title>
+    <meta head-key="description" name="description" :content="seo.description" />
+    <link head-key="canonical" rel="canonical" :href="seo.canonical" />
+    <meta head-key="robots" name="robots" :content="seo.robots" />
+    <link head-key="alt-ja" rel="alternate" hreflang="ja" :href="seo.alternates.ja" />
+    <link head-key="alt-en" rel="alternate" hreflang="en" :href="seo.alternates.en" />
+    <link head-key="alt-x" rel="alternate" hreflang="x-default" :href="seo.alternates.ja" />
+    <meta head-key="og:type" property="og:type" :content="seo.og_type || 'website'" />
+    <meta head-key="og:title" property="og:title" :content="seo.title" />
+    <meta head-key="og:description" property="og:description" :content="seo.description" />
+    <meta head-key="og:url" property="og:url" :content="seo.canonical" />
+    <meta head-key="og:image" property="og:image" :content="seo.image" />
+  </Head>
+  <div class="min-h-screen flex flex-col bg-white text-gray-900">
+
+    <!-- Top contact bar -->
+    <div class="bg-gray-950 text-gray-300 text-xs">
+      <div class="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-5">
+          <span v-if="$page.props.phone" class="flex items-center gap-1.5">
+            <span class="text-blue-400 font-bold tracking-widest">TEL</span>
+            <a :href="`tel:${$page.props.phone}`" class="hover:text-white transition-colors font-semibold tracking-wide">{{ $page.props.phone }}</a>
+          </span>
+          <span v-if="$page.props.line_id" class="hidden sm:flex items-center gap-1.5">
+            <span class="text-green-400 font-bold">LINE</span>
+            <span class="font-medium text-gray-400">{{ $page.props.line_id }}</span>
+          </span>
+        </div>
+        <span class="hidden sm:block text-gray-500 font-medium">
+          {{ locale === 'ja' ? '月〜土 9:00〜18:00' : 'Mon–Sat 9:00–18:00' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Main header -->
+    <header class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+
+        <!-- Logo -->
+        <Link :href="`/${locale}`" class="flex items-center gap-3 shrink-0">
+          <img src="/images/logo.webp" alt="Bakuri Motor" class="h-11 w-auto" />
+          <div class="hidden sm:block">
+            <div class="font-black text-gray-900 text-[11px] leading-tight tracking-widest uppercase">BAKURI MOTOR</div>
+            <div class="text-blue-700 text-base font-black tracking-tight leading-tight">バクリモーター</div>
+          </div>
+        </Link>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-5">
+          <Link :href="`/${locale}/cars`"
+            class="text-gray-600 hover:text-blue-700 font-semibold text-sm transition-colors border-b-2 border-transparent hover:border-blue-700 pb-0.5">
+            {{ locale === 'ja' ? '在庫一覧' : 'Inventory' }}
+          </Link>
+          <Link :href="`/${locale}/contact`"
+            class="text-gray-600 hover:text-blue-700 font-semibold text-sm transition-colors border-b-2 border-transparent hover:border-blue-700 pb-0.5">
+            {{ locale === 'ja' ? 'お問い合わせ' : 'Contact' }}
+          </Link>
+
+          <!-- Favorites link with count -->
+          <Link :href="`/${locale}/favorites`"
+            class="relative text-gray-500 hover:text-red-500 transition-colors" :title="locale === 'ja' ? 'お気に入り' : 'Favourites'">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" :class="favoriteCount > 0 ? 'text-red-500 fill-red-500' : ''" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span v-if="favoriteCount > 0"
+              class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center leading-none">
+              {{ favoriteCount > 9 ? '9+' : favoriteCount }}
+            </span>
+          </Link>
+
+          <!-- Compare link with count -->
+          <Link v-if="compareCount > 0" :href="`/${locale}/compare`"
+            class="relative text-gray-500 hover:text-blue-700 transition-colors" :title="locale === 'ja' ? '比較' : 'Compare'">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span class="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center leading-none">
+              {{ compareCount }}
+            </span>
+          </Link>
+
+          <!-- Language -->
+          <div class="flex items-center gap-0.5 text-xs font-bold border border-gray-200 rounded-lg px-2.5 py-1.5 bg-gray-50">
+            <Link :href="seo.alternates.ja" :class="locale === 'ja' ? 'text-blue-700' : 'text-gray-400 hover:text-gray-700 transition-colors'">JA</Link>
+            <span class="text-gray-300 mx-1.5">|</span>
+            <Link :href="seo.alternates.en" :class="locale === 'en' ? 'text-blue-700' : 'text-gray-400 hover:text-gray-700 transition-colors'">EN</Link>
+          </div>
+
+          <!-- Primary CTA -->
+          <Link :href="`/${locale}/cars`"
+            class="bg-blue-700 hover:bg-blue-800 text-white text-sm font-black px-5 py-2.5 rounded-lg transition-colors shadow-sm">
+            {{ locale === 'ja' ? '車両を探す' : 'Find a Car' }}
+          </Link>
+        </nav>
+
+        <!-- Mobile -->
+        <div class="flex md:hidden items-center gap-2">
+          <!-- Favorites -->
+          <Link :href="`/${locale}/favorites`" class="relative p-1.5 text-gray-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" :class="favoriteCount > 0 ? 'text-red-500 fill-red-500' : ''" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span v-if="favoriteCount > 0" class="absolute top-0 right-0 bg-red-500 text-white text-[8px] font-black w-3.5 h-3.5 rounded-full flex items-center justify-center">{{ favoriteCount > 9 ? '9+' : favoriteCount }}</span>
+          </Link>
+
+          <div class="flex items-center gap-0.5 text-xs font-bold border border-gray-200 rounded-lg px-2 py-1.5 bg-gray-50">
+            <Link :href="seo.alternates.ja" :class="locale === 'ja' ? 'text-blue-700' : 'text-gray-400'">JA</Link>
+            <span class="text-gray-300 mx-1">|</span>
+            <Link :href="seo.alternates.en" :class="locale === 'en' ? 'text-blue-700' : 'text-gray-400'">EN</Link>
+          </div>
+          <Link :href="`/${locale}/cars`"
+            class="bg-blue-700 hover:bg-blue-800 text-white text-sm font-black px-4 py-2 rounded-lg transition-colors">
+            {{ locale === 'ja' ? '在庫を見る' : 'Inventory' }}
+          </Link>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="flex-1 bg-white">
+      <slot />
+    </main>
+
+    <!-- Compare bar (floating) -->
+    <Teleport to="body">
+      <Transition name="slide-up">
+        <div v-if="compareIds.length > 0"
+          class="fixed bottom-0 left-0 right-0 z-40 bg-gray-950 border-t-2 border-blue-700 px-4 py-3">
+          <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 overflow-x-auto">
+              <span class="text-xs font-black text-blue-400 uppercase tracking-wider shrink-0">{{ locale === 'ja' ? '比較中' : 'Comparing' }}</span>
+              <div class="flex gap-2">
+                <div v-for="id in compareIds" :key="id"
+                  class="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-gray-200 font-semibold flex items-center gap-2 shrink-0">
+                  #{{ id }}
+                  <button @click="removeCompare(id)" class="text-gray-500 hover:text-white leading-none">×</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button @click="clearCompare" class="text-xs text-gray-500 hover:text-gray-300 font-semibold">{{ locale === 'ja' ? 'クリア' : 'Clear' }}</button>
+              <Link v-if="compareIds.length >= 2" :href="`/${locale}/compare?ids=${compareIds.join(',')}`"
+                class="bg-blue-700 hover:bg-blue-800 text-white font-black text-xs px-4 py-2 rounded-lg transition-colors">
+                {{ locale === 'ja' ? '比較する' : 'Compare' }} ({{ compareIds.length }})
+              </Link>
+              <span v-else class="text-xs text-gray-500">{{ locale === 'ja' ? 'もう1台選んでください' : 'Select 1 more' }}</span>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
+
+    <footer class="bg-[#10141c] text-gray-300">
+      <div class="max-w-7xl mx-auto px-4 pt-10 pb-6">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between border-b border-white/10 pb-8">
+          <div>
+            <Link :href="`/${locale}`" class="inline-flex items-center gap-3">
+              <img src="/images/logo.webp" alt="Bakuri Motor" class="h-10 w-auto" />
+              <span class="text-white text-2xl font-black tracking-tight">バクリモーター</span>
+            </Link>
+            <p class="mt-3 text-sm text-gray-400 max-w-md leading-relaxed">
+              {{ locale === 'ja' ? '栃木市の中古車店。在庫の確認から納車まで、店頭でご案内します。' : 'A used-car shop in Tochigi. We help from the first look through to delivery.' }}
+            </p>
+          </div>
+          <div class="text-sm lg:text-right space-y-1">
+            <div class="text-white font-black">{{ locale === 'ja' ? '月〜土 9:00–18:00' : 'Mon–Sat 9:00–18:00' }}</div>
+            <div class="text-gray-500">{{ locale === 'ja' ? '日曜・祝日は定休' : 'Closed Sundays and holidays' }}</div>
+            <div v-if="address" class="text-gray-300 pt-1">{{ address }}</div>
+            <a v-if="$page.props.phone" :href="`tel:${$page.props.phone}`" class="block text-white font-black hover:text-blue-300">{{ $page.props.phone }}</a>
+            <a v-if="$page.props.line_id" :href="`https://line.me/ti/p/~${$page.props.line_id}`" target="_blank" rel="noopener noreferrer" class="block hover:text-white">LINE {{ $page.props.line_id }}</a>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap gap-x-6 gap-y-3 py-6 text-sm font-bold">
+          <Link :href="`/${locale}/cars`" class="text-white hover:text-blue-300">{{ locale === 'ja' ? '在庫一覧' : 'Inventory' }}</Link>
+          <Link :href="`/${locale}/blog`" class="text-white hover:text-blue-300">{{ locale === 'ja' ? 'ブログ' : 'Blog' }}</Link>
+          <Link :href="`/${locale}/favorites`" class="text-white hover:text-blue-300">{{ locale === 'ja' ? 'お気に入り' : 'Favourites' }}</Link>
+          <Link :href="`/${locale}/contact`" class="text-white hover:text-blue-300">{{ locale === 'ja' ? 'お問い合わせ' : 'Contact' }}</Link>
+          <span class="hidden sm:inline text-white/20">|</span>
+          <Link v-for="item in footerPages" :key="item.slug" :href="`/${locale}/pages/${item.slug}`" class="text-gray-400 hover:text-white">
+            {{ locale === 'ja' ? item.title_ja : item.title_en }}
+          </Link>
+        </nav>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-gray-500 border-t border-white/10 pt-4">
+          <span>&copy; {{ new Date().getFullYear() }} Bakuri Motor</span>
+          <span>bakurimotor.jp</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted, watch } from 'vue'
+import { Head, Link, usePage } from '@inertiajs/vue3'
+
+const page = usePage()
+const locale = computed(() => page.props.locale ?? 'ja')
+const footerPages = computed(() => page.props.footerPages ?? [])
+const seo = computed(() => page.props.seo ?? { title: 'バクリモーター', description: '', canonical: '', robots: 'index, follow', image: '', alternates: { ja: '', en: '' } })
+const address = computed(() => page.props.address || '')
+
+// Favorites count from localStorage
+const favoriteCount = ref(0)
+const compareIds    = ref([])
+
+function loadCounts() {
+  try { favoriteCount.value = JSON.parse(localStorage.getItem('bakuri_favorites') ?? '[]').length } catch {}
+  try { compareIds.value    = JSON.parse(localStorage.getItem('bakuri_compare')   ?? '[]') }       catch {}
+}
+
+onMounted(() => {
+  loadCounts()
+  window.addEventListener('storage', loadCounts)
+  window.addEventListener('bakuri:favorites-changed', loadCounts)
+  window.addEventListener('bakuri:compare-changed',   loadCounts)
+})
+
+const compareCount = computed(() => compareIds.value.length)
+
+function removeCompare(id) {
+  try {
+    const ids = JSON.parse(localStorage.getItem('bakuri_compare') ?? '[]').filter(i => i !== id)
+    localStorage.setItem('bakuri_compare', JSON.stringify(ids))
+    compareIds.value = ids
+    window.dispatchEvent(new Event('bakuri:compare-changed'))
+  } catch {}
+}
+
+function clearCompare() {
+  try { localStorage.removeItem('bakuri_compare') } catch {}
+  compareIds.value = []
+  window.dispatchEvent(new Event('bakuri:compare-changed'))
+}
+</script>
+
+<style scoped>
+.slide-up-enter-active, .slide-up-leave-active { transition: transform 0.3s ease; }
+.slide-up-enter-from, .slide-up-leave-to { transform: translateY(100%); }
+</style>

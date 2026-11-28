@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-family-sans: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+}
+
+/* Base typography */
+body {
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Japanese text: use Noto Sans JP for CJK characters */
+:lang(ja) {
+  font-family: 'Noto Sans JP', 'Inter', system-ui, sans-serif;
+}
