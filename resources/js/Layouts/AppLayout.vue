@@ -13,7 +13,7 @@
     <meta head-key="og:url" property="og:url" :content="seo.canonical" />
     <meta head-key="og:image" property="og:image" :content="seo.image" />
   </Head>
-  <div class="min-h-screen flex flex-col bg-white text-gray-900">
+  <div class="min-h-screen w-full max-w-full flex flex-col bg-white text-gray-900">
 
     <!-- Top contact bar -->
     <div class="bg-gray-950 text-gray-300 text-xs">

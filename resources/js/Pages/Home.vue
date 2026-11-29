@@ -3,7 +3,7 @@
     <!-- Hero with expanded Quick Search -->
     <section class="bg-gray-950">
       <div class="max-w-7xl mx-auto px-4 py-10 md:py-14">
-        <div class="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+        <div class="flex w-full min-w-0 flex-col-reverse lg:grid lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
 
           <!-- LEFT: Headline + Search -->
           <div class="w-full min-w-0">
@@ -20,7 +20,7 @@
             </p>
 
             <!-- Expanded search box -->
-            <div class="bg-white rounded-2xl p-5 shadow-2xl">
+            <div class="w-full bg-white rounded-2xl p-4 sm:p-5 shadow-2xl">
               <p class="text-xs font-black text-gray-500 uppercase tracking-[0.15em] mb-4">
                 {{ locale === 'ja' ? '在庫を絞り込む' : 'Search Inventory' }}
               </p>
@@ -157,7 +157,7 @@
 
               <div class="flex w-full transition-transform duration-500 ease-out"
                 :style="{ transform: `translateX(-${sliderIndex * 100}%)` }">
-                <div v-for="(car, i) in recent" :key="car.id" class="w-full min-w-full max-w-full shrink-0">
+                <div v-for="(car, i) in recent" :key="car.id" class="w-full max-w-full shrink-0 grow-0 basis-full min-w-0">
                   <Link :href="`/${locale}/cars/${car.id}`" class="block min-w-0">
                     <div class="relative aspect-[4/3] sm:aspect-video">
                       <img v-if="car.photos && car.photos.length"
