@@ -3,10 +3,10 @@
     <!-- Hero with expanded Quick Search -->
     <section class="bg-gray-950">
       <div class="max-w-7xl mx-auto px-4 py-10 md:py-14">
-        <div class="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-10 items-start">
+        <div class="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
 
           <!-- LEFT: Headline + Search -->
-          <div>
+          <div class="w-full min-w-0">
             <p class="text-blue-400 text-xs font-black uppercase tracking-[0.2em] mb-3">
               {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
             </p>
@@ -128,13 +128,13 @@
           </div>
 
           <!-- RIGHT: New arrivals slider -->
-          <div v-if="recent && recent.length" class="flex flex-col gap-4">
-            <div class="flex items-center justify-between">
-              <div>
+          <div v-if="recent && recent.length" class="w-full min-w-0 flex flex-col gap-3 sm:gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
                 <p class="text-blue-400 text-xs font-black uppercase tracking-[0.2em]">NEW ARRIVAL</p>
-                <h2 class="text-white text-xl font-black tracking-tight mt-0.5">{{ locale === 'ja' ? '新着入荷車両' : 'Latest Stock' }}</h2>
+                <h2 class="text-white text-lg sm:text-xl font-black tracking-tight mt-0.5">{{ locale === 'ja' ? '新着入荷車両' : 'Latest Stock' }}</h2>
               </div>
-              <div class="flex gap-2">
+              <div class="flex gap-2 shrink-0">
                 <button @click="sliderPrev"
                   class="w-9 h-9 rounded-full bg-gray-800 hover:bg-blue-700 text-white flex items-center justify-center transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -151,14 +151,15 @@
             </div>
 
             <!-- Slide card -->
-            <div class="relative overflow-hidden rounded-2xl bg-gray-900 border border-gray-800 shadow-2xl"
-              @mouseenter="pauseSlider" @mouseleave="resumeSlider">
+            <div class="relative w-full min-w-0 overflow-hidden rounded-2xl bg-gray-900 border border-gray-800 shadow-2xl"
+              @mouseenter="pauseSlider" @mouseleave="resumeSlider"
+              @touchstart.passive="onTouchStart" @touchend="onTouchEnd">
 
-              <div class="flex transition-transform duration-500 ease-out"
+              <div class="flex w-full transition-transform duration-500 ease-out"
                 :style="{ transform: `translateX(-${sliderIndex * 100}%)` }">
-                <div v-for="(car, i) in recent" :key="car.id" class="w-full shrink-0">
-                  <Link :href="`/${locale}/cars/${car.id}`">
-                    <div class="relative" style="aspect-ratio: 16/9">
+                <div v-for="(car, i) in recent" :key="car.id" class="w-full min-w-full max-w-full shrink-0">
+                  <Link :href="`/${locale}/cars/${car.id}`" class="block min-w-0">
+                    <div class="relative aspect-[4/3] sm:aspect-video">
                       <img v-if="car.photos && car.photos.length"
                         :src="mediaUrl(car.photos[0])"
                         :alt="`${car.make} ${car.model}`"
@@ -182,19 +183,19 @@
                       <div class="absolute bottom-3 left-3">
                         <span class="bg-black/60 text-white text-xs font-bold px-2.5 py-1 rounded-lg">{{ fuelLabel(car.fuel_type) }}</span>
                       </div>
-                      <div class="absolute bottom-3 right-3 flex items-center gap-1 bg-white/85 backdrop-blur-sm rounded-lg px-2 py-1 pointer-events-none">
-                        <img src="/images/logo.webp" alt="Bakuri Motor" class="h-5 w-auto" />
-                        <span class="text-[9px] font-black text-gray-700 tracking-tight leading-none">バクリモーター</span>
+                      <div class="absolute bottom-3 right-3 flex items-center gap-1 bg-white/85 backdrop-blur-sm rounded-lg px-2 py-1 pointer-events-none max-w-[46%]">
+                        <img src="/images/logo.webp" alt="Bakuri Motor" class="h-5 w-auto shrink-0" />
+                        <span class="hidden min-[400px]:inline text-[9px] font-black text-gray-700 tracking-tight leading-none truncate">バクリモーター</span>
                       </div>
                     </div>
                   </Link>
 
-                  <div class="p-5">
+                  <div class="p-4 sm:p-5">
                     <div class="flex items-start justify-between gap-3 mb-3">
-                      <div>
-                        <h3 class="text-white text-xl font-black leading-tight">{{ makeLabel(car.make, locale) }} {{ car.model }}</h3>
-                        <p class="text-gray-400 text-sm font-medium mt-0.5">
-                          {{ car.year }}{{ locale === 'ja' ? '年式' : '' }} &nbsp;·&nbsp; {{ car.body_type }} &nbsp;·&nbsp; {{ car.transmission?.toUpperCase() }}
+                      <div class="min-w-0">
+                        <h3 class="text-white text-base sm:text-xl font-black leading-snug break-words">{{ makeLabel(car.make, locale) }} {{ car.model }}</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm font-medium mt-0.5 break-words">
+                          {{ car.year }}{{ locale === 'ja' ? '年式' : '' }} · {{ car.body_type }} · {{ car.transmission?.toUpperCase() }}
                         </p>
                       </div>
                       <div v-if="car.condition_grade"
@@ -203,7 +204,7 @@
                       </div>
                     </div>
 
-                    <div class="flex items-center gap-4 text-sm mb-4 pb-4 border-b border-gray-800">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm mb-4 pb-4 border-b border-gray-800">
                       <div class="flex items-center gap-1.5 text-gray-300">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -218,14 +219,14 @@
                       </div>
                     </div>
 
-                    <div class="flex items-center justify-between gap-4">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <div class="text-gray-400 text-xs font-semibold">{{ locale === 'ja' ? '本体価格' : 'Price' }}</div>
                         <div class="text-blue-400 text-2xl font-black leading-tight">¥{{ car.price.toLocaleString() }}</div>
                         <div class="text-gray-500 text-xs">{{ locale === 'ja' ? '(税込)' : '(incl. tax)' }}</div>
                       </div>
                       <Link :href="`/${locale}/cars/${car.id}`"
-                        class="bg-blue-700 hover:bg-blue-600 text-white font-black px-6 py-3 rounded-xl text-sm transition-colors shadow-lg shrink-0">
+                        class="bg-blue-700 hover:bg-blue-600 text-white font-black px-6 py-3 rounded-xl text-sm transition-colors shadow-lg text-center sm:shrink-0">
                         {{ locale === 'ja' ? '詳細を見る →' : 'View Details →' }}
                       </Link>
                     </div>
@@ -521,6 +522,7 @@ const sliderIndex = ref(0)
 const paused      = ref(false)
 const progressPct = ref(0)
 let   sliderTimer   = null
+let   touchStartX  = 0
 let   progressTimer = null
 
 function startProgress() {
@@ -553,6 +555,19 @@ function restartTimer() {
   }
 }
 function pauseSlider()  { paused.value = true;  if (sliderTimer) clearInterval(sliderTimer) }
+
+function onTouchStart(event) {
+  touchStartX = event.changedTouches[0]?.clientX ?? 0
+  pauseSlider()
+}
+
+function onTouchEnd(event) {
+  const endX = event.changedTouches[0]?.clientX ?? touchStartX
+  const delta = endX - touchStartX
+  if (delta <= -40) sliderNext()
+  else if (delta >= 40) sliderPrev()
+  resumeSlider()
+}
 function resumeSlider() { paused.value = false;  restartTimer() }
 
 function fuelLabel(type) {
