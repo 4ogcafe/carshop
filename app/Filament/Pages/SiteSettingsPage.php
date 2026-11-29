@@ -38,6 +38,12 @@ class SiteSettingsPage extends Page implements HasForms
         return $form
             ->schema([
                 Section::make('連絡先情報')->schema([
+                    TextInput::make('notification_email')
+                        ->label('通知メール')
+                        ->email()
+                        ->placeholder('info@example.com')
+                        ->helperText('お問い合わせ、連絡フォーム、入荷通知をこのアドレスに送ります。')
+                        ->columnSpanFull(),
                     TextInput::make('phone')
                         ->label('電話番号')
                         ->tel()

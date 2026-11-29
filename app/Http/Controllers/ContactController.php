@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Notifications\ContactConfirmation;
+use App\Notifications\ContactReceived;
+use App\Support\ShopMail;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -25,22 +27,8 @@ class ContactController extends Controller
             'message' => 'required|string|max:3000',
         ]);
 
-        $to = config('bakuri.inquiry_email');
-        if ($to) {
-            Mail::raw(
-                implode("\n", [
-                    "【バクリモーター】お問い合わせ",
-                    "",
-                    "お名前: {$validated['name']}",
-                    "メール: {$validated['email']}",
-                    "電話: " . ($validated['phone'] ?? '未記入'),
-                    "件名: {$validated['subject']}",
-                    "",
-                    $validated['message'],
-                ]),
-                fn ($mail) => $mail->to($to)->subject('【バクリモーター】'.str_replace(["\r", "\n"], '', $validated['subject']))
-            );
-        }
+        ShopMail::sendShop(new ContactReceived($validated));
+        ShopMail::send($validated['email'], new ContactConfirmation($validated, $locale));
 
         return redirect()->back()->with('success', true);
     }

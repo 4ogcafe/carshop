@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\CarListing;
-use App\Models\Inquiry;
+use App\Notifications\InquiryConfirmation;
 use App\Notifications\InquiryReceived;
+use App\Support\ShopMail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
 
 class InquiryController extends Controller
 {
@@ -26,9 +26,8 @@ class InquiryController extends Controller
 
         $inquiry = $car->inquiries()->create($validated);
 
-        Notification::route('mail', config('bakuri.inquiry_email'))
-            ->route('line_notify', config('bakuri.line_notify_token'))
-            ->notify(new InquiryReceived($inquiry));
+        ShopMail::sendShop(new InquiryReceived($inquiry));
+        ShopMail::send($inquiry->email, new InquiryConfirmation($inquiry, $locale));
 
         return redirect()->back()->with('success', true);
     }

@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\StockAlert;
+use App\Notifications\StockAlertConfirmation;
+use App\Notifications\StockAlertReceived;
+use App\Support\ShopMail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -22,7 +25,10 @@ class StockAlertController extends Controller
             'notes'       => 'nullable|string|max:500',
         ]);
 
-        StockAlert::create($validated);
+        $alert = StockAlert::create($validated);
+
+        ShopMail::sendShop(new StockAlertReceived($alert));
+        ShopMail::send($alert->email, new StockAlertConfirmation($alert, $locale));
 
         return redirect()->back()->with('alert_success', true);
     }

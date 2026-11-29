@@ -4,15 +4,11 @@ namespace App\Notifications;
 
 use App\Channels\LineNotifyChannel;
 use App\Models\Inquiry;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class InquiryReceived extends Notification implements ShouldQueue
+class InquiryReceived extends Notification
 {
-    use Queueable;
-
     public function __construct(public Inquiry $inquiry) {}
 
     public function via(mixed $notifiable): array
@@ -26,6 +22,7 @@ class InquiryReceived extends Notification implements ShouldQueue
 
         return (new MailMessage)
             ->subject("【バクリモーター】新しいお問い合わせ: {$car->make} {$car->model}")
+            ->replyTo($this->inquiry->email, $this->inquiry->full_name)
             ->greeting('新しいお問い合わせが届きました')
             ->line("車両: {$car->make} {$car->model} ({$car->year}年)")
             ->line("お名前: {$this->inquiry->full_name}")

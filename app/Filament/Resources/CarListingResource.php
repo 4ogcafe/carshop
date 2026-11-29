@@ -12,7 +12,11 @@ use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Resources\Resource;
+use Filament\Support\Enums\Alignment;
+use Filament\Support\Enums\FontWeight;
 use Filament\Tables;
+use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\HtmlString;
@@ -197,9 +201,9 @@ class CarListingResource extends Resource
                                 Forms\Components\Toggle::make('published')
                                     ->label('サイトに公開する')
                                     ->helperText(fn (): string => auth()->user()?->isManager()
-                                        ? 'オフの間は下書きです。公開ページには出ません。'
+                                        ? 'オンのまま登録すると、在庫一覧とトップページに表示されます。'
                                         : '公開は管理者だけが設定できます。登録後は下書きになります。')
-                                    ->default(false)
+                                    ->default(fn (): bool => (bool) auth()->user()?->isManager())
                                     ->disabled(fn (): bool => ! auth()->user()?->isManager())
                                     ->live(),
                                 Forms\Components\Toggle::make('is_featured')
@@ -232,6 +236,8 @@ class CarListingResource extends Resource
             $data['published'] = false;
             $data['is_featured'] = false;
             $data['is_popular'] = false;
+        } elseif (! array_key_exists('published', $data)) {
+            $data['published'] = true;
         }
 
         if (($data['status'] ?? null) === 'sold') {
@@ -292,60 +298,67 @@ class CarListingResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('photos')
-                    ->label('')
-                    ->disk('public')
-                    ->getStateUsing(fn ($record) => $record->photos[0] ?? null)
-                    ->circular(false)
-                    ->width(80)
-                    ->height(60),
-                Tables\Columns\TextColumn::make('make')
-                    ->label('メーカー')
-                    ->formatStateUsing(fn (?string $state): string => CarListing::makeLabel($state))
-                    ->sortable()
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('model')
-                    ->label('モデル')
-                    ->sortable()
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('year')
-                    ->label('年式')
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('price')
-                    ->label('価格')
-                    ->money('JPY')
-                    ->sortable(),
-                Tables\Columns\BadgeColumn::make('status')
-                    ->label('ステータス')
-                    ->colors([
-                        'success' => 'available',
-                        'warning' => 'reserved',
-                        'danger' => 'sold',
-                    ])
-                    ->formatStateUsing(fn ($state) => match ($state) {
-                        'available' => '在庫あり',
-                        'reserved' => '商談中',
-                        'sold' => '売約済',
-                        default => $state,
-                    }),
-                Tables\Columns\IconColumn::make('published')
-                    ->label('公開')
-                    ->boolean(),
-                Tables\Columns\IconColumn::make('is_featured')
-                    ->label('新着')
-                    ->boolean()
-                    ->trueIcon('heroicon-o-star')
-                    ->falseIcon('heroicon-o-minus'),
-                Tables\Columns\IconColumn::make('is_popular')
-                    ->label('人気')
-                    ->boolean()
-                    ->trueIcon('heroicon-o-fire')
-                    ->falseIcon('heroicon-o-minus'),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->label('更新日')
-                    ->dateTime('Y/m/d')
-                    ->sortable(),
+                Split::make([
+                    Tables\Columns\ImageColumn::make('photos')
+                        ->label('')
+                        ->disk('public')
+                        ->getStateUsing(fn (CarListing $record) => $record->photos[0] ?? null)
+                        ->width(128)
+                        ->height(96)
+                        ->grow(false)
+                        ->extraImgAttributes([
+                            'class' => 'rounded-xl object-cover ring-1 ring-gray-200 dark:ring-white/10',
+                        ]),
+                    Stack::make([
+                        Tables\Columns\TextColumn::make('model')
+                            ->label('車両')
+                            ->weight(FontWeight::Bold)
+                            ->size('lg')
+                            ->searchable(query: function (Builder $query, string $search): Builder {
+                                return $query->where(function (Builder $query) use ($search): void {
+                                    $query->where('model', 'like', "%{$search}%")
+                                        ->orWhere('make', 'like', "%{$search}%");
+                                });
+                            })
+                            ->wrap()
+                            ->formatStateUsing(fn (?string $state, CarListing $record): string => trim(CarListing::makeLabel($record->make).' '.$state)),
+                        Tables\Columns\TextColumn::make('year')
+                            ->label('')
+                            ->color('gray')
+                            ->formatStateUsing(fn ($state, CarListing $record): string => static::listingMeta($record)),
+                        Tables\Columns\TextColumn::make('id')
+                            ->label('')
+                            ->html()
+                            ->formatStateUsing(fn ($state, CarListing $record): string => static::listingFlags($record)),
+                    ])->space(1),
+                    Stack::make([
+                        Tables\Columns\TextColumn::make('price')
+                            ->label('価格')
+                            ->money('JPY')
+                            ->weight(FontWeight::Bold)
+                            ->size('lg')
+                            ->color('primary')
+                            ->alignEnd(),
+                        Tables\Columns\TextColumn::make('status')
+                            ->label('ステータス')
+                            ->badge()
+                            ->alignEnd()
+                            ->color(fn (?string $state): string => match ($state) {
+                                'available' => 'success',
+                                'reserved' => 'warning',
+                                'sold' => 'danger',
+                                default => 'gray',
+                            })
+                            ->formatStateUsing(fn (?string $state): string => match ($state) {
+                                'available' => '在庫あり',
+                                'reserved' => '商談中',
+                                'sold' => '売約済',
+                                default => (string) $state,
+                            }),
+                    ])->alignment(Alignment::End)->space(2)->grow(false),
+                ])->from('md'),
             ])
+            ->recordClasses(fn (CarListing $record): ?string => $record->status === 'sold' ? 'opacity-75' : null)
             ->filters([
                 Tables\Filters\SelectFilter::make('status')
                     ->label('ステータス')
@@ -355,7 +368,30 @@ class CarListingResource extends Resource
                         'sold' => '売約済',
                     ]),
                 Tables\Filters\TernaryFilter::make('published')
-                    ->label('公開状態'),
+                    ->label('公開状態')
+                    ->trueLabel('公開中')
+                    ->falseLabel('下書き'),
+                Tables\Filters\Filter::make('sort_by')
+                    ->label('並び順')
+                    ->form([
+                        Forms\Components\Select::make('value')
+                            ->label('並び順')
+                            ->options([
+                                'newest' => '登録が新しい順',
+                                'price_asc' => '価格の安い順',
+                                'price_desc' => '価格の高い順',
+                                'year_desc' => '年式の新しい順',
+                            ])
+                            ->native(false),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return match ($data['value'] ?? null) {
+                            'price_asc' => $query->reorder()->orderBy('price'),
+                            'price_desc' => $query->reorder()->orderByDesc('price'),
+                            'year_desc' => $query->reorder()->orderByDesc('year'),
+                            default => $query,
+                        };
+                    }),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
@@ -383,6 +419,37 @@ class CarListingResource extends Resource
                     ->visible(fn () => auth()->user()->isManager()),
             ])
             ->defaultSort('created_at', 'desc');
+    }
+
+    protected static function listingMeta(CarListing $record): string
+    {
+        return collect([
+            $record->year ? $record->year.'年式' : null,
+            $record->mileage !== null ? number_format((int) $record->mileage).' km' : null,
+            CarListing::bodyTypeOptions()[$record->body_type] ?? null,
+            $record->updated_at?->format('Y/m/d').' 更新',
+        ])->filter()->implode(' · ');
+    }
+
+    protected static function listingFlags(CarListing $record): string
+    {
+        $chip = fn (string $label, string $classes): string => '<span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 '.$classes.'">'.$label.'</span>';
+
+        $chips = [
+            $record->published
+                ? $chip('公開', 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/30')
+                : $chip('下書き', 'bg-gray-100 text-gray-600 ring-gray-200 dark:bg-white/5 dark:text-gray-300 dark:ring-white/10'),
+        ];
+
+        if ($record->is_featured) {
+            $chips[] = $chip('新着', 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/30');
+        }
+
+        if ($record->is_popular) {
+            $chips[] = $chip('人気', 'bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-400/10 dark:text-rose-300 dark:ring-rose-400/30');
+        }
+
+        return '<span class="inline-flex flex-wrap gap-1.5">'.implode('', $chips).'</span>';
     }
 
     public static function getEloquentQuery(): Builder
