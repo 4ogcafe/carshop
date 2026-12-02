@@ -1,7 +1,7 @@
 <template>
   <AppLayout>
     <div class="bg-gray-50 border-b border-gray-200">
-      <div class="max-w-7xl mx-auto px-4 py-5 flex items-center justify-between">
+      <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 class="text-2xl font-black text-gray-900">{{ locale === 'ja' ? 'お気に入り車両' : 'Favourite Cars' }}</h1>
           <p class="text-sm text-gray-600 mt-0.5 font-medium">

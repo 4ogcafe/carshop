@@ -9,6 +9,21 @@ defineProps({
 </script>
 
 <style scoped>
+.rich-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.rich-text :deep(img),
+.rich-text :deep(iframe),
+.rich-text :deep(video) {
+  max-width: 100%;
+  height: auto;
+}
+.rich-text :deep(table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
 .rich-text :deep(h2) {
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;

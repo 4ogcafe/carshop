@@ -3,7 +3,7 @@
     <section class="bg-gray-950">
       <div class="max-w-7xl mx-auto px-4 pt-12 pb-24 md:pt-16 md:pb-28">
         <p class="text-blue-400 text-xs font-black uppercase tracking-[0.2em] mb-3">CONTACT</p>
-        <h1 class="text-4xl md:text-5xl font-black text-white leading-tight tracking-tight">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight tracking-tight">
           {{ locale === 'ja' ? 'お問い合わせ' : 'Contact Us' }}
         </h1>
         <p class="text-gray-300 mt-4 max-w-xl text-base font-medium leading-relaxed">
@@ -116,7 +116,7 @@
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen>
           </iframe>
-          <div class="p-5 border-t border-gray-100 flex items-start justify-between gap-4">
+          <div class="p-5 border-t border-gray-100 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
               <div class="text-[10px] font-black text-gray-400 uppercase tracking-[0.18em]">{{ locale === 'ja' ? '店舗' : 'Shop' }}</div>
               <div class="font-black text-gray-900 mt-1">バクリモーター</div>

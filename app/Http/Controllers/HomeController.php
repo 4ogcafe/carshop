@@ -31,7 +31,10 @@ class HomeController extends Controller
         }
 
         $recent = CarListing::public()->where('status', 'available')
-            ->latest()->limit(6)->get();
+            ->latest()->orderByDesc('id')->limit(6)->get();
+
+        $heroRecent = CarListing::public()->where('status', 'available')
+            ->latest()->orderByDesc('id')->limit(12)->get();
 
         $recentlySold = CarListing::public()->where('status', 'sold')
             ->orderByDesc('sold_at')->orderByDesc('updated_at')->limit(4)->get();
@@ -61,8 +64,9 @@ class HomeController extends Controller
         ])->values();
 
         return Inertia::render('Home', [
-            'featured'          => $featured,
-            'recent'            => $recent,
+            'featured'            => $featured,
+            'recent'              => $recent,
+            'heroRecent'          => $heroRecent,
             'popular'           => $popular,
             'recentlySold'      => $recentlySold,
             'totalAvailable'    => $totalAvailable,
@@ -70,8 +74,12 @@ class HomeController extends Controller
             'bodyTypes'         => $bodyTypes,
             'lineId'            => SiteSetting::get('line_id', config('bakuri.line_id')),
             'lineQr'            => SiteSetting::get('line_qr', config('bakuri.line_qr')),
-            'heroHeadlineJa'    => SiteSetting::get('hero_headline_ja', '信頼と実績の中古車専門店'),
-            'heroHeadlineEn'    => SiteSetting::get('hero_headline_en', 'Your Trusted Used Car Dealer'),
+            'heroHeadlineJa'      => SiteSetting::get('hero_headline_ja', '在庫車両一覧'),
+            'heroHeadlineEn'      => SiteSetting::get('hero_headline_en', 'Our Stock List'),
+            'heroSubtitleJa'      => SiteSetting::get('hero_subtitle_ja', '厳選した優良中古車を豊富に取り揃えています。'),
+            'heroSubtitleEn'      => SiteSetting::get('hero_subtitle_en', 'Choose from a wide range of quality used cars.'),
+            'heroBackgroundImage' => SiteSetting::get('hero_background_image') ?: null,
+            'heroCornerImage'     => SiteSetting::get('hero_corner_image') ?: null,
         ]);
     }
 }

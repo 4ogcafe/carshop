@@ -2,9 +2,12 @@
 
 namespace App\Notifications;
 
+use App\Models\CarListing;
 use App\Models\Inquiry;
+use App\Support\ShopMail;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Symfony\Component\Mime\Email;
 
 class InquiryConfirmation extends Notification
 {
@@ -19,24 +22,41 @@ class InquiryConfirmation extends Notification
     {
         $car = $this->inquiry->carListing;
         $ja = $this->lang !== 'en';
-        $carName = trim("{$car->make} {$car->model}");
+        $carName = $ja
+            ? trim(CarListing::makeLabel($car->make).' '.$car->model)
+            : trim("{$car->make} {$car->model}");
 
-        $mail = (new MailMessage)
-            ->subject($ja
-                ? "【バクリモーター】お問い合わせを受け付けました"
-                : 'Bakuri Motor received your inquiry')
-            ->greeting($ja ? "{$this->inquiry->full_name} 様" : "Hello {$this->inquiry->full_name}");
+        $contactMethodLabel = $ja
+            ? match ($this->inquiry->preferred_contact) {
+                'phone' => '電話',
+                'line'  => 'LINE',
+                default => 'メール',
+            }
+            : match ($this->inquiry->preferred_contact) {
+                'phone' => 'Phone',
+                'line'  => 'LINE',
+                default => 'Email',
+            };
 
-        if ($ja) {
-            $mail->line("{$carName}（{$car->year}年式）についてのお問い合わせを受け付けました。")
-                ->line('営業時間内に担当者からご連絡します。')
-                ->line('月〜土 9:00–18:00（日・祝定休）');
-        } else {
-            $mail->line("We received your inquiry about the {$car->year} {$carName}.")
-                ->line('We will contact you during business hours.')
-                ->line('Monday–Saturday 9:00–18:00. Closed Sundays and holidays.');
-        }
+        $subject = $ja
+            ? '【バクリモーター】お問い合わせを受け付けました'
+            : 'Bakuri Motor — We received your vehicle inquiry';
 
-        return $mail;
+        return (new MailMessage)
+            ->subject($subject)
+            ->replyTo(ShopMail::replyToAddress(), $ja ? 'バクリモーター' : 'Bakuri Motor')
+            ->withSymfonyMessage(function (Email $message): void {
+                $message->getHeaders()->addTextHeader('Auto-Submitted', 'auto-replied');
+            })
+            ->view(['html' => 'emails.inquiry-customer', 'text' => 'emails.inquiry-customer-text'], [
+                'title'              => $subject,
+                'lang'               => $ja ? 'ja' : 'en',
+                'inquiry'            => $this->inquiry,
+                'car'                => $car,
+                'carName'            => $carName,
+                'contactMethodLabel' => $contactMethodLabel,
+                'carUrl'             => url(($ja ? '/ja/cars/' : '/en/cars/').$car->id),
+                'shop'               => ShopMail::shopInfo(),
+            ]);
     }
 }

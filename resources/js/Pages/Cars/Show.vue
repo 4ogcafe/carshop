@@ -2,12 +2,12 @@
   <AppLayout>
     <!-- Breadcrumb -->
     <div class="bg-gray-50 border-b border-gray-200">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-2 text-xs text-gray-600 font-semibold">
-        <Link :href="`/${locale}`" class="hover:text-blue-700 transition-colors">{{ locale === 'ja' ? 'トップ' : 'Home' }}</Link>
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-600 font-semibold">
+        <Link :href="`/${locale}`" class="hover:text-blue-700 transition-colors shrink-0">{{ locale === 'ja' ? 'トップ' : 'Home' }}</Link>
         <span class="text-gray-300">›</span>
-        <Link :href="`/${locale}/cars`" class="hover:text-blue-700 transition-colors">{{ locale === 'ja' ? '在庫一覧' : 'Inventory' }}</Link>
+        <Link :href="`/${locale}/cars`" class="hover:text-blue-700 transition-colors shrink-0">{{ locale === 'ja' ? '在庫一覧' : 'Inventory' }}</Link>
         <span class="text-gray-300">›</span>
-        <span class="text-gray-700">{{ makeLabel(car.make, locale) }} {{ car.model }}</span>
+        <span class="text-gray-700 truncate max-w-full">{{ makeLabel(car.make, locale) }} {{ car.model }}</span>
       </div>
     </div>
 
@@ -79,7 +79,7 @@
               <span class="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
               {{ locale === 'ja' ? '現在商談中です' : 'Currently Reserved' }}
             </div>
-            <h1 class="text-3xl font-black text-gray-900 leading-tight">{{ makeLabel(car.make, locale) }} {{ car.model }}</h1>
+            <h1 class="text-2xl sm:text-3xl font-black text-gray-900 leading-tight break-words">{{ makeLabel(car.make, locale) }} {{ car.model }}</h1>
             <p class="text-gray-600 text-sm mt-1 font-semibold">{{ car.year }}年式 &nbsp;·&nbsp; {{ car.body_type }} &nbsp;·&nbsp; {{ transmissionLabel }}</p>
 
             <!-- Feature highlight tags -->
@@ -122,8 +122,8 @@
             <table class="w-full text-sm">
               <tbody class="divide-y divide-gray-100">
                 <tr v-for="spec in specs" :key="spec.label">
-                  <td class="px-4 py-3 text-gray-600 font-black text-xs uppercase tracking-wide w-36 bg-gray-50">{{ spec.label }}</td>
-                  <td class="px-4 py-3 font-semibold text-gray-900">{{ spec.value }}</td>
+                  <td class="px-3 sm:px-4 py-3 text-gray-600 font-black text-xs uppercase tracking-wide w-28 sm:w-36 bg-gray-50">{{ spec.label }}</td>
+                  <td class="px-3 sm:px-4 py-3 font-semibold text-gray-900 break-words">{{ spec.value }}</td>
                 </tr>
               </tbody>
             </table>
@@ -234,7 +234,7 @@
             </div>
             <div v-show="formOpen">
               <form @submit.prevent="submitInquiry" class="p-4 space-y-3">
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">{{ locale === 'ja' ? 'お名前 *' : 'Name *' }}</label>
                     <input v-model="inquiry.full_name" required
@@ -319,16 +319,16 @@
       </div>
 
       <!-- Recently viewed -->
-      <div v-if="recentlyViewed.length" class="mt-14 pt-10 border-t border-gray-200">
+      <div v-if="recentlyViewed.length" class="mt-12 sm:mt-14 pt-8 sm:pt-10 border-t border-gray-200">
         <h2 class="text-xl font-black text-gray-900 mb-6">{{ locale === 'ja' ? '最近見た車両' : 'Recently Viewed' }}</h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <CarCard v-for="r in recentlyViewed" :key="r.id" :car="r" :locale="locale" />
         </div>
       </div>
 
       <!-- Related cars -->
-      <div v-if="related && related.length" class="mt-14 pt-10 border-t border-gray-200">
-        <div class="flex items-center justify-between mb-6">
+      <div v-if="related && related.length" class="mt-12 sm:mt-14 pt-8 sm:pt-10 border-t border-gray-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
           <h2 class="text-xl font-black text-gray-900">
             {{ locale === 'ja' ? `同じ ${makeLabel(car.make, locale)} の車両` : `More ${car.make} Vehicles` }}
           </h2>
@@ -337,7 +337,7 @@
             {{ locale === 'ja' ? `${makeLabel(car.make, locale)}を全て見る →` : `All ${car.make} →` }}
           </Link>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <CarCard v-for="r in related" :key="r.id" :car="r" :locale="locale" />
         </div>
       </div>

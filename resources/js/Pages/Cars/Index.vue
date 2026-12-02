@@ -28,7 +28,7 @@
 
         <!-- Sidebar -->
         <aside :class="['w-full lg:w-64 shrink-0', filterOpen ? 'block' : 'hidden lg:block']">
-          <div class="border border-gray-200 rounded-xl overflow-hidden sticky top-20">
+          <div class="border border-gray-200 rounded-xl overflow-hidden lg:sticky lg:top-20">
 
             <div class="bg-gray-900 px-4 py-3 flex items-center justify-between">
               <h2 class="text-white text-sm font-bold">{{ locale === 'ja' ? '絞り込み条件' : 'Filters' }}</h2>
@@ -191,7 +191,7 @@
             <div v-else class="flex-1 hidden sm:block" />
 
             <!-- Sort + View controls -->
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto shrink-0">
               <select v-model="form.sort"
                 class="text-xs border border-gray-300 rounded-lg px-2.5 py-1.5 bg-white text-gray-700 focus:outline-none focus:border-blue-500 font-semibold">
                 <option value="newest">{{ locale === 'ja' ? '新着順' : 'Newest' }}</option>

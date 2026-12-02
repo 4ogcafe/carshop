@@ -96,7 +96,7 @@
           </span>
         </div>
 
-        <div class="pt-2.5 border-t border-gray-100 flex items-end justify-between">
+        <div class="pt-2.5 border-t border-gray-100 flex flex-wrap items-end justify-between gap-x-2 gap-y-1">
           <div>
             <span class="text-xs text-gray-500 font-medium">{{ locale === 'ja' ? '本体価格' : 'Price' }}</span>
             <div class="text-xl font-black text-blue-700 leading-tight">

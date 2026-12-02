@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\CarListing;
 use App\Observers\CarListingObserver;
+use App\Services\MailConfigService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -18,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         CarListing::observe(CarListingObserver::class);
+        MailConfigService::apply();
 
         RateLimiter::for('public-forms', function (Request $request) {
             return Limit::perMinute(5)->by($request->ip());

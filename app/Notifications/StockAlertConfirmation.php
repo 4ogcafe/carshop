@@ -27,9 +27,11 @@ class StockAlertConfirmation extends Notification
             ->greeting($ja ? "{$name} 様" : "Hello {$name}");
 
         if ($ja) {
-            $mail->line('ご希望に近い車両が入荷したら、このメールアドレスにお知らせします。');
+            $mail->line('ご希望に近い車両が入荷したら、このメールアドレスにお知らせします。')
+                ->action('在庫一覧を見る', url('/ja/cars'));
         } else {
-            $mail->line('We will email you when a car close to your request arrives.');
+            $mail->line('We will email you when a car close to your request arrives.')
+                ->action('Browse Inventory', url('/en/cars'));
         }
 
         return $mail;

@@ -1,256 +1,455 @@
 <template>
   <AppLayout>
-    <!-- Hero with expanded Quick Search -->
-    <section class="bg-gray-950">
-      <div class="max-w-7xl mx-auto px-4 py-10 md:py-14">
-        <div class="flex w-full min-w-0 flex-col-reverse lg:grid lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+    <!-- Hero: Stock List showcase -->
+    <section class="relative overflow-hidden bg-gray-950">
+      <img
+        v-if="heroBackgroundUrl"
+        :src="heroBackgroundUrl"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+      />
 
-          <!-- LEFT: Headline + Search -->
-          <div class="w-full min-w-0">
-            <p class="text-blue-400 text-xs font-black uppercase tracking-[0.2em] mb-3">
-              {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
-            </p>
-            <h1 class="text-4xl md:text-5xl font-black text-white leading-[1.15] mb-4 tracking-tight">
-              {{ locale === 'ja' ? '栃木市の中古車を、正直な価格で。' : 'Used cars in Tochigi, at an honest price.' }}
-            </h1>
-            <p class="text-gray-300 text-base leading-relaxed mb-6 font-medium">
-              {{ locale === 'ja'
-                ? 'バクリモーターは厳選した優良中古車を取り揃えています。購入から納車まで丁寧にサポートします。'
-                : 'Bakuri Motor offers a hand-picked selection of quality used cars. We support you from purchase to delivery.' }}
-            </p>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 pt-5 pb-10 sm:pt-7 sm:pb-12 md:pt-8 md:pb-14">
+        <!-- Top corners: Left brand image (below navbar logo) + Right dynamic corner image -->
+        <div class="flex items-center justify-between gap-3 mb-4 lg:mb-0">
+          <div class="min-w-0 lg:absolute lg:top-6 lg:left-4">
+            <img
+              src="/images/hero-brand-logo.png?v=2"
+              alt="Bakuri Motor - Used Cars in Japan"
+              class="max-h-12 sm:max-h-16 md:max-h-20 lg:max-h-24 w-auto object-contain [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
+            />
+          </div>
 
-            <!-- Expanded search box -->
-            <div class="w-full bg-white rounded-2xl p-4 sm:p-5 shadow-2xl">
-              <p class="text-xs font-black text-gray-500 uppercase tracking-[0.15em] mb-4">
-                {{ locale === 'ja' ? '在庫を絞り込む' : 'Search Inventory' }}
-              </p>
+          <div
+            v-if="heroCornerUrl"
+            class="min-w-0 lg:absolute lg:top-6 lg:right-4"
+          >
+            <img
+              :src="heroCornerUrl"
+              :alt="locale === 'ja' ? 'バクリモーター' : 'Bakuri Motor'"
+              class="max-h-12 sm:max-h-16 md:max-h-20 lg:max-h-24 w-auto object-contain drop-shadow-md"
+            />
+          </div>
+        </div>
 
-              <!-- Row 1: Make / Body Type / Price -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-                <div class="relative">
-                  <label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-black text-gray-500 uppercase tracking-wider">{{ locale === 'ja' ? 'メーカー' : 'Make' }}</label>
-                  <select v-model="search.make"
-                    class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-800 bg-white focus:outline-none focus:border-blue-500 appearance-none">
-                    <option value="">{{ locale === 'ja' ? '全メーカー' : 'All Makes' }}</option>
-                    <option v-for="m in makes" :key="m.value" :value="m.value">{{ locale === 'ja' ? m.label : m.value }}</option>
-                  </select>
-                </div>
-                <div class="relative">
-                  <label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-black text-gray-500 uppercase tracking-wider">{{ locale === 'ja' ? 'ボディタイプ' : 'Body' }}</label>
-                  <select v-model="search.body_type"
-                    class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-800 bg-white focus:outline-none focus:border-blue-500 appearance-none">
-                    <option value="">{{ locale === 'ja' ? '全タイプ' : 'All Types' }}</option>
-                    <option v-for="b in bodyTypes" :key="b.value" :value="b.value">{{ locale === 'ja' ? b.label : b.value }}</option>
-                  </select>
-                </div>
-                <div class="relative">
-                  <label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-black text-gray-500 uppercase tracking-wider">{{ locale === 'ja' ? '予算上限' : 'Max Budget' }}</label>
-                  <select v-model="search.price_max"
-                    class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-800 bg-white focus:outline-none focus:border-blue-500 appearance-none">
-                    <option value="">{{ locale === 'ja' ? '上限なし' : 'Any' }}</option>
-                    <option value="500000">{{ locale === 'ja' ? '50万円以下' : 'Under ¥500K' }}</option>
-                    <option value="1000000">{{ locale === 'ja' ? '100万円以下' : 'Under ¥1M' }}</option>
-                    <option value="1500000">{{ locale === 'ja' ? '150万円以下' : 'Under ¥1.5M' }}</option>
-                    <option value="2000000">{{ locale === 'ja' ? '200万円以下' : 'Under ¥2M' }}</option>
-                    <option value="3000000">{{ locale === 'ja' ? '300万円以下' : 'Under ¥3M' }}</option>
-                    <option value="5000000">{{ locale === 'ja' ? '500万円以下' : 'Under ¥5M' }}</option>
-                  </select>
-                </div>
-              </div>
+        <!-- Centered headline & subtitle -->
+        <div class="text-center max-w-5xl mx-auto lg:pt-8 lg:px-52">
+          <h1
+            :class="[
+              'text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance',
+              heroBackgroundUrl
+                ? 'text-[#0b1f4d] [text-shadow:0_0_14px_rgba(255,255,255,0.95),0_1px_3px_rgba(255,255,255,0.95)]'
+                : 'text-white',
+            ]"
+          >
+            {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
+          </h1>
+          <p
+            :class="[
+              'text-sm sm:text-base font-bold mt-2.5 text-balance',
+              heroBackgroundUrl
+                ? 'text-slate-900 [text-shadow:0_0_12px_rgba(255,255,255,0.95),0_1px_2px_rgba(255,255,255,0.95)]'
+                : 'text-gray-300',
+            ]"
+          >
+            {{ locale === 'ja' ? heroSubtitleJa : heroSubtitleEn }}
+          </p>
+        </div>
 
-              <!-- Row 2: Year / Mileage / Fuel -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-                <div class="relative">
-                  <label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-black text-gray-500 uppercase tracking-wider">{{ locale === 'ja' ? '年式' : 'Year' }}</label>
-                  <div class="flex border-2 border-gray-200 rounded-xl overflow-hidden focus-within:border-blue-500 transition-colors">
-                    <select v-model="search.year_min"
-                      class="flex-1 px-2 py-2.5 text-sm font-semibold text-gray-800 bg-white focus:outline-none appearance-none border-r border-gray-200">
-                      <option value="">{{ locale === 'ja' ? '最小' : 'From' }}</option>
-                      <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}{{ locale === 'ja' ? '年' : '' }}</option>
-                    </select>
-                    <select v-model="search.year_max"
-                      class="flex-1 px-2 py-2.5 text-sm font-semibold text-gray-800 bg-white focus:outline-none appearance-none">
-                      <option value="">{{ locale === 'ja' ? '最大' : 'To' }}</option>
-                      <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}{{ locale === 'ja' ? '年' : '' }}</option>
-                    </select>
+        <!-- Dynamic newly listed cars slider -->
+        <div
+          v-if="heroCars.length"
+          class="mt-8 sm:mt-10 relative"
+          @mouseenter="pauseHeroSlider"
+          @mouseleave="resumeHeroSlider"
+          @touchstart.passive="onHeroTouchStart"
+          @touchend="onHeroTouchEnd"
+        >
+          <!-- Prev / Next arrows -->
+          <button
+            v-if="heroMaxIndex > 0"
+            type="button"
+            @click="heroPrev"
+            :aria-label="locale === 'ja' ? '前の車両' : 'Previous car'"
+            class="absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-blue-700 text-slate-800 hover:text-white shadow-lg border border-slate-200/80 flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            v-if="heroMaxIndex > 0"
+            type="button"
+            @click="heroNext"
+            :aria-label="locale === 'ja' ? '次の車両' : 'Next car'"
+            class="absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-blue-700 text-slate-800 hover:text-white shadow-lg border border-slate-200/80 flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- Slider viewport -->
+          <div class="overflow-hidden -mx-2 sm:-mx-2.5">
+            <div
+              class="flex transition-transform duration-500 ease-out will-change-transform"
+              :style="{ transform: `translateX(-${heroSlideIndex * (100 / heroVisibleCount)}%)` }"
+            >
+              <div
+                v-for="car in heroCars"
+                :key="car.id"
+                class="w-full sm:w-1/2 lg:w-1/4 shrink-0 grow-0 px-2 sm:px-2.5"
+              >
+                <Link
+                  :href="`/${locale}/cars/${car.id}`"
+                  class="group bg-white rounded-xl p-2.5 shadow-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full border border-white/80"
+                >
+                  <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-gray-100">
+                    <img
+                      v-if="car.photos && car.photos.length"
+                      :src="mediaUrl(car.photos[0])"
+                      :alt="`${makeLabel(car.make, locale)} ${car.model}`"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div
+                      v-else
+                      class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex flex-col items-center justify-center gap-1.5"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.25">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 6H8l-3 6h14l-1-3.5" />
+                      </svg>
+                      <span class="text-gray-500 text-xs font-medium">{{ locale === 'ja' ? '写真準備中' : 'Photo coming soon' }}</span>
+                    </div>
+                    <span class="absolute top-2 left-2 bg-blue-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow">
+                      NEW
+                    </span>
+                    <SoldWatermark v-if="car.status === 'sold'" />
                   </div>
-                </div>
-                <div class="relative">
-                  <label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-black text-gray-500 uppercase tracking-wider">{{ locale === 'ja' ? '走行距離(km以下)' : 'Max Mileage' }}</label>
-                  <select v-model="search.mileage_max"
-                    class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-800 bg-white focus:outline-none focus:border-blue-500 appearance-none">
-                    <option value="">{{ locale === 'ja' ? '指定なし' : 'Any' }}</option>
-                    <option value="30000">{{ locale === 'ja' ? '3万km以下' : 'Under 30,000 km' }}</option>
-                    <option value="50000">{{ locale === 'ja' ? '5万km以下' : 'Under 50,000 km' }}</option>
-                    <option value="80000">{{ locale === 'ja' ? '8万km以下' : 'Under 80,000 km' }}</option>
-                    <option value="100000">{{ locale === 'ja' ? '10万km以下' : 'Under 100,000 km' }}</option>
-                    <option value="150000">{{ locale === 'ja' ? '15万km以下' : 'Under 150,000 km' }}</option>
-                  </select>
-                </div>
-                <div class="relative">
-                  <label class="absolute -top-2 left-3 bg-white px-1 text-[10px] font-black text-gray-500 uppercase tracking-wider">{{ locale === 'ja' ? '燃料タイプ' : 'Fuel' }}</label>
-                  <select v-model="search.fuel_type"
-                    class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-800 bg-white focus:outline-none focus:border-blue-500 appearance-none">
-                    <option value="">{{ locale === 'ja' ? '全タイプ' : 'All' }}</option>
-                    <option value="gasoline">{{ locale === 'ja' ? 'ガソリン' : 'Gasoline' }}</option>
-                    <option value="hybrid">{{ locale === 'ja' ? 'ハイブリッド' : 'Hybrid' }}</option>
-                    <option value="ev">EV</option>
-                    <option value="diesel">{{ locale === 'ja' ? 'ディーゼル' : 'Diesel' }}</option>
-                  </select>
-                </div>
-              </div>
 
-              <!-- Row 3: Transmission + Search -->
-              <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-                <div class="sm:w-auto">
-                  <p class="text-[10px] font-black text-gray-500 uppercase tracking-wider mb-1.5">{{ locale === 'ja' ? 'ミッション' : 'Trans.' }}</p>
-                  <div class="flex gap-1.5">
-                    <button v-for="t in [{ val: '', label: locale === 'ja' ? '全て' : 'All' }, { val: 'at', label: 'AT' }, { val: 'mt', label: 'MT' }]"
-                      :key="t.val" type="button"
-                      @click="search.transmission = t.val"
-                      :class="['px-3.5 py-2 text-xs font-black rounded-lg border-2 transition-colors',
-                        search.transmission === t.val
-                          ? 'bg-blue-700 border-blue-700 text-white'
-                          : 'bg-white border-gray-200 text-gray-600 hover:border-blue-300']">
-                      {{ t.label }}
-                    </button>
+                  <div class="pt-3 px-1 pb-1 flex-1 flex flex-col">
+                    <h2 class="text-gray-900 text-base sm:text-lg font-extrabold leading-snug line-clamp-1 group-hover:text-blue-700 transition-colors">
+                      {{ makeLabel(car.make, locale) }} {{ car.model }}
+                    </h2>
+                    <p class="text-gray-600 text-sm font-medium mt-0.5">
+                      {{ car.year }}{{ locale === 'ja' ? '年' : '' }} • {{ car.mileage.toLocaleString() }} km
+                    </p>
+                    <div class="text-red-600 text-xl sm:text-2xl font-black tracking-tight mt-2">
+                      ¥{{ car.price.toLocaleString() }}
+                    </div>
                   </div>
-                </div>
-                <button @click="doSearch"
-                  class="flex-1 bg-blue-700 hover:bg-blue-800 text-white font-black py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm tracking-wide sm:mt-5">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                  {{ locale === 'ja' ? '在庫を検索する' : 'Search Inventory' }}
-                </button>
+                </Link>
               </div>
             </div>
           </div>
 
-          <!-- RIGHT: New arrivals slider -->
-          <div v-if="recent && recent.length" class="w-full min-w-0 flex flex-col gap-3 sm:gap-4">
-            <div class="flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="text-blue-400 text-xs font-black uppercase tracking-[0.2em]">NEW ARRIVAL</p>
-                <h2 class="text-white text-lg sm:text-xl font-black tracking-tight mt-0.5">{{ locale === 'ja' ? '新着入荷車両' : 'Latest Stock' }}</h2>
-              </div>
-              <div class="flex gap-2 shrink-0">
-                <button @click="sliderPrev"
-                  class="w-9 h-9 rounded-full bg-gray-800 hover:bg-blue-700 text-white flex items-center justify-center transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <button @click="sliderNext"
-                  class="w-9 h-9 rounded-full bg-gray-800 hover:bg-blue-700 text-white flex items-center justify-center transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+          <!-- Dot indicators -->
+          <div v-if="heroMaxIndex > 0" class="mt-4 flex justify-center gap-1.5">
+            <button
+              v-for="idx in heroMaxIndex + 1"
+              :key="idx"
+              type="button"
+              @click="goHeroSlide(idx - 1)"
+              :aria-label="`Slide ${idx}`"
+              :class="[
+                'h-2 rounded-full transition-all duration-300 cursor-pointer',
+                heroSlideIndex === idx - 1
+                  ? 'w-6 bg-blue-700 shadow-sm'
+                  : 'w-2 bg-white/80 hover:bg-white shadow-sm',
+              ]"
+            />
+          </div>
+        </div>
 
-            <!-- Slide card -->
-            <div class="relative w-full min-w-0 overflow-hidden rounded-2xl bg-gray-900 border border-gray-800 shadow-2xl"
-              @mouseenter="pauseSlider" @mouseleave="resumeSlider"
-              @touchstart.passive="onTouchStart" @touchend="onTouchEnd">
+        <!-- Centered CTA button -->
+        <div class="mt-8 flex justify-center">
+          <Link
+            :href="`/${locale}/cars`"
+            class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-8 py-3 rounded-full text-sm sm:text-base shadow-lg hover:shadow-xl transition-all"
+          >
+            <span>{{ locale === 'ja' ? '在庫車両をもっと見る' : 'View More Cars' }}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </section>
 
-              <div class="flex w-full transition-transform duration-500 ease-out"
-                :style="{ transform: `translateX(-${sliderIndex * 100}%)` }">
-                <div v-for="(car, i) in recent" :key="car.id" class="w-full max-w-full shrink-0 grow-0 basis-full min-w-0">
-                  <Link :href="`/${locale}/cars/${car.id}`" class="block min-w-0">
-                    <div class="relative aspect-[4/3] sm:aspect-video">
-                      <img v-if="car.photos && car.photos.length"
-                        :src="mediaUrl(car.photos[0])"
-                        :alt="`${car.make} ${car.model}`"
-                        class="w-full h-full object-cover" />
-                      <div v-else
-                        class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex flex-col items-center justify-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M13 6H8l-3 6h14l-1-3.5" />
-                        </svg>
-                        <span class="text-gray-500 text-sm font-medium">{{ locale === 'ja' ? '写真準備中' : 'Photo coming soon' }}</span>
-                      </div>
-                      <SoldWatermark v-if="car.status === 'sold'" />
-
-                      <div class="absolute top-3 left-3">
-                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-1 rounded-lg shadow">NEW</span>
-                      </div>
-                      <div class="absolute top-3 right-3 bg-black/50 text-white text-xs font-semibold px-2.5 py-1 rounded-lg">
-                        {{ i + 1 }} / {{ recent.length }}
-                      </div>
-                      <div class="absolute bottom-3 left-3">
-                        <span class="bg-black/60 text-white text-xs font-bold px-2.5 py-1 rounded-lg">{{ fuelLabel(car.fuel_type) }}</span>
-                      </div>
-                      <div class="absolute bottom-3 right-3 flex items-center gap-1 bg-white/85 backdrop-blur-sm rounded-lg px-2 py-1 pointer-events-none max-w-[46%]">
-                        <img src="/images/logo.webp" alt="Bakuri Motor" class="h-5 w-auto shrink-0" />
-                        <span class="hidden min-[400px]:inline text-[9px] font-black text-gray-700 tracking-tight leading-none truncate">バクリモーター</span>
-                      </div>
-                    </div>
-                  </Link>
-
-                  <div class="p-4 sm:p-5">
-                    <div class="flex items-start justify-between gap-3 mb-3">
-                      <div class="min-w-0">
-                        <h3 class="text-white text-base sm:text-xl font-black leading-snug break-words">{{ makeLabel(car.make, locale) }} {{ car.model }}</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm font-medium mt-0.5 break-words">
-                          {{ car.year }}{{ locale === 'ja' ? '年式' : '' }} · {{ car.body_type }} · {{ car.transmission?.toUpperCase() }}
-                        </p>
-                      </div>
-                      <div v-if="car.condition_grade"
-                        class="shrink-0 bg-blue-900/60 border border-blue-700 text-blue-300 text-xs font-black px-2 py-1 rounded-lg">
-                        {{ car.condition_grade }}
-                      </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm mb-4 pb-4 border-b border-gray-800">
-                      <div class="flex items-center gap-1.5 text-gray-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                        <span class="font-semibold">{{ car.mileage.toLocaleString() }} km</span>
-                      </div>
-                      <div v-if="car.inspection_expiry" class="flex items-center gap-1.5 text-gray-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span class="font-semibold">{{ locale === 'ja' ? '車検あり' : 'Inspected' }}</span>
-                      </div>
-                    </div>
-
-                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <div>
-                        <div class="text-gray-400 text-xs font-semibold">{{ locale === 'ja' ? '本体価格' : 'Price' }}</div>
-                        <div class="text-blue-400 text-2xl font-black leading-tight">¥{{ car.price.toLocaleString() }}</div>
-                        <div class="text-gray-500 text-xs">{{ locale === 'ja' ? '(税込)' : '(incl. tax)' }}</div>
-                      </div>
-                      <Link :href="`/${locale}/cars/${car.id}`"
-                        class="bg-blue-700 hover:bg-blue-600 text-white font-black px-6 py-3 rounded-xl text-sm transition-colors shadow-lg text-center sm:shrink-0">
-                        {{ locale === 'ja' ? '詳細を見る →' : 'View Details →' }}
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Progress bar -->
-              <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-800">
-                <div class="h-full bg-blue-600 transition-none"
-                  :style="{ width: `${progressPct}%`, transition: paused ? 'none' : 'width linear' }"
-                  :class="paused ? '' : 'duration-[4000ms]'" />
+    <!-- Quick Search -->
+    <section class="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200/70 py-8 sm:py-10">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="w-full bg-white rounded-2xl p-5 sm:p-7 shadow-[0_8px_30px_rgb(15,23,42,0.07)] border border-slate-200/80">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="text-base sm:text-lg font-black text-slate-900 leading-tight">
+                  {{ locale === 'ja' ? '理想の1台をかんたん検索' : 'Find Your Next Car' }}
+                </h2>
+                <p class="text-xs text-slate-500 font-medium mt-0.5">
+                  {{ locale === 'ja' ? 'メーカー・タイプ・ご予算からすぐに探せます' : 'Filter by make, body type, or budget in seconds' }}
+                </p>
               </div>
             </div>
 
-            <!-- Dot navigation -->
-            <div class="flex justify-center gap-1.5">
-              <button v-for="(_, i) in recent" :key="i"
-                @click="goSlide(i)"
-                :class="['rounded-full transition-all duration-300',
-                  i === sliderIndex ? 'bg-blue-500 w-6 h-2' : 'bg-gray-700 hover:bg-gray-500 w-2 h-2']" />
+            <span class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-100 rounded-full px-3.5 py-1 text-xs font-extrabold">
+              <span class="w-2 h-2 rounded-full bg-blue-600" />
+              {{ locale === 'ja' ? `現在 ${totalAvailable} 台掲載中` : `${totalAvailable} cars in stock` }}
+            </span>
+          </div>
+
+          <!-- Primary Search Row -->
+          <form @submit.prevent="doSearch" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+            <!-- Make -->
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                {{ locale === 'ja' ? 'メーカー' : 'Make' }}
+              </label>
+              <div class="relative">
+                <select
+                  v-model="search.make"
+                  class="w-full appearance-none bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 rounded-xl pl-3.5 pr-9 py-3 text-sm font-semibold text-slate-900 focus:outline-none transition-all cursor-pointer"
+                >
+                  <option value="">{{ locale === 'ja' ? 'すべてのメーカー' : 'All Makes' }}</option>
+                  <option v-for="m in makes" :key="m.value" :value="m.value">
+                    {{ locale === 'ja' ? m.label : m.value }} ({{ m.count }})
+                  </option>
+                </select>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Body Type -->
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                {{ locale === 'ja' ? 'ボディタイプ' : 'Body Type' }}
+              </label>
+              <div class="relative">
+                <select
+                  v-model="search.body_type"
+                  class="w-full appearance-none bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 rounded-xl pl-3.5 pr-9 py-3 text-sm font-semibold text-slate-900 focus:outline-none transition-all cursor-pointer"
+                >
+                  <option value="">{{ locale === 'ja' ? 'すべてのタイプ' : 'All Types' }}</option>
+                  <option v-for="b in bodyTypes" :key="b.value" :value="b.value">
+                    {{ locale === 'ja' ? b.label : b.value }} ({{ b.count }})
+                  </option>
+                </select>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Max Budget -->
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                {{ locale === 'ja' ? 'ご予算上限' : 'Max Budget' }}
+              </label>
+              <div class="relative">
+                <select
+                  v-model="search.price_max"
+                  class="w-full appearance-none bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 rounded-xl pl-3.5 pr-9 py-3 text-sm font-semibold text-slate-900 focus:outline-none transition-all cursor-pointer"
+                >
+                  <option value="">{{ locale === 'ja' ? '上限なし' : 'Any Budget' }}</option>
+                  <option value="500000">{{ locale === 'ja' ? '50万円以下' : 'Under ¥500K' }}</option>
+                  <option value="1000000">{{ locale === 'ja' ? '100万円以下' : 'Under ¥1M' }}</option>
+                  <option value="1500000">{{ locale === 'ja' ? '150万円以下' : 'Under ¥1.5M' }}</option>
+                  <option value="2000000">{{ locale === 'ja' ? '200万円以下' : 'Under ¥2M' }}</option>
+                  <option value="3000000">{{ locale === 'ja' ? '300万円以下' : 'Under ¥3M' }}</option>
+                  <option value="5000000">{{ locale === 'ja' ? '500万円以下' : 'Under ¥5M' }}</option>
+                </select>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Submit CTA -->
+            <div class="lg:col-span-3">
+              <button
+                type="submit"
+                class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-black py-3 px-5 rounded-xl text-sm shadow-md shadow-blue-600/20 hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>{{ locale === 'ja' ? 'この条件で検索' : 'Search Cars' }}</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Popular Quick Chips + More Filters Toggle -->
+          <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-400 mr-1">
+                {{ locale === 'ja' ? '人気の条件:' : 'Quick pick:' }}
+              </span>
+              <button
+                v-for="chip in quickSearchChips"
+                :key="chip.label"
+                type="button"
+                @click="quickSearch(chip.params)"
+                class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-transparent hover:border-blue-200 transition-colors cursor-pointer"
+              >
+                {{ chip.label }}
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button
+                v-if="activeFilterCount > 0"
+                type="button"
+                @click="resetSearch"
+                class="text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+              >
+                {{ locale === 'ja' ? '条件をクリア' : 'Reset' }}
+              </button>
+              <button
+                type="button"
+                @click="showAdvancedSearch = !showAdvancedSearch"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-700 hover:text-blue-900 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                </svg>
+                <span>{{ locale === 'ja' ? '詳細条件' : 'More Filters' }}</span>
+                <span
+                  v-if="advancedFilterCount > 0"
+                  class="bg-blue-700 text-white text-[10px] font-black rounded-full w-4 h-4 inline-flex items-center justify-center"
+                >
+                  {{ advancedFilterCount }}
+                </span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  :class="['w-3.5 h-3.5 transition-transform duration-200', showAdvancedSearch ? 'rotate-180' : '']"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
             </div>
           </div>
 
+          <!-- Expandable Advanced Filters -->
+          <div
+            v-if="showAdvancedSearch"
+            class="mt-4 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end"
+          >
+            <!-- Keyword -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                {{ locale === 'ja' ? 'キーワード' : 'Keyword' }}
+              </label>
+              <input
+                v-model="search.keyword"
+                type="text"
+                @keyup.enter="doSearch"
+                :placeholder="locale === 'ja' ? '例: N-BOX, プリウス' : 'e.g. N-BOX, Prius'"
+                class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all"
+              />
+            </div>
+
+            <!-- Year Range -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                {{ locale === 'ja' ? '年式' : 'Year' }}
+              </label>
+              <div class="flex bg-slate-50 border border-slate-200 focus-within:border-blue-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/15 rounded-xl overflow-hidden transition-all">
+                <select
+                  v-model="search.year_min"
+                  class="flex-1 bg-transparent px-2.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none border-r border-slate-200 cursor-pointer"
+                >
+                  <option value="">{{ locale === 'ja' ? '指定なし' : 'From' }}</option>
+                  <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}{{ locale === 'ja' ? '年' : '' }}</option>
+                </select>
+                <select
+                  v-model="search.year_max"
+                  class="flex-1 bg-transparent px-2.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none cursor-pointer"
+                >
+                  <option value="">{{ locale === 'ja' ? '指定なし' : 'To' }}</option>
+                  <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}{{ locale === 'ja' ? '年' : '' }}</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Mileage -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                {{ locale === 'ja' ? '走行距離' : 'Max Mileage' }}
+              </label>
+              <div class="relative">
+                <select
+                  v-model="search.mileage_max"
+                  class="w-full appearance-none bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none transition-all cursor-pointer"
+                >
+                  <option value="">{{ locale === 'ja' ? '指定なし' : 'Any' }}</option>
+                  <option value="30000">{{ locale === 'ja' ? '3万km以下' : 'Under 30,000 km' }}</option>
+                  <option value="50000">{{ locale === 'ja' ? '5万km以下' : 'Under 50,000 km' }}</option>
+                  <option value="80000">{{ locale === 'ja' ? '8万km以下' : 'Under 80,000 km' }}</option>
+                  <option value="100000">{{ locale === 'ja' ? '10万km以下' : 'Under 100,000 km' }}</option>
+                  <option value="150000">{{ locale === 'ja' ? '15万km以下' : 'Under 150,000 km' }}</option>
+                </select>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Fuel Type -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                {{ locale === 'ja' ? '燃料タイプ' : 'Fuel Type' }}
+              </label>
+              <div class="relative">
+                <select
+                  v-model="search.fuel_type"
+                  class="w-full appearance-none bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none transition-all cursor-pointer"
+                >
+                  <option value="">{{ locale === 'ja' ? 'すべて' : 'All' }}</option>
+                  <option value="gasoline">{{ locale === 'ja' ? 'ガソリン' : 'Gasoline' }}</option>
+                  <option value="hybrid">{{ locale === 'ja' ? 'ハイブリッド' : 'Hybrid' }}</option>
+                  <option value="ev">EV</option>
+                  <option value="diesel">{{ locale === 'ja' ? 'ディーゼル' : 'Diesel' }}</option>
+                </select>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Transmission -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">
+                {{ locale === 'ja' ? 'ミッション' : 'Transmission' }}
+              </label>
+              <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                <button
+                  v-for="t in [{ val: '', label: locale === 'ja' ? '全て' : 'All' }, { val: 'at', label: 'AT' }, { val: 'mt', label: 'MT' }]"
+                  :key="t.val"
+                  type="button"
+                  @click="search.transmission = t.val"
+                  :class="[
+                    'py-2 text-xs font-extrabold rounded-lg transition-all cursor-pointer',
+                    search.transmission === t.val
+                      ? 'bg-white text-blue-700 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900',
+                  ]"
+                >
+                  {{ t.label }}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -259,42 +458,42 @@
     <div class="bg-white border-b-2 border-gray-100">
       <div class="max-w-7xl mx-auto px-4">
         <div class="grid grid-cols-3 divide-x-2 divide-gray-100">
-          <div class="py-5 px-4 text-center">
-            <div class="text-3xl font-black text-gray-900 tracking-tight">{{ totalAvailable }}</div>
-            <div class="text-xs text-gray-500 mt-1 font-bold uppercase tracking-wider">{{ locale === 'ja' ? '在庫台数' : 'Cars in Stock' }}</div>
+          <div class="py-4 px-2 sm:py-5 sm:px-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">{{ totalAvailable }}</div>
+            <div class="text-[11px] sm:text-xs text-gray-500 mt-1 font-bold uppercase tracking-wider">{{ locale === 'ja' ? '在庫台数' : 'Cars in Stock' }}</div>
           </div>
-          <div class="py-5 px-4 text-center">
-            <div class="text-2xl font-black text-gray-900">{{ locale === 'ja' ? '全車' : 'All Cars' }}</div>
-            <div class="text-xs text-gray-500 mt-1 font-bold uppercase tracking-wider">{{ locale === 'ja' ? '品質チェック済み' : 'Quality Checked' }}</div>
+          <div class="py-4 px-2 sm:py-5 sm:px-4 text-center">
+            <div class="text-lg sm:text-2xl font-black text-gray-900">{{ locale === 'ja' ? '全車' : 'All Cars' }}</div>
+            <div class="text-[11px] sm:text-xs text-gray-500 mt-1 font-bold uppercase tracking-wider">{{ locale === 'ja' ? '品質チェック済み' : 'Quality Checked' }}</div>
           </div>
-          <div class="py-5 px-4 text-center">
-            <div class="text-2xl font-black text-gray-900">{{ locale === 'ja' ? '即日' : 'Same Day' }}</div>
-            <div class="text-xs text-gray-500 mt-1 font-bold uppercase tracking-wider">{{ locale === 'ja' ? 'お問い合わせ対応' : 'Response' }}</div>
+          <div class="py-4 px-2 sm:py-5 sm:px-4 text-center">
+            <div class="text-lg sm:text-2xl font-black text-gray-900">{{ locale === 'ja' ? '即日' : 'Same Day' }}</div>
+            <div class="text-[11px] sm:text-xs text-gray-500 mt-1 font-bold uppercase tracking-wider">{{ locale === 'ja' ? 'お問い合わせ対応' : 'Response' }}</div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- メーカーから探す -->
-    <section class="bg-white py-12 border-b border-gray-100">
+    <section class="bg-white py-10 sm:py-12 border-b border-gray-100">
       <div class="max-w-7xl mx-auto px-4">
-        <div class="flex items-end justify-between mb-6">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
           <div>
             <p class="text-xs font-black text-blue-600 uppercase tracking-[0.2em] mb-1">MAKER</p>
-            <h2 class="text-2xl font-black text-gray-900 tracking-tight">{{ locale === 'ja' ? 'メーカーから探す' : 'Search by Make' }}</h2>
+            <h2 class="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">{{ locale === 'ja' ? 'メーカーから探す' : 'Search by Make' }}</h2>
           </div>
           <Link :href="`/${locale}/cars`" class="text-sm font-bold text-blue-700 hover:text-blue-900">
             {{ locale === 'ja' ? 'すべての在庫 →' : 'All inventory →' }}
           </Link>
         </div>
-        <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+        <div class="grid grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
           <Link
             v-for="make in makes"
             :key="make.value"
             :href="`/${locale}/cars?make=${encodeURIComponent(make.value)}`"
-            class="group flex flex-col items-center bg-gray-50 border-2 border-gray-200 rounded-2xl p-4 hover:border-blue-500 hover:bg-white hover:shadow-md transition-all">
+            class="group flex flex-col items-center bg-gray-50 border-2 border-gray-200 rounded-2xl p-3 sm:p-4 hover:border-blue-500 hover:bg-white hover:shadow-md transition-all min-w-0">
             <CatalogIcon kind="make" :name="make.value" class="mb-1.5" />
-            <span class="text-sm font-black text-gray-800 group-hover:text-blue-700 text-center leading-tight">{{ locale === 'ja' ? make.label : make.value }}</span>
+            <span class="text-xs sm:text-sm font-black text-gray-800 group-hover:text-blue-700 text-center leading-tight">{{ locale === 'ja' ? make.label : make.value }}</span>
             <span class="text-xs text-gray-400 mt-1 font-semibold">{{ make.count }}{{ locale === 'ja' ? '台' : '' }}</span>
           </Link>
         </div>
@@ -302,21 +501,21 @@
     </section>
 
     <!-- ボディタイプから検索 -->
-    <section class="bg-gray-50 py-12 border-b border-gray-100">
+    <section class="bg-gray-50 py-10 sm:py-12 border-b border-gray-100">
       <div class="max-w-7xl mx-auto px-4">
         <div class="mb-6">
           <p class="text-xs font-black text-blue-600 uppercase tracking-[0.2em] mb-1">BODY TYPE</p>
-          <h2 class="text-2xl font-black text-gray-900 tracking-tight">{{ locale === 'ja' ? 'ボディタイプから検索' : 'Search by Body Type' }}</h2>
+          <h2 class="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">{{ locale === 'ja' ? 'ボディタイプから検索' : 'Search by Body Type' }}</h2>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
           <Link
             v-for="body in bodyTypes"
             :key="body.value"
             :href="`/${locale}/cars?body_type=${encodeURIComponent(body.value)}`"
-            class="group flex items-center gap-3 bg-white border-2 border-gray-200 rounded-2xl px-4 py-4 hover:border-blue-500 hover:shadow-md transition-all">
-            <CatalogIcon kind="body" :name="body.value" />
-            <span>
-              <span class="block text-sm font-black text-gray-800 group-hover:text-blue-700 leading-tight">{{ locale === 'ja' ? body.label : body.value }}</span>
+            class="group flex items-center gap-2.5 sm:gap-3 bg-white border-2 border-gray-200 rounded-2xl px-3 py-3 sm:px-4 sm:py-4 hover:border-blue-500 hover:shadow-md transition-all min-w-0">
+            <CatalogIcon kind="body" :name="body.value" class="shrink-0" />
+            <span class="min-w-0">
+              <span class="block text-xs sm:text-sm font-black text-gray-800 group-hover:text-blue-700 leading-tight truncate">{{ locale === 'ja' ? body.label : body.value }}</span>
               <span class="block text-xs text-gray-400 font-semibold mt-0.5">{{ body.count }}{{ locale === 'ja' ? '台' : '' }}</span>
             </span>
           </Link>
@@ -391,7 +590,7 @@
         <div v-if="popular.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div v-for="(car, idx) in popular" :key="car.id" class="relative">
             <!-- Rank badge -->
-            <div v-if="idx < 3" class="absolute -top-2 -left-2 z-20">
+            <div v-if="idx < 3" class="absolute -top-2 left-2 sm:-left-2 z-20">
               <span :class="['w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shadow-md',
                 idx === 0 ? 'bg-yellow-400 text-yellow-900' :
                 idx === 1 ? 'bg-gray-300 text-gray-700' :
@@ -417,7 +616,7 @@
           <p class="text-sm text-gray-500 mt-1 font-medium">{{ locale === 'ja' ? '多くのお客様にご成約いただいた車両の一例です' : 'Recently purchased by our happy customers' }}</p>
         </div>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-4 gap-4">
         <div v-for="car in recentlySold" :key="car.id"
           class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm relative">
           <div class="relative bg-gray-100" style="aspect-ratio:4/3">
@@ -464,7 +663,7 @@
           <h2 class="text-2xl font-black text-gray-900 tracking-tight">{{ locale === 'ja' ? '最近見た車両' : 'Recently Viewed' }}</h2>
         </div>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <CarCard v-for="car in localRecentlyViewed" :key="car.id" :car="car" :locale="locale" />
       </div>
     </section>
@@ -517,103 +716,187 @@ onMounted(() => {
   } catch {}
 })
 
-// Hero slider
-const sliderIndex = ref(0)
-const paused      = ref(false)
-const progressPct = ref(0)
-let   sliderTimer   = null
-let   touchStartX  = 0
-let   progressTimer = null
+const props = defineProps({
+  featured:            { type: Array, default: () => [] },
+  recent:              { type: Array, default: () => [] },
+  heroRecent:          { type: Array, default: () => [] },
+  popular:             { type: Array, default: () => [] },
+  recentlySold:        { type: Array, default: () => [] },
+  totalAvailable:      { type: Number, default: 0 },
+  makes:               { type: Array, default: () => [] },
+  bodyTypes:           { type: Array, default: () => [] },
+  heroHeadlineJa:      { type: String, default: '在庫車両一覧' },
+  heroHeadlineEn:      { type: String, default: 'Our Stock List' },
+  heroSubtitleJa:      { type: String, default: '厳選した優良中古車を豊富に取り揃えています。' },
+  heroSubtitleEn:      { type: String, default: 'Choose from a wide range of quality used cars.' },
+  heroBackgroundImage: { type: String, default: null },
+  heroCornerImage:     { type: String, default: null },
+})
 
-function startProgress() {
-  progressPct.value = 0
-  setTimeout(() => { progressPct.value = 100 }, 50)
+const heroBackgroundUrl = computed(() => (
+  props.heroBackgroundImage ? mediaUrl(props.heroBackgroundImage) : ''
+))
+
+const heroCornerUrl = computed(() => (
+  props.heroCornerImage ? mediaUrl(props.heroCornerImage) : ''
+))
+
+const heroCars = computed(() => (
+  props.heroRecent?.length ? props.heroRecent : (props.recent?.length ? props.recent : props.featured)
+))
+
+// Hero newly-listed slider
+const heroSlideIndex = ref(0)
+const heroVisibleCount = ref(4)
+const heroPaused = ref(false)
+let heroSliderTimer = null
+let heroTouchStartX = 0
+
+const heroMaxIndex = computed(() => Math.max(0, heroCars.value.length - heroVisibleCount.value))
+
+function syncHeroVisibleCount() {
+  if (typeof window === 'undefined') return
+  const width = window.innerWidth
+  heroVisibleCount.value = width >= 1024 ? 4 : width >= 640 ? 2 : 1
+  if (heroSlideIndex.value > heroMaxIndex.value) {
+    heroSlideIndex.value = heroMaxIndex.value
+  }
 }
 
-function sliderNext() {
-  if (!props.recent?.length) return
-  sliderIndex.value = (sliderIndex.value + 1) % props.recent.length
-  restartTimer()
-}
-function sliderPrev() {
-  if (!props.recent?.length) return
-  sliderIndex.value = (sliderIndex.value - 1 + props.recent.length) % props.recent.length
-  restartTimer()
-}
-function goSlide(i) {
-  sliderIndex.value = i
-  restartTimer()
-}
-function restartTimer() {
-  if (sliderTimer) clearInterval(sliderTimer)
-  startProgress()
-  if (!paused.value) {
-    sliderTimer = setInterval(() => {
-      sliderIndex.value = (sliderIndex.value + 1) % (props.recent?.length ?? 1)
-      startProgress()
+function restartHeroTimer() {
+  if (heroSliderTimer) clearInterval(heroSliderTimer)
+  if (!heroPaused.value && heroMaxIndex.value > 0) {
+    heroSliderTimer = setInterval(() => {
+      heroSlideIndex.value = heroSlideIndex.value >= heroMaxIndex.value ? 0 : heroSlideIndex.value + 1
     }, 4000)
   }
 }
-function pauseSlider()  { paused.value = true;  if (sliderTimer) clearInterval(sliderTimer) }
 
-function onTouchStart(event) {
-  touchStartX = event.changedTouches[0]?.clientX ?? 0
-  pauseSlider()
+function heroNext() {
+  if (heroMaxIndex.value <= 0) return
+  heroSlideIndex.value = heroSlideIndex.value >= heroMaxIndex.value ? 0 : heroSlideIndex.value + 1
+  restartHeroTimer()
 }
 
-function onTouchEnd(event) {
-  const endX = event.changedTouches[0]?.clientX ?? touchStartX
-  const delta = endX - touchStartX
-  if (delta <= -40) sliderNext()
-  else if (delta >= 40) sliderPrev()
-  resumeSlider()
+function heroPrev() {
+  if (heroMaxIndex.value <= 0) return
+  heroSlideIndex.value = heroSlideIndex.value <= 0 ? heroMaxIndex.value : heroSlideIndex.value - 1
+  restartHeroTimer()
 }
-function resumeSlider() { paused.value = false;  restartTimer() }
 
-function fuelLabel(type) {
-  const map = locale.value === 'ja'
-    ? { gasoline: 'ガソリン', hybrid: 'ハイブリッド', ev: 'EV', diesel: 'ディーゼル', other: 'その他' }
-    : { gasoline: 'Gasoline', hybrid: 'Hybrid', ev: 'EV', diesel: 'Diesel', other: 'Other' }
-  return map[type] ?? type
+function goHeroSlide(idx) {
+  heroSlideIndex.value = Math.min(Math.max(0, idx), heroMaxIndex.value)
+  restartHeroTimer()
+}
+
+function pauseHeroSlider() {
+  heroPaused.value = true
+  if (heroSliderTimer) clearInterval(heroSliderTimer)
+}
+
+function resumeHeroSlider() {
+  heroPaused.value = false
+  restartHeroTimer()
+}
+
+function onHeroTouchStart(event) {
+  heroTouchStartX = event.changedTouches[0]?.clientX ?? 0
+  pauseHeroSlider()
+}
+
+function onHeroTouchEnd(event) {
+  const endX = event.changedTouches[0]?.clientX ?? heroTouchStartX
+  const delta = endX - heroTouchStartX
+  if (delta <= -40) heroNext()
+  else if (delta >= 40) heroPrev()
+  resumeHeroSlider()
 }
 
 onMounted(() => {
-  if (props.recent?.length) restartTimer()
+  syncHeroVisibleCount()
+  window.addEventListener('resize', syncHeroVisibleCount)
+  restartHeroTimer()
 })
-onUnmounted(() => { if (sliderTimer) clearInterval(sliderTimer) })
 
-const props = defineProps({
-  featured:         { type: Array, default: () => [] },
-  recent:           { type: Array, default: () => [] },
-  popular:          { type: Array, default: () => [] },
-  recentlySold:     { type: Array, default: () => [] },
-  totalAvailable:   { type: Number, default: 0 },
-  makes:            { type: Array, default: () => [] },
-  bodyTypes:        { type: Array, default: () => [] },
-  heroHeadlineJa:   { type: String, default: '信頼と実績の中古車専門店' },
-  heroHeadlineEn:   { type: String, default: 'Your Trusted Used Car Dealer' },
+onUnmounted(() => {
+  if (heroSliderTimer) clearInterval(heroSliderTimer)
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('resize', syncHeroVisibleCount)
+  }
 })
 
 // Year options: current year down to 2000
 const currentYear = new Date().getFullYear()
 const yearOptions = Array.from({ length: currentYear - 1999 }, (_, i) => currentYear - i)
 
+const showAdvancedSearch = ref(false)
+
 const search = reactive({
-  make: '', body_type: '', price_max: '',
-  year_min: '', year_max: '', mileage_max: '',
-  fuel_type: '', transmission: '',
+  keyword: '',
+  make: '',
+  body_type: '',
+  price_max: '',
+  year_min: '',
+  year_max: '',
+  mileage_max: '',
+  fuel_type: '',
+  transmission: '',
 })
+
+const quickSearchChips = computed(() => (
+  locale.value === 'ja'
+    ? [
+        { label: '50万円以下', params: { price_max: '500000' } },
+        { label: '100万円以下', params: { price_max: '1000000' } },
+        { label: '軽自動車', params: { body_type: 'Kei' } },
+        { label: 'SUV', params: { body_type: 'SUV' } },
+        { label: 'ハイブリッド', params: { fuel_type: 'hybrid' } },
+      ]
+    : [
+        { label: 'Under ¥500K', params: { price_max: '500000' } },
+        { label: 'Under ¥1M', params: { price_max: '1000000' } },
+        { label: 'Kei Cars', params: { body_type: 'Kei' } },
+        { label: 'SUV', params: { body_type: 'SUV' } },
+        { label: 'Hybrid', params: { fuel_type: 'hybrid' } },
+      ]
+))
+
+const advancedFilterCount = computed(() => (
+  [search.keyword.trim(), search.year_min, search.year_max, search.mileage_max, search.fuel_type, search.transmission]
+    .filter(Boolean).length
+))
+
+const activeFilterCount = computed(() => (
+  [search.make, search.body_type, search.price_max].filter(Boolean).length + advancedFilterCount.value
+))
+
+function resetSearch() {
+  search.keyword = ''
+  search.make = ''
+  search.body_type = ''
+  search.price_max = ''
+  search.year_min = ''
+  search.year_max = ''
+  search.mileage_max = ''
+  search.fuel_type = ''
+  search.transmission = ''
+}
+
+function quickSearch(params) {
+  router.get(`/${locale.value}/cars`, params)
+}
 
 function doSearch() {
   const params = {}
-  if (search.make)         params.make         = search.make
-  if (search.body_type)    params.body_type    = search.body_type
-  if (search.price_max)    params.price_max    = search.price_max
-  if (search.year_min)     params.year_min     = search.year_min
-  if (search.year_max)     params.year_max     = search.year_max
-  if (search.mileage_max)  params.mileage_max  = search.mileage_max
-  if (search.fuel_type)    params.fuel_type    = search.fuel_type
-  if (search.transmission) params.transmission = search.transmission
+  if (search.keyword.trim()) params.keyword      = search.keyword.trim()
+  if (search.make)           params.make         = search.make
+  if (search.body_type)      params.body_type    = search.body_type
+  if (search.price_max)      params.price_max    = search.price_max
+  if (search.year_min)       params.year_min     = search.year_min
+  if (search.year_max)       params.year_max     = search.year_max
+  if (search.mileage_max)    params.mileage_max  = search.mileage_max
+  if (search.fuel_type)      params.fuel_type    = search.fuel_type
+  if (search.transmission)   params.transmission = search.transmission
   router.get(`/${locale.value}/cars`, params)
 }
 

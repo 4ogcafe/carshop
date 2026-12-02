@@ -3,7 +3,9 @@
 namespace App\Notifications;
 
 use App\Channels\LineNotifyChannel;
+use App\Models\CarListing;
 use App\Models\Inquiry;
+use App\Support\ShopMail;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -19,18 +21,29 @@ class InquiryReceived extends Notification
     public function toMail(mixed $notifiable): MailMessage
     {
         $car = $this->inquiry->carListing;
+        $carName = trim(CarListing::makeLabel($car->make).' '.$car->model);
+        $contactMethodLabel = match ($this->inquiry->preferred_contact) {
+            'phone' => '電話',
+            'line'  => 'LINE',
+            default => 'メール',
+        };
+
+        $subject = "【バクリモーター】車両お問い合わせ: {$carName}";
 
         return (new MailMessage)
-            ->subject("【バクリモーター】新しいお問い合わせ: {$car->make} {$car->model}")
+            ->subject($subject)
             ->replyTo($this->inquiry->email, $this->inquiry->full_name)
-            ->greeting('新しいお問い合わせが届きました')
-            ->line("車両: {$car->make} {$car->model} ({$car->year}年)")
-            ->line("お名前: {$this->inquiry->full_name}")
-            ->line("電話: {$this->inquiry->phone}")
-            ->line("メール: {$this->inquiry->email}")
-            ->line("ご希望連絡方法: {$this->inquiry->preferred_contact}")
-            ->line("ご希望来店日: " . ($this->inquiry->preferred_viewing_date ?? '未記入'))
-            ->line("メッセージ: " . ($this->inquiry->message ?? '---'));
+            ->view(['html' => 'emails.inquiry-owner', 'text' => 'emails.inquiry-owner-text'], [
+                'title'              => $subject,
+                'lang'               => 'ja',
+                'inquiry'            => $this->inquiry,
+                'car'                => $car,
+                'carName'            => $carName,
+                'contactMethodLabel' => $contactMethodLabel,
+                'carUrl'             => url("/ja/cars/{$car->id}"),
+                'adminUrl'           => url('/admin/inquiries'),
+                'shop'               => ShopMail::shopInfo(),
+            ]);
     }
 
     public function toLineNotify(mixed $notifiable): string

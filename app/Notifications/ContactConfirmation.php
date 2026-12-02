@@ -2,8 +2,10 @@
 
 namespace App\Notifications;
 
+use App\Support\ShopMail;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Symfony\Component\Mime\Email;
 
 class ContactConfirmation extends Notification
 {
@@ -17,21 +19,22 @@ class ContactConfirmation extends Notification
     public function toMail(mixed $notifiable): MailMessage
     {
         $ja = $this->lang !== 'en';
+        $subject = $ja
+            ? '【バクリモーター】お問い合わせを受け付けました'
+            : 'Bakuri Motor — We received your message';
 
-        $mail = (new MailMessage)
-            ->subject($ja
-                ? '【バクリモーター】お問い合わせを受け付けました'
-                : 'Bakuri Motor received your message')
-            ->greeting($ja ? "{$this->message['name']} 様" : "Hello {$this->message['name']}");
-
-        if ($ja) {
-            $mail->line('お問い合わせを受け付けました。営業時間内に折り返しご連絡します。')
-                ->line('件名: '.$this->message['subject']);
-        } else {
-            $mail->line('We received your message and will reply during business hours.')
-                ->line('Subject: '.$this->message['subject']);
-        }
-
-        return $mail;
+        return (new MailMessage)
+            ->subject($subject)
+            ->replyTo(ShopMail::replyToAddress(), $ja ? 'バクリモーター' : 'Bakuri Motor')
+            ->withSymfonyMessage(function (Email $message): void {
+                $message->getHeaders()->addTextHeader('Auto-Submitted', 'auto-replied');
+            })
+            ->view(['html' => 'emails.contact-customer', 'text' => 'emails.contact-customer-text'], [
+                'title'   => $subject,
+                'lang'    => $ja ? 'ja' : 'en',
+                'contact' => $this->message,
+                'homeUrl' => url($ja ? '/ja' : '/en'),
+                'shop'    => ShopMail::shopInfo(),
+            ]);
     }
 }

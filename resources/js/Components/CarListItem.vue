@@ -45,7 +45,7 @@
             </p>
           </div>
 
-          <dl class="grid grid-cols-4 gap-3 shrink-0 text-center">
+          <dl class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 shrink-0 text-center">
             <div>
               <dt class="text-[11px] text-gray-400">{{ locale === 'ja' ? '年式' : 'Year' }}</dt>
               <dd class="text-sm font-black text-gray-900 leading-tight">{{ car.year }}</dd>
@@ -83,19 +83,19 @@
         <span class="text-gray-300">|</span>
         <span class="font-bold text-blue-700">{{ locale === 'ja' ? 'バクリモーター' : 'Bakuri Motor' }}</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
         <button
           type="button"
           @click="toggleFavorite"
-          class="inline-flex items-center gap-1.5 border bg-white text-sm font-bold px-3 py-2 rounded-lg transition-colors"
+          class="flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 border bg-white text-xs sm:text-sm font-bold px-3 py-2 rounded-lg transition-colors"
           :class="isFavorite ? 'border-red-300 text-red-600' : 'border-gray-300 text-gray-700 hover:border-blue-400 hover:text-blue-700'"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" :class="isFavorite ? 'fill-red-500 text-red-500' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" :class="isFavorite ? 'fill-red-500 text-red-500' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
           </svg>
           {{ isFavorite ? (locale === 'ja' ? 'お気に入り済み' : 'Saved') : (locale === 'ja' ? 'お気に入りに追加' : 'Save') }}
         </button>
-        <Link :href="`/${locale}/cars/${car.id}`" class="bg-blue-700 hover:bg-blue-800 text-white text-sm font-black px-4 py-2.5 rounded-lg">
+        <Link :href="`/${locale}/cars/${car.id}`" class="flex-1 sm:flex-initial text-center bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-lg">
           {{ locale === 'ja' ? '在庫確認・見積依頼' : 'Check stock / quote' }}
         </Link>
       </div>

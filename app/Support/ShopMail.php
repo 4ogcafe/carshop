@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\SiteSetting;
+use App\Services\MailConfigService;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Notification as NotificationSender;
 use Throwable;
@@ -16,6 +17,22 @@ class ShopMail
             SiteSetting::get('notification_email'),
             config('bakuri.inquiry_email'),
         ]);
+    }
+
+    public static function replyToAddress(): string
+    {
+        return self::shopRecipients()[0]
+            ?? (string) config('mail.from.address', 'info@bakurimotor.jp');
+    }
+
+    /** @return array{phone: string, address: string, url: string} */
+    public static function shopInfo(): array
+    {
+        return [
+            'phone'   => (string) SiteSetting::get('phone', config('bakuri.phone', '')),
+            'address' => (string) SiteSetting::get('address', config('bakuri.address', '')),
+            'url'     => rtrim((string) config('app.url', 'https://bakurimotor.jp'), '/'),
+        ];
     }
 
     /** @param list<string|null> $addresses */
@@ -34,6 +51,8 @@ class ShopMail
 
     public static function send(?string $to, Notification $notification): bool
     {
+        MailConfigService::apply();
+
         $sent = false;
 
         foreach (self::valid([$to]) as $address) {

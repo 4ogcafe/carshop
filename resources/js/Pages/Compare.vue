@@ -26,11 +26,11 @@
       </div>
 
       <!-- Comparison table -->
-      <div v-else class="overflow-x-auto">
+      <div v-else class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
         <table class="w-full text-sm border-collapse">
           <thead>
             <tr>
-              <td class="w-36 p-3 bg-gray-50 border border-gray-200 font-black text-gray-500 text-xs uppercase tracking-wider"></td>
+              <td class="sticky left-0 z-10 w-24 sm:w-36 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-gray-500 text-xs uppercase tracking-wider"></td>
               <th v-for="car in cars" :key="car.id"
                 class="p-4 bg-white border border-gray-200 text-left min-w-[200px]">
                 <Link :href="`/${locale}/cars/${car.id}`"
@@ -48,7 +48,7 @@
           <tbody>
             <!-- Photo row -->
             <tr>
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? '写真' : 'Photo' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-3 border border-gray-200 bg-white">
@@ -66,7 +66,7 @@
 
             <!-- Price -->
             <tr class="bg-blue-50/30">
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? '価格' : 'Price' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white">
@@ -77,7 +77,7 @@
 
             <!-- Mileage -->
             <tr>
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? '走行距離' : 'Mileage' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white font-semibold text-gray-900">
@@ -89,7 +89,7 @@
 
             <!-- Year -->
             <tr>
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? '年式' : 'Year' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white font-semibold text-gray-900">
@@ -101,7 +101,7 @@
 
             <!-- Fuel -->
             <tr>
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? '燃料' : 'Fuel' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white font-semibold text-gray-900">
@@ -111,7 +111,7 @@
 
             <!-- Transmission -->
             <tr>
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? 'ミッション' : 'Trans.' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white font-semibold text-gray-900">
@@ -121,7 +121,7 @@
 
             <!-- Body type -->
             <tr>
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? 'ボディ' : 'Body' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white font-semibold text-gray-900">
@@ -131,7 +131,7 @@
 
             <!-- Grade -->
             <tr v-if="cars.some(c => c.condition_grade)">
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? '評価点' : 'Grade' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white font-semibold text-gray-900">
@@ -144,7 +144,7 @@
 
             <!-- Inspection -->
             <tr v-if="cars.some(c => c.inspection_expiry)">
-              <td class="p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200 font-black text-xs text-gray-500 uppercase tracking-wider">
                 {{ locale === 'ja' ? '車検' : 'Inspection' }}
               </td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white font-semibold text-gray-900">
@@ -155,7 +155,7 @@
 
             <!-- CTA row -->
             <tr>
-              <td class="p-3 bg-gray-50 border border-gray-200"></td>
+              <td class="sticky left-0 z-10 p-2.5 sm:p-3 bg-gray-50 border border-gray-200"></td>
               <td v-for="car in cars" :key="car.id" class="p-4 border border-gray-200 bg-white">
                 <Link :href="`/${locale}/cars/${car.id}`"
                   class="block w-full text-center bg-blue-700 hover:bg-blue-800 text-white font-black py-3 rounded-xl text-sm transition-colors">

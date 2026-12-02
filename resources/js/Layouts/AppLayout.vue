@@ -13,7 +13,7 @@
     <meta head-key="og:url" property="og:url" :content="seo.canonical" />
     <meta head-key="og:image" property="og:image" :content="seo.image" />
   </Head>
-  <div class="min-h-screen w-full max-w-full flex flex-col bg-white text-gray-900">
+  <div class="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-white text-gray-900">
 
     <!-- Top contact bar -->
     <div class="bg-gray-950 text-gray-300 text-xs">
@@ -96,9 +96,9 @@
         </nav>
 
         <!-- Mobile -->
-        <div class="flex md:hidden items-center gap-2">
+        <div class="flex md:hidden items-center gap-1.5 sm:gap-2">
           <!-- Favorites -->
-          <Link :href="`/${locale}/favorites`" class="relative p-1.5 text-gray-500">
+          <Link :href="`/${locale}/favorites`" class="relative p-1.5 text-gray-500" :aria-label="locale === 'ja' ? 'お気に入り' : 'Favourites'">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" :class="favoriteCount > 0 ? 'text-red-500 fill-red-500' : ''" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
@@ -110,11 +110,59 @@
             <span class="text-gray-300 mx-1">|</span>
             <Link :href="seo.alternates.en" :class="locale === 'en' ? 'text-blue-700' : 'text-gray-400'">EN</Link>
           </div>
+
           <Link :href="`/${locale}/cars`"
-            class="bg-blue-700 hover:bg-blue-800 text-white text-sm font-black px-4 py-2 rounded-lg transition-colors">
+            class="bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-black px-3 sm:px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
             {{ locale === 'ja' ? '在庫を見る' : 'Inventory' }}
           </Link>
+
+          <button
+            type="button"
+            @click="mobileMenuOpen = !mobileMenuOpen"
+            class="p-2 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors"
+            :aria-expanded="mobileMenuOpen"
+            :aria-label="locale === 'ja' ? 'メニューを開く' : 'Toggle menu'"
+          >
+            <svg v-if="!mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
+      </div>
+
+      <!-- Mobile drawer -->
+      <div v-if="mobileMenuOpen" class="md:hidden border-t border-gray-100 bg-white shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1">
+          <Link :href="`/${locale}`" @click="mobileMenuOpen = false"
+            class="px-3 py-2.5 rounded-xl text-sm font-bold text-gray-800 hover:bg-gray-50">
+            {{ locale === 'ja' ? 'トップ' : 'Home' }}
+          </Link>
+          <Link :href="`/${locale}/cars`" @click="mobileMenuOpen = false"
+            class="px-3 py-2.5 rounded-xl text-sm font-bold text-gray-800 hover:bg-gray-50">
+            {{ locale === 'ja' ? '在庫一覧' : 'Inventory' }}
+          </Link>
+          <Link :href="`/${locale}/blog`" @click="mobileMenuOpen = false"
+            class="px-3 py-2.5 rounded-xl text-sm font-bold text-gray-800 hover:bg-gray-50">
+            {{ locale === 'ja' ? 'ブログ' : 'Blog' }}
+          </Link>
+          <Link :href="`/${locale}/favorites`" @click="mobileMenuOpen = false"
+            class="px-3 py-2.5 rounded-xl text-sm font-bold text-gray-800 hover:bg-gray-50 flex items-center justify-between">
+            <span>{{ locale === 'ja' ? 'お気に入り' : 'Favourites' }}</span>
+            <span v-if="favoriteCount > 0" class="bg-red-500 text-white text-xs font-black px-2 py-0.5 rounded-full">{{ favoriteCount }}</span>
+          </Link>
+          <Link v-if="compareCount > 0" :href="`/${locale}/compare?ids=${compareIds.join(',')}`" @click="mobileMenuOpen = false"
+            class="px-3 py-2.5 rounded-xl text-sm font-bold text-gray-800 hover:bg-gray-50 flex items-center justify-between">
+            <span>{{ locale === 'ja' ? '車両比較' : 'Compare' }}</span>
+            <span class="bg-blue-600 text-white text-xs font-black px-2 py-0.5 rounded-full">{{ compareCount }}</span>
+          </Link>
+          <Link :href="`/${locale}/contact`" @click="mobileMenuOpen = false"
+            class="px-3 py-2.5 rounded-xl text-sm font-bold text-gray-800 hover:bg-gray-50">
+            {{ locale === 'ja' ? 'お問い合わせ' : 'Contact' }}
+          </Link>
+        </nav>
       </div>
     </header>
 
@@ -127,32 +175,32 @@
     <Teleport to="body">
       <Transition name="slide-up">
         <div v-if="compareIds.length > 0"
-          class="fixed bottom-0 left-0 right-0 z-40 bg-gray-950 border-t-2 border-blue-700 px-4 py-3">
-          <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3 overflow-x-auto">
+          class="fixed bottom-0 left-0 right-0 z-40 bg-gray-950 border-t-2 border-blue-700 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div class="max-w-7xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto min-w-0">
               <span class="text-xs font-black text-blue-400 uppercase tracking-wider shrink-0">{{ locale === 'ja' ? '比較中' : 'Comparing' }}</span>
-              <div class="flex gap-2">
+              <div class="flex gap-1.5 sm:gap-2">
                 <div v-for="id in compareIds" :key="id"
-                  class="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-gray-200 font-semibold flex items-center gap-2 shrink-0">
+                  class="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-gray-200 font-semibold flex items-center gap-2 shrink-0">
                   #{{ id }}
                   <button @click="removeCompare(id)" class="text-gray-500 hover:text-white leading-none">×</button>
                 </div>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 ml-auto">
               <button @click="clearCompare" class="text-xs text-gray-500 hover:text-gray-300 font-semibold">{{ locale === 'ja' ? 'クリア' : 'Clear' }}</button>
               <Link v-if="compareIds.length >= 2" :href="`/${locale}/compare?ids=${compareIds.join(',')}`"
-                class="bg-blue-700 hover:bg-blue-800 text-white font-black text-xs px-4 py-2 rounded-lg transition-colors">
+                class="bg-blue-700 hover:bg-blue-800 text-white font-black text-xs px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
                 {{ locale === 'ja' ? '比較する' : 'Compare' }} ({{ compareIds.length }})
               </Link>
-              <span v-else class="text-xs text-gray-500">{{ locale === 'ja' ? 'もう1台選んでください' : 'Select 1 more' }}</span>
+              <span v-else class="text-xs text-gray-500 whitespace-nowrap">{{ locale === 'ja' ? 'もう1台選んでください' : 'Select 1 more' }}</span>
             </div>
           </div>
         </div>
       </Transition>
     </Teleport>
 
-    <footer class="bg-[#10141c] text-gray-300">
+    <footer class="bg-[#10141c] text-gray-300" :class="compareIds.length > 0 ? 'pb-20 sm:pb-14' : ''">
       <div class="max-w-7xl mx-auto px-4 pt-10 pb-6">
         <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between border-b border-white/10 pb-8">
           <div>
@@ -204,8 +252,9 @@ const seo = computed(() => page.props.seo ?? { title: 'バクリモーター', d
 const address = computed(() => page.props.address || '')
 
 // Favorites count from localStorage
-const favoriteCount = ref(0)
-const compareIds    = ref([])
+const favoriteCount  = ref(0)
+const compareIds     = ref([])
+const mobileMenuOpen = ref(false)
 
 function loadCounts() {
   try { favoriteCount.value = JSON.parse(localStorage.getItem('bakuri_favorites') ?? '[]').length } catch {}

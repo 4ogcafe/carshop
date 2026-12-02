@@ -21,10 +21,10 @@
             <p class="px-3 pb-2 text-[11px] font-black tracking-[0.16em] text-gray-400">
               {{ locale === 'ja' ? 'ご案内' : 'INFORMATION' }}
             </p>
-            <nav class="flex flex-col">
+            <nav class="flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
               <Link v-for="item in pages" :key="item.slug" :href="`/${locale}/pages/${item.slug}`"
                 :class="[
-                  'px-3 py-2.5 rounded-xl text-sm font-bold leading-snug',
+                  'px-3 py-2.5 rounded-xl text-sm font-bold leading-snug whitespace-nowrap lg:whitespace-normal shrink-0',
                   item.slug === page.slug ? 'bg-gray-950 text-white' : 'text-gray-700 hover:bg-gray-50'
                 ]">
                 {{ locale === 'ja' ? item.title_ja : item.title_en }}

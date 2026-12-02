@@ -41,7 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => public_path('media'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/media',
+            'url' => rtrim(env('APP_URL', 'https://bakurimotor.jp'), '/').'/media',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
