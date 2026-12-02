@@ -40,6 +40,7 @@ class SecurityHeaders
                 'http://localhost:5173',
             ];
             $script[] = "'unsafe-eval'";
+            $script[] = "'unsafe-inline'";
             $script = array_merge($script, $vite);
             $style = array_merge($style, $vite);
             $connect = array_merge($connect, $vite, [
