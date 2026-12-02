@@ -7,6 +7,8 @@
         :src="heroBackgroundUrl"
         alt=""
         aria-hidden="true"
+        fetchpriority="high"
+        decoding="async"
         class="absolute inset-0 h-full w-full object-cover object-center"
       />
 

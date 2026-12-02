@@ -7,11 +7,17 @@
     <link head-key="alt-ja" rel="alternate" hreflang="ja" :href="seo.alternates.ja" />
     <link head-key="alt-en" rel="alternate" hreflang="en" :href="seo.alternates.en" />
     <link head-key="alt-x" rel="alternate" hreflang="x-default" :href="seo.alternates.ja" />
+    <meta head-key="og:site_name" property="og:site_name" :content="seo.site_name || 'バクリモーター'" />
+    <meta head-key="og:locale" property="og:locale" :content="seo.og_locale || 'ja_JP'" />
     <meta head-key="og:type" property="og:type" :content="seo.og_type || 'website'" />
     <meta head-key="og:title" property="og:title" :content="seo.title" />
     <meta head-key="og:description" property="og:description" :content="seo.description" />
     <meta head-key="og:url" property="og:url" :content="seo.canonical" />
     <meta head-key="og:image" property="og:image" :content="seo.image" />
+    <meta head-key="twitter:card" name="twitter:card" content="summary_large_image" />
+    <meta head-key="twitter:title" name="twitter:title" :content="seo.title" />
+    <meta head-key="twitter:description" name="twitter:description" :content="seo.description" />
+    <meta head-key="twitter:image" name="twitter:image" :content="seo.image" />
   </Head>
   <div class="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-white text-gray-900">
 
@@ -171,6 +177,27 @@
       <slot />
     </main>
 
+    <!-- Scroll to top button -->
+    <Teleport to="body">
+      <Transition name="fade-up">
+        <button
+          v-if="showScrollTop"
+          type="button"
+          @click="scrollToTop"
+          :aria-label="locale === 'ja' ? 'トップへ戻る' : 'Back to top'"
+          :title="locale === 'ja' ? 'トップへ戻る' : 'Back to top'"
+          :class="[
+            'fixed right-4 sm:right-6 z-40 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white shadow-lg shadow-blue-900/25 flex items-center justify-center transition-all hover:-translate-y-0.5 cursor-pointer',
+            compareIds.length > 0 ? 'bottom-24 sm:bottom-20' : 'bottom-5 sm:bottom-6',
+          ]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </button>
+      </Transition>
+    </Teleport>
+
     <!-- Compare bar (floating) -->
     <Teleport to="body">
       <Transition name="slide-up">
@@ -242,7 +269,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { Head, Link, usePage } from '@inertiajs/vue3'
 
 const page = usePage()
@@ -255,6 +282,15 @@ const address = computed(() => page.props.address || '')
 const favoriteCount  = ref(0)
 const compareIds     = ref([])
 const mobileMenuOpen = ref(false)
+const showScrollTop  = ref(false)
+
+function onScroll() {
+  showScrollTop.value = window.scrollY > 300
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 
 function loadCounts() {
   try { favoriteCount.value = JSON.parse(localStorage.getItem('bakuri_favorites') ?? '[]').length } catch {}
@@ -263,9 +299,18 @@ function loadCounts() {
 
 onMounted(() => {
   loadCounts()
+  onScroll()
   window.addEventListener('storage', loadCounts)
   window.addEventListener('bakuri:favorites-changed', loadCounts)
   window.addEventListener('bakuri:compare-changed',   loadCounts)
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('storage', loadCounts)
+  window.removeEventListener('bakuri:favorites-changed', loadCounts)
+  window.removeEventListener('bakuri:compare-changed',   loadCounts)
+  window.removeEventListener('scroll', onScroll)
 })
 
 const compareCount = computed(() => compareIds.value.length)
@@ -289,4 +334,6 @@ function clearCompare() {
 <style scoped>
 .slide-up-enter-active, .slide-up-leave-active { transition: transform 0.3s ease; }
 .slide-up-enter-from, .slide-up-leave-to { transform: translateY(100%); }
+.fade-up-enter-active, .fade-up-leave-active { transition: opacity 0.2s ease, transform 0.2s ease; }
+.fade-up-enter-from, .fade-up-leave-to { opacity: 0; transform: translateY(12px); }
 </style>

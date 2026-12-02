@@ -6,21 +6,27 @@
     @php($seo = $page['props']['seo'] ?? null)
     @php($crawl = \App\Support\Crawlable::forPage($page))
     @if ($seo)
-        <title>{{ $seo['title'] }}</title>
-        <meta name="description" content="{{ $seo['description'] }}" />
-        <link rel="canonical" href="{{ $seo['canonical'] }}" />
-        <meta name="robots" content="{{ $seo['robots'] }}" />
-        <link rel="alternate" hreflang="ja" href="{{ $seo['alternates']['ja'] }}" />
-        <link rel="alternate" hreflang="en" href="{{ $seo['alternates']['en'] }}" />
-        <link rel="alternate" hreflang="x-default" href="{{ $seo['alternates']['ja'] }}" />
-        <meta property="og:title" content="{{ $seo['title'] }}" />
-        <meta property="og:description" content="{{ $seo['description'] }}" />
-        <meta property="og:url" content="{{ $seo['canonical'] }}" />
-        <meta property="og:image" content="{{ $seo['image'] }}" />
-        <meta property="og:type" content="{{ $seo['og_type'] ?? 'website' }}" />
-        <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $seo['json_ld']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+        <title inertia>{{ $seo['title'] }}</title>
+        <meta inertia="description" name="description" content="{{ $seo['description'] }}" />
+        <link inertia="canonical" rel="canonical" href="{{ $seo['canonical'] }}" />
+        <meta inertia="robots" name="robots" content="{{ $seo['robots'] }}" />
+        <link inertia="alt-ja" rel="alternate" hreflang="ja" href="{{ $seo['alternates']['ja'] }}" />
+        <link inertia="alt-en" rel="alternate" hreflang="en" href="{{ $seo['alternates']['en'] }}" />
+        <link inertia="alt-x" rel="alternate" hreflang="x-default" href="{{ $seo['alternates']['ja'] }}" />
+        <meta inertia="og:site_name" property="og:site_name" content="{{ $seo['site_name'] ?? 'バクリモーター' }}" />
+        <meta inertia="og:locale" property="og:locale" content="{{ $seo['og_locale'] ?? 'ja_JP' }}" />
+        <meta inertia="og:title" property="og:title" content="{{ $seo['title'] }}" />
+        <meta inertia="og:description" property="og:description" content="{{ $seo['description'] }}" />
+        <meta inertia="og:url" property="og:url" content="{{ $seo['canonical'] }}" />
+        <meta inertia="og:image" property="og:image" content="{{ $seo['image'] }}" />
+        <meta inertia="og:type" property="og:type" content="{{ $seo['og_type'] ?? 'website' }}" />
+        <meta inertia="twitter:card" name="twitter:card" content="summary_large_image" />
+        <meta inertia="twitter:title" name="twitter:title" content="{{ $seo['title'] }}" />
+        <meta inertia="twitter:description" name="twitter:description" content="{{ $seo['description'] }}" />
+        <meta inertia="twitter:image" name="twitter:image" content="{{ $seo['image'] }}" />
+        <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $seo['json_ld']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
         @if ($crawl['json_ld'])
-            <script type="application/ld+json">{!! json_encode($crawl['json_ld'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+            <script type="application/ld+json">{!! json_encode($crawl['json_ld'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
         @endif
     @endif
     <script src="/js/geo-boot.js"></script>

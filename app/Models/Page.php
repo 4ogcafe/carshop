@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Page extends Model
 {
@@ -11,6 +12,12 @@ class Page extends Model
         'slug', 'title_ja', 'title_en', 'body_ja', 'body_en',
         'published', 'show_in_footer', 'sort_order',
     ];
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('footer_pages'));
+        static::deleted(fn () => Cache::forget('footer_pages'));
+    }
 
     protected function casts(): array
     {

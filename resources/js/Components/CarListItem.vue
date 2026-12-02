@@ -6,6 +6,8 @@
           v-if="car.photos && car.photos.length"
           :src="mediaUrl(car.photos[0])"
           :alt="`${car.make} ${car.model}`"
+          loading="lazy"
+          decoding="async"
           class="w-full h-full object-cover"
         />
         <div v-else class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">

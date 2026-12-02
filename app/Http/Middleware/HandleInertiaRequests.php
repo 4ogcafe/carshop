@@ -6,6 +6,7 @@ use App\Models\Page;
 use App\Models\SiteSetting;
 use App\Support\Seo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
 
@@ -29,11 +30,12 @@ class HandleInertiaRequests extends Middleware
             'line_id' => fn () => SiteSetting::get('line_id', config('bakuri.line_id')),
             'address' => fn () => SiteSetting::get('address', config('bakuri.address')),
             'map_url' => fn () => SiteSetting::get('map_url', config('bakuri.map_url')),
-            'footerPages' => fn () => Page::published()
+            'footerPages' => fn () => Cache::remember('footer_pages', 600, fn (): array => Page::published()
                 ->where('show_in_footer', true)
                 ->orderBy('sort_order')
                 ->orderBy('id')
-                ->get(['slug', 'title_ja', 'title_en']),
+                ->get(['slug', 'title_ja', 'title_en'])
+                ->toArray()),
         ]);
     }
 }

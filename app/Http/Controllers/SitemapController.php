@@ -6,17 +6,22 @@ use App\Models\CarListing;
 use App\Models\Page;
 use App\Models\Post;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 
 class SitemapController extends Controller
 {
     public function index(): Response
     {
+        $latestCar = CarListing::public()->max('updated_at');
+        $latestPost = Post::published()->max('updated_at');
+        $latestSite = collect([$latestCar, $latestPost])->filter()->max();
+
         $urls = [];
         foreach (['ja', 'en'] as $locale) {
-            $urls[] = [url("/{$locale}"), now()];
-            $urls[] = [url("/{$locale}/cars"), now()];
-            $urls[] = [url("/{$locale}/blog"), now()];
-            $urls[] = [url("/{$locale}/contact"), now()];
+            $urls[] = [url("/{$locale}"), $latestSite];
+            $urls[] = [url("/{$locale}/cars"), $latestCar];
+            $urls[] = [url("/{$locale}/blog"), $latestPost];
+            $urls[] = [url("/{$locale}/contact"), null];
         }
 
         foreach (CarListing::public()->get(['id', 'updated_at']) as $car) {
@@ -39,7 +44,7 @@ class SitemapController extends Controller
 
         $xml = collect($urls)->map(function ($row) {
             $loc = e($row[0]);
-            $lastmod = optional($row[1])->toAtomString();
+            $lastmod = $row[1] ? Carbon::parse($row[1])->toAtomString() : null;
 
             return "  <url><loc>{$loc}</loc>".($lastmod ? "<lastmod>{$lastmod}</lastmod>" : '').'</url>';
         })->implode("\n");

@@ -173,6 +173,13 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 X (Twitter)
               </a>
+              <a href="https://www.carsensor.net/shop/tochigi/329057001/#contents" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-[#f26522] hover:bg-[#d95518] text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 17a2 2 0 11-4 0 2 2 0 014 0zM20 17a2 2 0 11-4 0 2 2 0 014 0zM3 13l2-5a2 2 0 011.86-1.26h10.28A2 2 0 0119 8l2 5m-18 0h18v4h-2m-14 0H3v-4z" />
+                </svg>
+                {{ locale === 'ja' ? 'カーセンサー' : 'CarSensor' }}
+              </a>
             </div>
           </div>
 

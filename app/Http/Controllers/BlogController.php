@@ -11,14 +11,18 @@ class BlogController extends Controller
 {
     public function index(string $locale): Response
     {
-        $posts = Post::published()
+        $paginated = Post::published()
             ->orderByDesc('published_at')
             ->orderByDesc('id')
-            ->get()
-            ->map(fn (Post $post) => $this->card($post, $locale));
+            ->paginate(12)
+            ->through(fn (Post $post) => $this->card($post, $locale));
 
         return Inertia::render('Blog/Index', [
-            'posts' => $posts,
+            'posts' => $paginated->items(),
+            'pagination' => [
+                'last_page' => $paginated->lastPage(),
+                'links' => $paginated->linkCollection()->toArray(),
+            ],
         ]);
     }
 

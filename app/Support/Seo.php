@@ -16,6 +16,11 @@ class Seo
         $ja = $locale === 'ja';
         $route = $request->route()?->getName();
         $canonical = url($request->path());
+        $pageNumber = (int) $request->query('page', 1);
+        $hasFilterParams = count(array_diff(array_keys($request->query()), ['page'])) > 0;
+        if (in_array($route, ['cars.index', 'blog.index'], true) && $pageNumber > 1 && ! $hasFilterParams) {
+            $canonical .= '?page='.$pageNumber;
+        }
         $robots = 'index, follow';
 
         $title = $ja ? '栃木市の中古車 | バクリモーター' : 'Used cars in Tochigi | Bakuri Motor';
@@ -23,7 +28,10 @@ class Seo
             ? '栃木県栃木市の中古車店バクリモーター。軽自動車からミニバンまで、状態と価格の根拠を店頭でご案内します。月〜土 9:00–18:00。'
             : 'Bakuri Motor is a used-car shop in Tochigi City, Japan. We explain the condition and the price of each car before you buy.';
 
-        $image = url('/images/logo.webp');
+        $heroBg = SiteSetting::get('hero_background_image');
+        $image = ($route === 'home' && is_string($heroBg) && $heroBg !== '')
+            ? url(Media::url($heroBg))
+            : url('/images/logo.webp');
         $ogType = 'website';
         $brand = $ja ? 'バクリモーター' : 'Bakuri Motor';
         $crumbs = [['name' => $ja ? 'トップ' : 'Home', 'url' => url("/{$locale}")]];
@@ -65,7 +73,7 @@ class Seo
             }
             $crumbs[] = ['name' => $ja ? 'ブログ' : 'Blog', 'url' => url("/{$locale}/blog")];
             $crumbs[] = ['name' => $post->title($locale), 'url' => $canonical];
-            $extra[] = self::article($post, $locale, $canonical, $description);
+            $extra[] = self::article($post, $locale, $canonical, $description, $image);
         } elseif ($route === 'pages.show' && ($page = $request->route('page')) instanceof Page) {
             $title = $page->title($locale).' | '.$brand;
             $description = self::pageDescription($page, $locale, $description);
@@ -103,6 +111,8 @@ class Seo
             'description' => mb_substr($description, 0, 160),
             'canonical' => $canonical,
             'robots' => $robots,
+            'site_name' => $brand,
+            'og_locale' => $ja ? 'ja_JP' : 'en_US',
             'og_type' => $ogType,
             'image' => $image,
             'alternates' => [
@@ -153,6 +163,9 @@ class Seo
                     'name' => '栃木県',
                 ],
             ],
+            'sameAs' => [
+                'https://www.carsensor.net/shop/tochigi/329057001/#contents',
+            ],
         ];
         if ($phone) {
             $data['telephone'] = $phone;
@@ -171,6 +184,10 @@ class Seo
             : $car->body_type;
         $copy = trim(preg_replace('/\s+/u', ' ', strip_tags($ja ? (string) $car->description_ja : (string) $car->description_en)) ?? '');
 
+        $photos = is_array($car->photos) && count($car->photos) > 0
+            ? array_values(array_map(fn ($photo) => url(Media::url((string) $photo)), $car->photos))
+            : [$image];
+
         $data = [
             '@type' => 'Vehicle',
             'name' => "{$make} {$car->model}",
@@ -179,7 +196,7 @@ class Seo
             'model' => $car->model,
             'vehicleModelDate' => (string) $car->year,
             'itemCondition' => 'https://schema.org/UsedCondition',
-            'image' => $image,
+            'image' => count($photos) === 1 ? $photos[0] : $photos,
             'mileageFromOdometer' => [
                 '@type' => 'QuantitativeValue',
                 'value' => (int) $car->mileage,
@@ -215,7 +232,7 @@ class Seo
         return $data;
     }
 
-    private static function article(Post $post, string $locale, string $url, string $description): array
+    private static function article(Post $post, string $locale, string $url, string $description, string $image): array
     {
         $body = trim(preg_replace('/\s+/u', ' ', strip_tags($post->body($locale))) ?? '');
 
@@ -223,6 +240,7 @@ class Seo
             '@type' => 'BlogPosting',
             'headline' => $post->title($locale),
             'description' => $description,
+            'image' => $image,
             'articleBody' => $body,
             'inLanguage' => $locale,
             'mainEntityOfPage' => $url,

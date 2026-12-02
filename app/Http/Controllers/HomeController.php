@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CarListing;
 use App\Models\SiteSetting;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -41,15 +42,17 @@ class HomeController extends Controller
 
         $totalAvailable = CarListing::public()->where('status', 'available')->count();
 
-        $makeCounts = CarListing::public()->where('status', 'available')
+        $makeCounts = Cache::remember('home:make_counts', 300, fn (): array => CarListing::public()->where('status', 'available')
             ->selectRaw('make, count(*) as cnt')
             ->groupBy('make')
-            ->pluck('cnt', 'make');
+            ->pluck('cnt', 'make')
+            ->all());
 
-        $bodyCounts = CarListing::public()->where('status', 'available')
+        $bodyCounts = Cache::remember('home:body_counts', 300, fn (): array => CarListing::public()->where('status', 'available')
             ->selectRaw('body_type, count(*) as cnt')
             ->groupBy('body_type')
-            ->pluck('cnt', 'body_type');
+            ->pluck('cnt', 'body_type')
+            ->all());
 
         $makes = collect(CarListing::makeOptions())->map(fn (string $label, string $value) => [
             'value' => $value,

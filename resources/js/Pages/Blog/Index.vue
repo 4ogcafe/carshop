@@ -30,6 +30,23 @@
       <div v-else class="text-center py-20 text-gray-400 font-medium border-2 border-dashed border-gray-200 rounded-2xl">
         {{ locale === 'ja' ? '記事はまだありません。' : 'No articles yet.' }}
       </div>
+
+      <!-- Pagination -->
+      <div v-if="pagination && pagination.last_page > 1" class="mt-10 flex justify-center gap-1 flex-wrap">
+        <Link
+          v-for="link in pagination.links"
+          :key="link.label"
+          :href="link.url ?? '#'"
+          :class="[
+            'px-3 py-1.5 rounded-lg text-sm font-semibold border transition-colors',
+            link.active
+              ? 'bg-blue-700 border-blue-700 text-white'
+              : 'bg-white border-gray-200 text-gray-600 hover:border-gray-400',
+            !link.url ? 'opacity-40 pointer-events-none' : ''
+          ]"
+          v-html="link.label"
+        />
+      </div>
     </div>
   </AppLayout>
 </template>
@@ -42,6 +59,7 @@ import { mediaUrl } from '@/media'
 
 defineProps({
   posts: { type: Array, default: () => [] },
+  pagination: { type: Object, default: null },
 })
 
 const locale = computed(() => usePage().props.locale ?? 'ja')

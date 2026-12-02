@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Models\CarListing;
 use App\Support\StockAlertMatcher;
+use Illuminate\Support\Facades\Cache;
 use Throwable;
 
 class CarListingObserver
@@ -17,6 +18,9 @@ class CarListingObserver
 
     public function saved(CarListing $car): void
     {
+        Cache::forget('home:make_counts');
+        Cache::forget('home:body_counts');
+
         $justListed = $car->wasRecentlyCreated
             || $car->wasChanged('published')
             || $car->wasChanged('status')
@@ -29,5 +33,11 @@ class CarListingObserver
                 report($e);
             }
         }
+    }
+
+    public function deleted(CarListing $car): void
+    {
+        Cache::forget('home:make_counts');
+        Cache::forget('home:body_counts');
     }
 }

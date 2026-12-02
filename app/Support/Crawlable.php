@@ -46,10 +46,14 @@ class Crawlable
     private static function home(array $props, string $locale): array
     {
         $ja = $locale === 'ja';
-        $html = '<h1>'.e($ja ? '栃木市の中古車を、正直な価格で。' : 'Used cars in Tochigi, at an honest price.').'</h1>';
-        $html .= '<p>'.e($ja
-            ? 'バクリモーターは栃木県栃木市の中古車店です。厳選した車両を、状態と価格の根拠を店頭で説明して販売します。'
-            : 'Bakuri Motor is a used-car shop in Tochigi City. We explain the condition and the price of each car before you buy.').'</p>';
+        $headline = $ja
+            ? ($props['heroHeadlineJa'] ?? '在庫車両一覧')
+            : ($props['heroHeadlineEn'] ?? 'Our Stock List');
+        $subtitle = $ja
+            ? ($props['heroSubtitleJa'] ?? '厳選した優良中古車を豊富に取り揃えています。')
+            : ($props['heroSubtitleEn'] ?? 'Choose from a wide range of quality used cars.');
+        $html = '<h1>'.e($headline).'</h1>';
+        $html .= '<p>'.e($subtitle).'</p>';
         if (isset($props['totalAvailable'])) {
             $html .= '<p>'.e($ja
                 ? "現在の在庫は {$props['totalAvailable']} 台です。"

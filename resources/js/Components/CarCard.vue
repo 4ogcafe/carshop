@@ -33,6 +33,8 @@
           v-if="car.photos && car.photos.length"
           :src="mediaUrl(car.photos[0])"
           :alt="`${car.make} ${car.model}`"
+          loading="lazy"
+          decoding="async"
           class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
         />
         <div v-else class="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-gray-50 to-gray-100">
