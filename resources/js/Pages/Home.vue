@@ -2,8 +2,8 @@
   <AppLayout>
     <!-- Hero: Stock List showcase -->
     <section
-      class="relative min-h-[580px] sm:min-h-[660px] md:min-h-[720px] lg:min-h-[max(calc(100svh-5rem),760px)] xl:min-h-[max(calc(100svh-5rem),820px)] flex flex-col overflow-hidden bg-[rgba(2,48,128,1)]"
-      :style="hasHeroBg ? { backgroundImage: `url(${heroBackgroundUrl})`, backgroundSize: 'cover', backgroundPosition: 'center top', backgroundRepeat: 'no-repeat' } : {}"
+      class="relative min-h-[100svh] sm:min-h-[660px] md:min-h-[720px] lg:min-h-[max(calc(100svh-5rem),760px)] xl:min-h-[max(calc(100svh-5rem),820px)] flex flex-col overflow-hidden bg-[rgba(2,48,128,1)]"
+      :style="hasHeroBg ? { backgroundImage: `url(${heroBackgroundUrl})`, backgroundSize: 'cover', backgroundPosition: 'center center', backgroundRepeat: 'no-repeat' } : {}"
     >
 
       <div class="relative z-10 w-full flex-1 flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-[50px]">
