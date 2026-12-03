@@ -2,9 +2,16 @@
   <AppLayout>
     <!-- Hero: Stock List showcase -->
     <section
-      class="relative min-h-[100svh] sm:min-h-[660px] md:min-h-[720px] lg:min-h-[max(calc(100svh-5rem),760px)] xl:min-h-[max(calc(100svh-5rem),820px)] flex flex-col overflow-hidden bg-[rgba(2,48,128,1)]"
-      :style="hasHeroBg ? { backgroundImage: `url(${heroBackgroundUrl})`, backgroundSize: 'cover', backgroundPosition: 'center center', backgroundRepeat: 'no-repeat' } : {}"
+      class="relative isolate flex w-full min-h-[100svh] flex-col overflow-hidden bg-[rgba(2,48,128,1)] sm:min-h-[660px] md:min-h-[720px] lg:min-h-[max(calc(100svh-5rem),760px)] xl:min-h-[max(calc(100svh-5rem),820px)]"
     >
+      <img
+        v-if="hasHeroBg"
+        :src="heroBackgroundUrl"
+        alt=""
+        draggable="false"
+        class="pointer-events-none absolute inset-0 z-0 block h-full w-full max-w-none object-cover object-center select-none"
+        @error="heroBgFailed = true"
+      />
 
       <div class="relative z-10 w-full flex-1 flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-[50px]">
         <!-- Top corners: Left brand image (below navbar logo) + Right dynamic corner image -->
@@ -708,7 +715,7 @@
 </template>
 
 <script setup>
-import { reactive, ref, computed, onMounted, onUnmounted } from 'vue'
+import { reactive, ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { Link, usePage, router } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import CarCard from '@/Components/CarCard.vue'
@@ -755,6 +762,10 @@ const heroBackgroundUrl = computed(() => (
 ))
 
 const hasHeroBg = computed(() => Boolean(heroBackgroundUrl.value) && !heroBgFailed.value)
+
+watch(heroBackgroundUrl, () => {
+  heroBgFailed.value = false
+})
 
 const heroCornerUrl = computed(() => (
   props.heroCornerImage ? mediaUrl(props.heroCornerImage) : ''
