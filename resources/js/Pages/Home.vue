@@ -1,7 +1,7 @@
 <template>
   <AppLayout>
     <!-- Hero: Stock List showcase -->
-    <section class="relative overflow-hidden bg-[rgba(2,48,128,1)]">
+    <section class="relative min-h-[calc(100svh-6.25rem)] flex items-center overflow-hidden bg-[rgba(2,48,128,1)]">
       <img
         v-if="heroBackgroundUrl"
         :src="heroBackgroundUrl"
@@ -12,7 +12,7 @@
         class="absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      <div class="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 sm:pt-7 sm:pb-12 md:pt-8 md:pb-14">
+      <div class="relative z-10 w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
         <!-- Top corners: Left brand image (below navbar logo) + Right dynamic corner image -->
         <div class="flex items-center justify-between gap-3 mb-4 lg:mb-0">
           <div class="min-w-0 lg:absolute lg:top-6 lg:left-4">
