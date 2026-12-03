@@ -1,8 +1,8 @@
 <template>
   <AppLayout>
     <!-- Hero: Stock List showcase -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-[#0b68d6] via-[#0445a6] to-[rgba(2,48,128,1)]">
-      <!-- Uncut 16:9 hero banner image: full width, natural aspect ratio on every device -->
+    <section class="relative w-full overflow-hidden bg-gradient-to-b from-[#0b68d6] via-[#0445a6] to-[rgba(2,48,128,1)] lg:aspect-[16/9]">
+      <!-- Uncut 16:9 hero banner image: full width, natural aspect ratio on every device (zero side cutting) -->
       <img
         :src="heroBackgroundUrl"
         alt=""
@@ -10,95 +10,95 @@
         fetchpriority="high"
         decoding="async"
         @error="heroBgFailed = true"
-        class="block w-full h-auto select-none"
+        class="pointer-events-none select-none absolute inset-x-0 top-0 block w-full h-auto"
       />
 
-      <!-- Content: flows cleanly below the full uncut banner on mobile/tablet, overlays lower hero on desktop -->
-      <div class="relative z-10 lg:absolute lg:inset-0 flex flex-col">
-        <div class="relative w-full flex-1 flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-6 pb-10 sm:pb-12 lg:pb-8 xl:pb-[50px]">
-          <!-- Top corners (desktop only — mobile/tablet banner already displays the brand mark) -->
-          <div class="hidden lg:flex items-center justify-between gap-3">
-            <div class="min-w-0 lg:absolute lg:top-5 lg:left-4">
-              <img
-                :src="heroBrandLogoUrl"
-                alt="Bakuri Motor - Used Cars in Japan"
-                @error="heroBrandLogoFailed = true"
-                class="max-h-20 xl:max-h-24 w-auto object-contain [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
-              />
-            </div>
+      <!-- Content overlaid on the hero background across mobile, tablet, and desktop -->
+      <div class="relative z-10 w-full h-full flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 lg:pt-6 pb-8 sm:pb-10 lg:pb-8 xl:pb-[50px]">
+        <!-- Top corners: Left brand logo ("ヒーロー左上ブランドロゴ") + Right dynamic corner image on all devices -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <img
+              :src="heroBrandLogoUrl"
+              alt="Bakuri Motor - Used Cars in Japan"
+              @error="heroBrandLogoFailed = true"
+              class="max-h-10 sm:max-h-14 md:max-h-16 lg:max-h-20 xl:max-h-24 w-auto object-contain [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
+            />
+          </div>
 
+          <div
+            v-if="heroCornerUrl && !heroCornerFailed"
+            class="min-w-0"
+          >
+            <img
+              :src="heroCornerUrl"
+              :alt="locale === 'ja' ? 'バクリモーター' : 'Bakuri Motor'"
+              @error="heroCornerFailed = true"
+              class="max-h-10 sm:max-h-14 md:max-h-16 lg:max-h-20 xl:max-h-24 w-auto object-contain drop-shadow-md"
+            />
+          </div>
+        </div>
+
+        <!-- Shifted-down hero content: headline, slider & CTA -->
+        <div class="mt-10 sm:mt-20 md:mt-28 lg:mt-auto">
+          <!-- Centered headline & subtitle -->
+          <div class="text-center max-w-5xl mx-auto lg:px-44">
             <div
-              v-if="heroCornerUrl && !heroCornerFailed"
-              class="min-w-0 lg:absolute lg:top-5 lg:right-4"
+              class="inline-block max-w-full px-5 sm:px-10 lg:px-14 py-2 sm:py-3 [background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]"
             >
-              <img
-                :src="heroCornerUrl"
-                :alt="locale === 'ja' ? 'バクリモーター' : 'Bakuri Motor'"
-                @error="heroCornerFailed = true"
-                class="max-h-20 xl:max-h-24 w-auto object-contain drop-shadow-md"
-              />
+              <h1
+                class="text-xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance text-[#0b1f4d] [text-shadow:0_0_18px_rgba(255,255,255,1),0_0_8px_rgba(255,255,255,1),0_1px_2px_rgba(255,255,255,1)]"
+              >
+                {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
+              </h1>
+              <p
+                class="text-xs sm:text-base font-bold mt-1.5 sm:mt-2 text-balance text-slate-900 [text-shadow:0_0_14px_rgba(255,255,255,1),0_0_6px_rgba(255,255,255,1)]"
+              >
+                {{ locale === 'ja' ? heroSubtitleJa : heroSubtitleEn }}
+              </p>
             </div>
           </div>
 
-          <!-- Shifted-down hero content: headline, slider & CTA -->
-          <div class="lg:mt-auto">
-            <!-- Centered headline & subtitle -->
-            <div class="text-center max-w-5xl mx-auto lg:px-44">
-              <div
-                class="inline-block max-w-full lg:px-14 lg:py-3 lg:[background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]"
+          <!-- Dynamic newly listed cars slider -->
+          <div
+            v-if="heroCars.length"
+            class="mt-5 sm:mt-7 lg:mt-5 xl:mt-7"
+            @mouseenter="pauseHeroSlider"
+            @mouseleave="resumeHeroSlider"
+            @touchstart.passive="onHeroTouchStart"
+            @touchend="onHeroTouchEnd"
+          >
+            <div class="relative">
+              <!-- Prev / Next arrows (vertically centered on cards) -->
+              <button
+                v-if="heroMaxIndex > 0"
+                type="button"
+                @click="heroPrev"
+                :aria-label="locale === 'ja' ? '前の車両' : 'Previous car'"
+                class="absolute left-1 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-blue-700 text-slate-800 hover:text-white shadow-lg border border-slate-200/80 flex items-center justify-center transition-colors cursor-pointer"
               >
-                <h1
-                  class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance text-white lg:text-[#0b1f4d] lg:[text-shadow:0_0_18px_rgba(255,255,255,1),0_0_8px_rgba(255,255,255,1),0_1px_2px_rgba(255,255,255,1)]"
-                >
-                  {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
-                </h1>
-                <p
-                  class="text-sm sm:text-base font-bold mt-2 text-balance text-blue-100 lg:text-slate-900 lg:[text-shadow:0_0_14px_rgba(255,255,255,1),0_0_6px_rgba(255,255,255,1)]"
-                >
-                  {{ locale === 'ja' ? heroSubtitleJa : heroSubtitleEn }}
-                </p>
-              </div>
-            </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                v-if="heroMaxIndex > 0"
+                type="button"
+                @click="heroNext"
+                :aria-label="locale === 'ja' ? '次の車両' : 'Next car'"
+                class="absolute right-1 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-blue-700 text-slate-800 hover:text-white shadow-lg border border-slate-200/80 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
 
-        <!-- Dynamic newly listed cars slider -->
-        <div
-          v-if="heroCars.length"
-          class="mt-6 sm:mt-8 lg:mt-5 xl:mt-7 relative"
-          @mouseenter="pauseHeroSlider"
-          @mouseleave="resumeHeroSlider"
-          @touchstart.passive="onHeroTouchStart"
-          @touchend="onHeroTouchEnd"
-        >
-          <!-- Prev / Next arrows -->
-          <button
-            v-if="heroMaxIndex > 0"
-            type="button"
-            @click="heroPrev"
-            :aria-label="locale === 'ja' ? '前の車両' : 'Previous car'"
-            class="absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-blue-700 text-slate-800 hover:text-white shadow-lg border border-slate-200/80 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button
-            v-if="heroMaxIndex > 0"
-            type="button"
-            @click="heroNext"
-            :aria-label="locale === 'ja' ? '次の車両' : 'Next car'"
-            class="absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-blue-700 text-slate-800 hover:text-white shadow-lg border border-slate-200/80 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          <!-- Slider viewport -->
-          <div class="overflow-hidden -mx-2 sm:-mx-2.5">
-            <div
-              class="flex transition-transform duration-500 ease-out will-change-transform"
-              :style="{ transform: `translateX(-${heroSlideIndex * (100 / heroVisibleCount)}%)` }"
-            >
+              <!-- Slider viewport -->
+              <div class="overflow-hidden -mx-2 sm:-mx-2.5">
+                <div
+                  class="flex transition-transform duration-500 ease-out will-change-transform"
+                  :style="{ transform: `translateX(-${heroSlideIndex * (100 / heroVisibleCount)}%)` }"
+                >
               <div
                 v-for="car in heroCars"
                 :key="car.id"
@@ -146,38 +146,38 @@
                   </div>
                 </Link>
               </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dot indicators -->
+            <div v-if="heroMaxIndex > 0" class="mt-4 flex justify-center gap-1.5">
+              <button
+                v-for="idx in heroMaxIndex + 1"
+                :key="idx"
+                type="button"
+                @click="goHeroSlide(idx - 1)"
+                :aria-label="`Slide ${idx}`"
+                :class="[
+                  'h-2 rounded-full transition-all duration-300 cursor-pointer',
+                  heroSlideIndex === idx - 1
+                    ? 'w-6 bg-blue-700 shadow-sm'
+                    : 'w-2 bg-white/80 hover:bg-white shadow-sm',
+                ]"
+              />
             </div>
           </div>
 
-          <!-- Dot indicators -->
-          <div v-if="heroMaxIndex > 0" class="mt-4 flex justify-center gap-1.5">
-            <button
-              v-for="idx in heroMaxIndex + 1"
-              :key="idx"
-              type="button"
-              @click="goHeroSlide(idx - 1)"
-              :aria-label="`Slide ${idx}`"
-              :class="[
-                'h-2 rounded-full transition-all duration-300 cursor-pointer',
-                heroSlideIndex === idx - 1
-                  ? 'w-6 bg-blue-700 shadow-sm'
-                  : 'w-2 bg-white/80 hover:bg-white shadow-sm',
-              ]"
-            />
+          <!-- Centered CTA button -->
+          <div class="mt-6 sm:mt-7 lg:mt-5 xl:mt-7 flex justify-center">
+            <Link
+              :href="`/${locale}/cars`"
+              class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-8 py-3 rounded-full text-sm sm:text-base shadow-lg hover:shadow-xl transition-all"
+            >
+              <span>{{ locale === 'ja' ? '在庫車両をもっと見る' : 'View More Cars' }}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
-        </div>
-
-        <!-- Centered CTA button -->
-        <div class="mt-6 sm:mt-7 lg:mt-5 xl:mt-7 flex justify-center">
-          <Link
-            :href="`/${locale}/cars`"
-            class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-8 py-3 rounded-full text-sm sm:text-base shadow-lg hover:shadow-xl transition-all"
-          >
-            <span>{{ locale === 'ja' ? '在庫車両をもっと見る' : 'View More Cars' }}</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        </div>
         </div>
       </div>
     </section>
