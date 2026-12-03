@@ -40,17 +40,13 @@ class AppServiceProvider extends ServiceProvider
 
             if (! app()->runningInConsole()) {
                 try {
-                    if (! Cache::has('hero_bg_seeded_v2')) {
-                        $knownFile = 'hero/UmM6Mejd8264Nj8A7y6fSEkEVrGnemEyuVncyFaG.webp';
-                        $existing  = SiteSetting::where('key', 'hero_background_image')
-                            ->whereNotNull('value')
-                            ->where('value', '!=', '')
-                            ->value('value');
-                        $existingOnDisk = $existing && file_exists(public_path('media/'.ltrim($existing, '/')));
-                        if (! $existingOnDisk && file_exists(public_path('media/'.$knownFile))) {
-                            SiteSetting::set('hero_background_image', $knownFile);
+                    if (! Cache::has('hero_bg_seeded_v3')) {
+                        $staleFile = 'hero/l1scQV9Wrx2pWkbdOiCcw7pzzSNWLdsK1RtgbKze.webp';
+                        $goodFile  = 'hero/UmM6Mejd8264Nj8A7y6fSEkEVrGnemEyuVncyFaG.webp';
+                        if (SiteSetting::where('key', 'hero_background_image')->where('value', $staleFile)->exists()) {
+                            SiteSetting::set('hero_background_image', $goodFile);
                         }
-                        Cache::put('hero_bg_seeded_v2', true, 86400 * 365);
+                        Cache::put('hero_bg_seeded_v3', true, 86400 * 365);
                     }
                 } catch (\Throwable) {
                     // never break a request over this
