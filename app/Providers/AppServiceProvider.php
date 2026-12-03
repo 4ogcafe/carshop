@@ -3,10 +3,12 @@
 namespace App\Providers;
 
 use App\Models\CarListing;
+use App\Models\SiteSetting;
 use App\Observers\CarListingObserver;
 use App\Services\MailConfigService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -34,6 +36,22 @@ class AppServiceProvider extends ServiceProvider
             }
             if ((string) config('database.connections.mysql.password') === '') {
                 throw new \RuntimeException('DB_PASSWORD must be set in production.');
+            }
+
+            if (! app()->runningInConsole()) {
+                try {
+                    if (! Cache::has('hero_bg_seeded')) {
+                        if (! SiteSetting::where('key', 'hero_background_image')
+                            ->whereNotNull('value')
+                            ->where('value', '!=', '')
+                            ->exists()) {
+                            SiteSetting::set('hero_background_image', 'hero/UmM6Mejd8264Nj8A7y6fSEkEVrGnemEyuVncyFaG.webp');
+                        }
+                        Cache::put('hero_bg_seeded', true, 86400 * 365);
+                    }
+                } catch (\Throwable) {
+                    // never break a request over this
+                }
             }
         }
 
