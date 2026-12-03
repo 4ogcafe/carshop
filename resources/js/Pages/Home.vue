@@ -105,40 +105,42 @@
               >
                 <Link
                   :href="`/${locale}/cars/${car.id}`"
-                  class="group bg-white rounded-2xl p-3 sm:p-3.5 shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full border border-white/80"
+                  class="group bg-white rounded-xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col border border-white/80"
                 >
-                  <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-100">
+                  <div class="relative aspect-[16/9] w-full overflow-hidden bg-gray-100">
                     <img
                       v-if="car.photos && car.photos.length"
                       :src="mediaUrl(car.photos[0])"
                       :alt="`${makeLabel(car.make, locale)} ${car.model}`"
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     />
                     <div
                       v-else
                       class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex flex-col items-center justify-center gap-1.5"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.25">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.25">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 6H8l-3 6h14l-1-3.5" />
                       </svg>
                       <span class="text-gray-500 text-xs font-medium">{{ locale === 'ja' ? '写真準備中' : 'Photo coming soon' }}</span>
                     </div>
-                    <span class="absolute top-2.5 left-2.5 bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-md shadow">
+                    <span class="absolute top-2 left-2 bg-blue-600 text-white text-[11px] font-black px-2 py-0.5 rounded shadow">
                       NEW
                     </span>
                     <SoldWatermark v-if="car.status === 'sold'" />
                   </div>
 
-                  <div class="pt-3.5 px-1.5 pb-1.5 flex-1 flex flex-col">
-                    <h2 class="text-gray-900 text-lg sm:text-xl font-extrabold leading-snug line-clamp-1 group-hover:text-blue-700 transition-colors">
+                  <div class="px-3 py-2">
+                    <h2 class="text-gray-900 text-sm sm:text-base font-extrabold leading-tight line-clamp-1 group-hover:text-blue-700 transition-colors">
                       {{ makeLabel(car.make, locale) }} {{ car.model }}
                     </h2>
-                    <p class="text-gray-600 text-sm sm:text-base font-medium mt-1">
-                      {{ car.year }}{{ locale === 'ja' ? '年' : '' }} • {{ car.mileage.toLocaleString() }} km
-                    </p>
-                    <div class="text-red-600 text-2xl sm:text-3xl font-black tracking-tight mt-2.5">
-                      ¥{{ car.price.toLocaleString() }}
+                    <div class="flex items-baseline justify-between gap-2 mt-1">
+                      <p class="text-gray-500 text-xs font-medium truncate">
+                        {{ car.year }}{{ locale === 'ja' ? '年' : '' }} • {{ car.mileage.toLocaleString() }} km
+                      </p>
+                      <div class="text-red-600 text-lg sm:text-xl font-black tracking-tight leading-none shrink-0">
+                        ¥{{ car.price.toLocaleString() }}
+                      </div>
                     </div>
                   </div>
                 </Link>
