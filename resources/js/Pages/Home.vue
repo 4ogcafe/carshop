@@ -3,12 +3,13 @@
     <!-- Hero: Stock List showcase -->
     <section class="relative min-h-[580px] sm:min-h-[660px] md:min-h-[720px] lg:min-h-[max(calc(100svh-5rem),760px)] xl:min-h-[max(calc(100svh-5rem),820px)] flex flex-col overflow-hidden bg-[rgba(2,48,128,1)]">
       <img
-        v-if="heroBackgroundUrl"
+        v-if="hasHeroBg"
         :src="heroBackgroundUrl"
         alt=""
         aria-hidden="true"
         fetchpriority="high"
         decoding="async"
+        @error="heroBgFailed = true"
         class="absolute inset-0 h-full w-full object-cover object-[center_25%]"
       />
 
@@ -19,30 +20,32 @@
             <img
               :src="heroBrandLogoUrl"
               alt="Bakuri Motor - Used Cars in Japan"
+              @error="heroBrandLogoFailed = true"
               class="max-h-12 sm:max-h-16 md:max-h-20 lg:max-h-24 w-auto object-contain [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
             />
           </div>
 
           <div
-            v-if="heroCornerUrl"
+            v-if="heroCornerUrl && !heroCornerFailed"
             class="min-w-0 lg:absolute lg:top-6 lg:right-4"
           >
             <img
               :src="heroCornerUrl"
               :alt="locale === 'ja' ? 'バクリモーター' : 'Bakuri Motor'"
+              @error="heroCornerFailed = true"
               class="max-h-12 sm:max-h-16 md:max-h-20 lg:max-h-24 w-auto object-contain drop-shadow-md"
             />
           </div>
         </div>
 
         <!-- Shifted-down hero content: headline, slider & CTA -->
-        <div class="mt-auto pt-16 sm:pt-24 md:pt-32 lg:pt-48 xl:pt-56">
+        <div class="mt-auto pt-8 sm:pt-20 md:pt-32 lg:pt-48 xl:pt-56">
           <!-- Centered headline & subtitle -->
           <div class="text-center max-w-5xl mx-auto lg:px-52">
             <div
               :class="[
                 'inline-block max-w-full',
-                heroBackgroundUrl
+                hasHeroBg
                   ? 'px-8 sm:px-14 py-3 sm:py-4 [background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]'
                   : '',
               ]"
@@ -50,7 +53,7 @@
               <h1
                 :class="[
                   'text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance',
-                  heroBackgroundUrl
+                  hasHeroBg
                     ? 'text-[#0b1f4d] [text-shadow:0_0_18px_rgba(255,255,255,1),0_0_8px_rgba(255,255,255,1),0_1px_2px_rgba(255,255,255,1)]'
                     : 'text-white',
                 ]"
@@ -60,9 +63,9 @@
               <p
                 :class="[
                   'text-sm sm:text-base font-bold mt-2 text-balance',
-                  heroBackgroundUrl
+                  hasHeroBg
                     ? 'text-slate-900 [text-shadow:0_0_14px_rgba(255,255,255,1),0_0_6px_rgba(255,255,255,1)]'
-                    : 'text-gray-300',
+                    : 'text-blue-100',
                 ]"
               >
                 {{ locale === 'ja' ? heroSubtitleJa : heroSubtitleEn }}
@@ -750,16 +753,24 @@ const props = defineProps({
   heroBrandLogo:       { type: String, default: null },
 })
 
+const heroBgFailed = ref(false)
+const heroBrandLogoFailed = ref(false)
+const heroCornerFailed = ref(false)
+
 const heroBackgroundUrl = computed(() => (
   props.heroBackgroundImage ? mediaUrl(props.heroBackgroundImage) : ''
 ))
+
+const hasHeroBg = computed(() => Boolean(heroBackgroundUrl.value) && !heroBgFailed.value)
 
 const heroCornerUrl = computed(() => (
   props.heroCornerImage ? mediaUrl(props.heroCornerImage) : ''
 ))
 
 const heroBrandLogoUrl = computed(() => (
-  props.heroBrandLogo ? mediaUrl(props.heroBrandLogo) : '/images/hero-brand-logo.png?v=2'
+  props.heroBrandLogo && !heroBrandLogoFailed.value
+    ? mediaUrl(props.heroBrandLogo)
+    : '/images/hero-brand-logo.png?v=3'
 ))
 
 const heroCars = computed(() => (

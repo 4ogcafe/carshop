@@ -30,6 +30,10 @@ class HeroBackgroundImageTest extends TestCase
 
     public function test_home_page_receives_configured_hero_images_and_subtitles(): void
     {
+        Storage::fake('public');
+        Storage::disk('public')->put('hero/showroom.jpg', 'fake-image');
+        Storage::disk('public')->put('hero/badge.png', 'fake-image');
+
         SiteSetting::set('hero_background_image', 'hero/showroom.jpg');
         SiteSetting::set('hero_corner_image', 'hero/badge.png');
         SiteSetting::set('hero_subtitle_ja', 'テストサブタイトル');
@@ -44,6 +48,25 @@ class HeroBackgroundImageTest extends TestCase
             ->where('heroCornerImage', 'hero/badge.png')
             ->where('heroSubtitleJa', 'テストサブタイトル')
             ->where('heroSubtitleEn', 'Test Subtitle')
+        );
+    }
+
+    public function test_home_page_returns_null_when_configured_hero_images_are_missing_on_disk(): void
+    {
+        Storage::fake('public');
+
+        SiteSetting::set('hero_background_image', 'hero/missing-bg.webp');
+        SiteSetting::set('hero_corner_image', 'hero/missing-corner.webp');
+        SiteSetting::set('hero_brand_logo', 'hero/missing-logo.webp');
+
+        $response = $this->get('/ja');
+
+        $response->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Home')
+            ->where('heroBackgroundImage', null)
+            ->where('heroCornerImage', null)
+            ->where('heroBrandLogo', null)
         );
     }
 

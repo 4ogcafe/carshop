@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CarListing;
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -81,9 +82,24 @@ class HomeController extends Controller
             'heroHeadlineEn'      => SiteSetting::get('hero_headline_en', 'Our Stock List'),
             'heroSubtitleJa'      => SiteSetting::get('hero_subtitle_ja', '厳選した優良中古車を豊富に取り揃えています。'),
             'heroSubtitleEn'      => SiteSetting::get('hero_subtitle_en', 'Choose from a wide range of quality used cars.'),
-            'heroBackgroundImage' => SiteSetting::get('hero_background_image') ?: null,
-            'heroCornerImage'     => SiteSetting::get('hero_corner_image') ?: null,
-            'heroBrandLogo'       => SiteSetting::get('hero_brand_logo') ?: null,
+            'heroBackgroundImage' => $this->resolvePublicImage(SiteSetting::get('hero_background_image')),
+            'heroCornerImage'     => $this->resolvePublicImage(SiteSetting::get('hero_corner_image')),
+            'heroBrandLogo'       => $this->resolvePublicImage(SiteSetting::get('hero_brand_logo')),
         ]);
+    }
+
+    private function resolvePublicImage(?string $path): ?string
+    {
+        if (! is_string($path) || trim($path) === '') {
+            return null;
+        }
+
+        if (preg_match('/^(https?:)?\/\//i', $path) || str_starts_with($path, '/')) {
+            return $path;
+        }
+
+        $normalized = ltrim($path, '/');
+
+        return Storage::disk('public')->exists($normalized) ? $normalized : null;
     }
 }
