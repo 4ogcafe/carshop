@@ -27,9 +27,13 @@ class SiteSettingsPage extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon = 'heroicon-o-cog-6-tooth';
+
     protected static ?string $navigationLabel = 'サイト設定';
+
     protected static ?string $title = 'サイト設定';
+
     protected static ?string $navigationGroup = '設定';
+
     protected static ?int $navigationSort = 10;
 
     protected static string $view = 'filament.pages.site-settings-page';
@@ -42,16 +46,16 @@ class SiteSettingsPage extends Page implements HasForms
 
         $this->form->fill(array_merge([
             'notification_email' => config('bakuri.inquiry_email') ?: 'bakurimotor@gmail.com',
-            'carsensor_url'      => 'https://www.carsensor.net/shop/tochigi/329057001/#contents',
-            'smtp_enabled'       => false,
-            'smtp_host'          => config('mail.mailers.smtp.host') ?: 'smtp.hostinger.com',
-            'smtp_port'          => (string) (config('mail.mailers.smtp.port') ?: 465),
-            'smtp_scheme'        => config('mail.mailers.smtp.scheme') ?: 'smtps',
-            'smtp_username'      => config('mail.mailers.smtp.username') ?: 'info@bakurimotor.jp',
-            'smtp_from_address'  => config('mail.from.address') ?: 'info@bakurimotor.jp',
-            'smtp_from_name'     => config('mail.from.name') ?: config('app.name', 'Bakuri Motor'),
+            'carsensor_url' => 'https://www.carsensor.net/shop/tochigi/329057001/#contents',
+            'smtp_enabled' => false,
+            'smtp_host' => config('mail.mailers.smtp.host') ?: 'smtp.hostinger.com',
+            'smtp_port' => (string) (config('mail.mailers.smtp.port') ?: 465),
+            'smtp_scheme' => config('mail.mailers.smtp.scheme') ?: 'smtps',
+            'smtp_username' => config('mail.mailers.smtp.username') ?: 'info@bakurimotor.jp',
+            'smtp_from_address' => config('mail.from.address') ?: 'info@bakurimotor.jp',
+            'smtp_from_name' => config('mail.from.name') ?: config('app.name', 'Bakuri Motor'),
         ], $settings, [
-            'smtp_enabled'  => ($settings['smtp_enabled'] ?? '0') === '1',
+            'smtp_enabled' => ($settings['smtp_enabled'] ?? '0') === '1',
             'smtp_password' => '',
         ]));
     }
@@ -84,7 +88,7 @@ class SiteSettingsPage extends Page implements HasForms
 
                         Notification::make()
                             ->title('テストメールを送信しました')
-                            ->body($data['test_email'] . ' 宛てに送信しました。')
+                            ->body($data['test_email'].' 宛てに送信しました。')
                             ->success()
                             ->send();
                     } catch (Throwable $e) {
@@ -153,7 +157,7 @@ class SiteSettingsPage extends Page implements HasForms
                             ->label('暗号化方式')
                             ->options([
                                 'smtps' => 'SSL / TLS（ポート 465・Hostinger推奨）',
-                                'smtp'  => 'STARTTLS（ポート 587）',
+                                'smtp' => 'STARTTLS（ポート 587）',
                             ])
                             ->default('smtps'),
                         TextInput::make('smtp_username')
@@ -250,6 +254,9 @@ class SiteSettingsPage extends Page implements HasForms
         }
 
         foreach ($data as $key => $value) {
+            if (in_array($key, $imageKeys, true) && ($value === null || $value === '')) {
+                continue;
+            }
             SiteSetting::set($key, $value);
         }
 
@@ -264,6 +271,8 @@ class SiteSettingsPage extends Page implements HasForms
             if (
                 is_string($previousImage)
                 && $previousImage !== ''
+                && is_string($nextImage)
+                && $nextImage !== ''
                 && $previousImage !== $nextImage
                 && Storage::disk('public')->exists($previousImage)
             ) {
