@@ -63,6 +63,20 @@ class SiteSettingsPage extends Page implements HasForms
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('fixHeroBg')
+                ->label('ヒーロー背景を修復')
+                ->icon('heroicon-o-wrench-screwdriver')
+                ->color('warning')
+                ->visible(fn () => SiteSetting::where('key', 'hero_background_image')
+                    ->where('value', 'hero/l1scQV9Wrx2pWkbdOiCcw7pzzSNWLdsK1RtgbKze.webp')
+                    ->exists())
+                ->requiresConfirmation()
+                ->modalHeading('ヒーロー背景画像を修復')
+                ->modalDescription('DBに記録されているパスが存在しないファイルを指しています。既存の画像ファイルへのパスに修正します。')
+                ->action(function (): void {
+                    SiteSetting::set('hero_background_image', 'hero/UmM6Mejd8264Nj8A7y6fSEkEVrGnemEyuVncyFaG.webp');
+                    Notification::make()->title('ヒーロー背景を修復しました')->success()->send();
+                }),
             Action::make('sendTestMail')
                 ->label('テストメール送信')
                 ->icon('heroicon-o-paper-airplane')
