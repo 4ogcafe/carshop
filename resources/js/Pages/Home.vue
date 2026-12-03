@@ -2,18 +2,18 @@
   <AppLayout>
     <!-- Hero: Stock List showcase -->
     <section
-      class="relative isolate flex w-full min-h-[100svh] flex-col overflow-hidden bg-[rgba(2,48,128,1)] sm:min-h-[660px] md:min-h-[720px] lg:min-h-[max(calc(100svh-5rem),760px)] xl:min-h-[max(calc(100svh-5rem),820px)]"
+      class="relative isolate grid w-full grid-cols-1 overflow-hidden bg-[rgba(2,48,128,1)] lg:flex lg:min-h-[max(calc(100svh-5rem),760px)] lg:flex-col xl:min-h-[max(calc(100svh-5rem),820px)]"
     >
       <img
         v-if="hasHeroBg"
         :src="heroBackgroundUrl"
         alt=""
         draggable="false"
-        class="pointer-events-none absolute inset-0 z-0 block h-full w-full max-w-none object-cover object-center select-none"
+        class="pointer-events-none col-start-1 row-start-1 z-0 block h-auto w-full min-w-0 max-w-full self-start object-contain object-top select-none lg:absolute lg:inset-0 lg:h-full lg:self-auto lg:object-cover lg:object-center"
         @error="heroBgFailed = true"
       />
 
-      <div class="relative z-10 w-full flex-1 flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-[50px]">
+      <div class="relative z-10 col-start-1 row-start-1 flex w-full max-w-[1480px] flex-1 flex-col mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-[50px]">
         <!-- Top corners: Left brand image (below navbar logo) + Right dynamic corner image -->
         <div class="flex items-center justify-between gap-3 mb-4 lg:mb-0">
           <div class="min-w-0 lg:absolute lg:top-6 lg:left-4">
@@ -39,7 +39,7 @@
         </div>
 
         <!-- Shifted-down hero content: headline, slider & CTA -->
-        <div class="mt-auto pt-8 sm:pt-20 md:pt-32 lg:pt-48 xl:pt-56">
+        <div class="pt-4 sm:pt-6 md:pt-8 lg:mt-auto lg:pt-48 xl:pt-56">
           <!-- Centered headline & subtitle -->
           <div class="text-center max-w-5xl mx-auto lg:px-52">
             <div
