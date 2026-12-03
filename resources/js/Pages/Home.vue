@@ -14,7 +14,7 @@
       />
 
       <!-- Content overlaid on the hero background across mobile, tablet, and desktop -->
-      <div class="relative z-10 w-full h-full flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-5 lg:pt-6 pb-6 sm:pb-10 lg:pb-20 xl:pb-28 2xl:pb-36">
+      <div class="relative z-10 w-full h-full flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-5 lg:pt-6 pb-6 sm:pb-10 lg:pb-12 xl:pb-16 2xl:pb-20">
         <!-- Top corners: Left brand logo ("ヒーロー左上ブランドロゴ") + Right dynamic corner image on all devices -->
         <div class="absolute top-2 left-3 right-3 sm:static flex items-start justify-between gap-3 pointer-events-none">
           <div class="min-w-0">
