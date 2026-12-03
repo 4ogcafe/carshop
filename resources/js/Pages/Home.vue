@@ -113,7 +113,7 @@
                       v-if="car.photos && car.photos.length"
                       :src="mediaUrl(car.photos[0])"
                       :alt="`${makeLabel(car.make, locale)} ${car.model}`"
-                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                      class="w-full h-full object-cover object-center scale-[1.15] group-hover:scale-[1.20] transition-transform duration-300"
                     />
                     <div
                       v-else
