@@ -3,8 +3,8 @@
     "file": "assets/AppLayout-CMxjVfbo.css",
     "src": "_AppLayout-CMxjVfbo.css"
   },
-  "_AppLayout-bEzJ8aWt.js": {
-    "file": "assets/AppLayout-bEzJ8aWt.js",
+  "_AppLayout-DkNcbek0.js": {
+    "file": "assets/AppLayout-DkNcbek0.js",
     "name": "AppLayout",
     "imports": [
       "resources/js/app.js"
@@ -13,12 +13,12 @@
       "assets/AppLayout-CMxjVfbo.css"
     ]
   },
-  "_CarCard-BtWLOXK7.js": {
-    "file": "assets/CarCard-BtWLOXK7.js",
+  "_CarCard-Ddn5SWg1.js": {
+    "file": "assets/CarCard-Ddn5SWg1.js",
     "name": "CarCard",
     "imports": [
       "resources/js/app.js",
-      "_labels-BYhxQvks.js",
+      "_labels-DwEeC4jP.js",
       "_media-C4ftOgS_.js"
     ]
   },
@@ -26,38 +26,38 @@
     "file": "assets/RichText-BSaCTtcz.css",
     "src": "_RichText-BSaCTtcz.css"
   },
-  "_RichText-J0_SD_v3.js": {
-    "file": "assets/RichText-J0_SD_v3.js",
+  "_RichText-BhGFewYa.js": {
+    "file": "assets/RichText-BhGFewYa.js",
     "name": "RichText",
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js"
+      "_AppLayout-DkNcbek0.js"
     ],
     "css": [
       "assets/RichText-BSaCTtcz.css"
-    ]
-  },
-  "_labels-BYhxQvks.js": {
-    "file": "assets/labels-BYhxQvks.js",
-    "name": "labels",
-    "imports": [
-      "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js"
-    ],
-    "css": [
-      "assets/labels-DJqPUsAp.css"
     ]
   },
   "_labels-DJqPUsAp.css": {
     "file": "assets/labels-DJqPUsAp.css",
     "src": "_labels-DJqPUsAp.css"
   },
+  "_labels-DwEeC4jP.js": {
+    "file": "assets/labels-DwEeC4jP.js",
+    "name": "labels",
+    "imports": [
+      "resources/js/app.js",
+      "_AppLayout-DkNcbek0.js"
+    ],
+    "css": [
+      "assets/labels-DJqPUsAp.css"
+    ]
+  },
   "_media-C4ftOgS_.js": {
     "file": "assets/media-C4ftOgS_.js",
     "name": "media"
   },
   "resources/css/app.css": {
-    "file": "assets/app-B8-sIaFT.css",
+    "file": "assets/app-CgdxkLpi.css",
     "name": "app",
     "names": [
       "app.css"
@@ -66,113 +66,113 @@
     "isEntry": true
   },
   "resources/js/Pages/Blog/Index.vue": {
-    "file": "assets/Index-DNenDNT-.js",
+    "file": "assets/Index-my3ipniG.js",
     "name": "Index",
     "src": "resources/js/Pages/Blog/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js",
+      "_AppLayout-DkNcbek0.js",
       "_media-C4ftOgS_.js"
     ]
   },
   "resources/js/Pages/Blog/Show.vue": {
-    "file": "assets/Show-bA3E-yyH.js",
+    "file": "assets/Show-CrvLK-G_.js",
     "name": "Show",
     "src": "resources/js/Pages/Blog/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js",
+      "_AppLayout-DkNcbek0.js",
       "_media-C4ftOgS_.js",
-      "_RichText-J0_SD_v3.js"
+      "_RichText-BhGFewYa.js"
     ]
   },
   "resources/js/Pages/Cars/Index.vue": {
-    "file": "assets/Index-CHMpdypD.js",
+    "file": "assets/Index-HBSw6LLK.js",
     "name": "Index",
     "src": "resources/js/Pages/Cars/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js",
-      "_CarCard-BtWLOXK7.js",
-      "_labels-BYhxQvks.js",
+      "_AppLayout-DkNcbek0.js",
+      "_CarCard-Ddn5SWg1.js",
+      "_labels-DwEeC4jP.js",
       "_media-C4ftOgS_.js"
     ]
   },
   "resources/js/Pages/Cars/Show.vue": {
-    "file": "assets/Show-Bl0N1red.js",
+    "file": "assets/Show-D8AjIZZU.js",
     "name": "Show",
     "src": "resources/js/Pages/Cars/Show.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_labels-BYhxQvks.js",
+      "_labels-DwEeC4jP.js",
       "_media-C4ftOgS_.js",
-      "_AppLayout-bEzJ8aWt.js",
-      "_CarCard-BtWLOXK7.js"
+      "_AppLayout-DkNcbek0.js",
+      "_CarCard-Ddn5SWg1.js"
     ]
   },
   "resources/js/Pages/Compare.vue": {
-    "file": "assets/Compare-CnAq0u3D.js",
+    "file": "assets/Compare-SJdGum2H.js",
     "name": "Compare",
     "src": "resources/js/Pages/Compare.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js",
-      "_labels-BYhxQvks.js",
+      "_AppLayout-DkNcbek0.js",
+      "_labels-DwEeC4jP.js",
       "_media-C4ftOgS_.js"
     ]
   },
   "resources/js/Pages/Contact.vue": {
-    "file": "assets/Contact-DoY8mXt4.js",
+    "file": "assets/Contact-BTZZlNnE.js",
     "name": "Contact",
     "src": "resources/js/Pages/Contact.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js"
+      "_AppLayout-DkNcbek0.js"
     ]
   },
   "resources/js/Pages/Favorites.vue": {
-    "file": "assets/Favorites-B2vELl_4.js",
+    "file": "assets/Favorites-DTQQeAnb.js",
     "name": "Favorites",
     "src": "resources/js/Pages/Favorites.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js",
-      "_CarCard-BtWLOXK7.js"
+      "_AppLayout-DkNcbek0.js",
+      "_CarCard-Ddn5SWg1.js"
     ]
   },
   "resources/js/Pages/Home.vue": {
-    "file": "assets/Home-0XfxGtH5.js",
+    "file": "assets/Home-BTKho5w1.js",
     "name": "Home",
     "src": "resources/js/Pages/Home.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js",
-      "_CarCard-BtWLOXK7.js",
-      "_labels-BYhxQvks.js",
+      "_AppLayout-DkNcbek0.js",
+      "_CarCard-Ddn5SWg1.js",
+      "_labels-DwEeC4jP.js",
       "_media-C4ftOgS_.js"
     ]
   },
   "resources/js/Pages/Page.vue": {
-    "file": "assets/Page-CcUdfVWh.js",
+    "file": "assets/Page-BegMaMrx.js",
     "name": "Page",
     "src": "resources/js/Pages/Page.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AppLayout-bEzJ8aWt.js",
-      "_RichText-J0_SD_v3.js"
+      "_AppLayout-DkNcbek0.js",
+      "_RichText-BhGFewYa.js"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-77uEo_O6.js",
+    "file": "assets/app-Czfab_r1.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
