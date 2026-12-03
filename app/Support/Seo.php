@@ -28,10 +28,10 @@ class Seo
             ? '栃木県栃木市の中古車店バクリモーター。軽自動車からミニバンまで、状態と価格の根拠を店頭でご案内します。月〜土 9:00–18:00。'
             : 'Bakuri Motor is a used-car shop in Tochigi City, Japan. We explain the condition and the price of each car before you buy.';
 
-        $heroBg = SiteSetting::get('hero_background_image');
-        $image = ($route === 'home' && is_string($heroBg) && $heroBg !== '')
-            ? url(Media::url($heroBg))
-            : url('/images/logo.webp');
+        $customOg = SiteSetting::get('og_image');
+        $image = (is_string($customOg) && $customOg !== '')
+            ? url(Media::url($customOg))
+            : url('/images/og-cover.jpg?v=2');
         $ogType = 'website';
         $brand = $ja ? 'バクリモーター' : 'Bakuri Motor';
         $crumbs = [['name' => $ja ? 'トップ' : 'Home', 'url' => url("/{$locale}")]];

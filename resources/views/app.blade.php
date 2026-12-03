@@ -19,6 +19,9 @@
         <meta inertia="og:description" property="og:description" content="{{ $seo['description'] }}" />
         <meta inertia="og:url" property="og:url" content="{{ $seo['canonical'] }}" />
         <meta inertia="og:image" property="og:image" content="{{ $seo['image'] }}" />
+        <meta inertia="og:image:width" property="og:image:width" content="1200" />
+        <meta inertia="og:image:height" property="og:image:height" content="630" />
+        <meta inertia="og:image:alt" property="og:image:alt" content="{{ $seo['title'] }}" />
         <meta inertia="og:type" property="og:type" content="{{ $seo['og_type'] ?? 'website' }}" />
         <meta inertia="twitter:card" name="twitter:card" content="summary_large_image" />
         <meta inertia="twitter:title" name="twitter:title" content="{{ $seo['title'] }}" />

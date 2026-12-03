@@ -12,7 +12,7 @@
         class="absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 pt-5 pb-10 sm:pt-7 sm:pb-12 md:pt-8 md:pb-14">
+      <div class="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 sm:pt-7 sm:pb-12 md:pt-8 md:pb-14">
         <!-- Top corners: Left brand image (below navbar logo) + Right dynamic corner image -->
         <div class="flex items-center justify-between gap-3 mb-4 lg:mb-0">
           <div class="min-w-0 lg:absolute lg:top-6 lg:left-4">
@@ -101,13 +101,13 @@
               <div
                 v-for="car in heroCars"
                 :key="car.id"
-                class="w-full sm:w-1/2 lg:w-1/4 shrink-0 grow-0 px-2 sm:px-2.5"
+                class="w-full sm:w-1/2 lg:w-1/3 shrink-0 grow-0 px-2.5 sm:px-3"
               >
                 <Link
                   :href="`/${locale}/cars/${car.id}`"
-                  class="group bg-white rounded-xl p-2.5 shadow-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full border border-white/80"
+                  class="group bg-white rounded-2xl p-3 sm:p-3.5 shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full border border-white/80"
                 >
-                  <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-gray-100">
+                  <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-100">
                     <img
                       v-if="car.photos && car.photos.length"
                       :src="mediaUrl(car.photos[0])"
@@ -118,26 +118,26 @@
                       v-else
                       class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex flex-col items-center justify-center gap-1.5"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.25">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.25">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 6H8l-3 6h14l-1-3.5" />
                       </svg>
                       <span class="text-gray-500 text-xs font-medium">{{ locale === 'ja' ? '写真準備中' : 'Photo coming soon' }}</span>
                     </div>
-                    <span class="absolute top-2 left-2 bg-blue-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow">
+                    <span class="absolute top-2.5 left-2.5 bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-md shadow">
                       NEW
                     </span>
                     <SoldWatermark v-if="car.status === 'sold'" />
                   </div>
 
-                  <div class="pt-3 px-1 pb-1 flex-1 flex flex-col">
-                    <h2 class="text-gray-900 text-base sm:text-lg font-extrabold leading-snug line-clamp-1 group-hover:text-blue-700 transition-colors">
+                  <div class="pt-3.5 px-1.5 pb-1.5 flex-1 flex flex-col">
+                    <h2 class="text-gray-900 text-lg sm:text-xl font-extrabold leading-snug line-clamp-1 group-hover:text-blue-700 transition-colors">
                       {{ makeLabel(car.make, locale) }} {{ car.model }}
                     </h2>
-                    <p class="text-gray-600 text-sm font-medium mt-0.5">
+                    <p class="text-gray-600 text-sm sm:text-base font-medium mt-1">
                       {{ car.year }}{{ locale === 'ja' ? '年' : '' }} • {{ car.mileage.toLocaleString() }} km
                     </p>
-                    <div class="text-red-600 text-xl sm:text-2xl font-black tracking-tight mt-2">
+                    <div class="text-red-600 text-2xl sm:text-3xl font-black tracking-tight mt-2.5">
                       ¥{{ car.price.toLocaleString() }}
                     </div>
                   </div>
@@ -754,7 +754,7 @@ const heroCars = computed(() => (
 
 // Hero newly-listed slider
 const heroSlideIndex = ref(0)
-const heroVisibleCount = ref(4)
+const heroVisibleCount = ref(3)
 const heroPaused = ref(false)
 let heroSliderTimer = null
 let heroTouchStartX = 0
@@ -764,7 +764,7 @@ const heroMaxIndex = computed(() => Math.max(0, heroCars.value.length - heroVisi
 function syncHeroVisibleCount() {
   if (typeof window === 'undefined') return
   const width = window.innerWidth
-  heroVisibleCount.value = width >= 1024 ? 4 : width >= 640 ? 2 : 1
+  heroVisibleCount.value = width >= 1024 ? 3 : width >= 640 ? 2 : 1
   if (heroSlideIndex.value > heroMaxIndex.value) {
     heroSlideIndex.value = heroMaxIndex.value
   }
