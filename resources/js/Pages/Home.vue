@@ -14,15 +14,15 @@
       />
 
       <!-- Content overlaid on the hero background across mobile, tablet, and desktop -->
-      <div class="relative z-10 w-full h-full flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-1 sm:pt-5 lg:pt-6 pb-6 sm:pb-10 lg:pb-8 xl:pb-[50px]">
+      <div class="relative z-10 w-full h-full flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-5 lg:pt-6 pb-6 sm:pb-10 lg:pb-8 xl:pb-[50px]">
         <!-- Top corners: Left brand logo ("ヒーロー左上ブランドロゴ") + Right dynamic corner image on all devices -->
-        <div class="absolute top-1.5 left-3 right-3 sm:static flex items-start justify-between gap-3 pointer-events-none">
+        <div class="absolute top-2 left-3 right-3 sm:static flex items-start justify-between gap-3 pointer-events-none">
           <div class="min-w-0">
             <img
               :src="heroBrandLogoUrl"
               alt="Bakuri Motor - Used Cars in Japan"
               @error="heroBrandLogoFailed = true"
-              class="max-h-7 sm:max-h-14 md:max-h-16 lg:max-h-20 xl:max-h-24 w-auto object-contain [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
+              class="max-h-9 sm:max-h-14 md:max-h-16 lg:max-h-20 xl:max-h-24 w-auto object-contain [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
             />
           </div>
 
@@ -34,17 +34,17 @@
               :src="heroCornerUrl"
               :alt="locale === 'ja' ? 'バクリモーター' : 'Bakuri Motor'"
               @error="heroCornerFailed = true"
-              class="max-h-7 sm:max-h-14 md:max-h-16 lg:max-h-20 xl:max-h-24 w-auto object-contain drop-shadow-md"
+              class="max-h-9 sm:max-h-14 md:max-h-16 lg:max-h-20 xl:max-h-24 w-auto object-contain drop-shadow-md"
             />
           </div>
         </div>
 
         <!-- Shifted-down hero content: headline, slider & CTA -->
-        <div class="mt-0 sm:mt-20 md:mt-28 lg:mt-auto">
+        <div class="mt-8 sm:mt-20 md:mt-28 lg:mt-auto">
           <!-- Centered headline & subtitle -->
           <div class="text-center max-w-5xl mx-auto lg:px-44">
             <div
-              class="inline-block max-w-full px-4 sm:px-10 lg:px-14 py-0.5 sm:py-3 [background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]"
+              class="inline-block max-w-full px-4 sm:px-10 lg:px-14 py-1 sm:py-3 [background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]"
             >
               <h1
                 class="text-lg sm:text-3xl md:text-4xl font-black tracking-tight leading-tight sm:leading-snug text-balance text-[#0b1f4d] [text-shadow:0_0_18px_rgba(255,255,255,1),0_0_8px_rgba(255,255,255,1),0_1px_2px_rgba(255,255,255,1)]"
@@ -62,7 +62,7 @@
           <!-- Dynamic newly listed cars slider -->
           <div
             v-if="heroCars.length"
-            class="mt-1 sm:mt-7 lg:mt-5 xl:mt-7"
+            class="mt-2.5 sm:mt-7 lg:mt-5 xl:mt-7"
             @mouseenter="pauseHeroSlider"
             @mouseleave="resumeHeroSlider"
             @touchstart.passive="onHeroTouchStart"
