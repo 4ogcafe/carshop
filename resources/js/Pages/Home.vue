@@ -1,7 +1,7 @@
 <template>
   <AppLayout>
     <!-- Hero: Stock List showcase -->
-    <section class="relative min-h-[calc(100svh-6.25rem)] flex items-center overflow-hidden bg-[rgba(2,48,128,1)]">
+    <section class="relative min-h-[580px] sm:min-h-[660px] md:min-h-[720px] lg:min-h-[max(calc(100svh-5rem),760px)] xl:min-h-[max(calc(100svh-5rem),820px)] flex flex-col overflow-hidden bg-[rgba(2,48,128,1)]">
       <img
         v-if="heroBackgroundUrl"
         :src="heroBackgroundUrl"
@@ -9,10 +9,10 @@
         aria-hidden="true"
         fetchpriority="high"
         decoding="async"
-        class="absolute inset-0 h-full w-full object-cover object-center"
+        class="absolute inset-0 h-full w-full object-cover object-[center_25%]"
       />
 
-      <div class="relative z-10 w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
+      <div class="relative z-10 w-full flex-1 flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-[50px]">
         <!-- Top corners: Left brand image (below navbar logo) + Right dynamic corner image -->
         <div class="flex items-center justify-between gap-3 mb-4 lg:mb-0">
           <div class="min-w-0 lg:absolute lg:top-6 lg:left-4">
@@ -35,8 +35,10 @@
           </div>
         </div>
 
-        <!-- Centered headline & subtitle -->
-        <div class="text-center max-w-5xl mx-auto lg:pt-8 lg:px-52">
+        <!-- Shifted-down hero content: headline, slider & CTA -->
+        <div class="mt-auto pt-16 sm:pt-24 md:pt-32 lg:pt-48 xl:pt-56">
+          <!-- Centered headline & subtitle -->
+          <div class="text-center max-w-5xl mx-auto lg:px-52">
           <h1
             :class="[
               'text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance',
@@ -167,7 +169,7 @@
         </div>
 
         <!-- Centered CTA button -->
-        <div class="mt-8 flex justify-center">
+        <div class="mt-6 sm:mt-8 flex justify-center">
           <Link
             :href="`/${locale}/cars`"
             class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-8 py-3 rounded-full text-sm sm:text-base shadow-lg hover:shadow-xl transition-all"
@@ -175,6 +177,7 @@
             <span>{{ locale === 'ja' ? '在庫車両をもっと見る' : 'View More Cars' }}</span>
             <span aria-hidden="true">→</span>
           </Link>
+        </div>
         </div>
       </div>
     </section>

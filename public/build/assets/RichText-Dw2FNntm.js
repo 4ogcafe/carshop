@@ -1,0 +1,1 @@
+import{S as e,_ as t}from"./app-Dq3F_xbD.js";import{n}from"./AppLayout-DfZyTHC1.js";var r=[`innerHTML`],i=n({__name:`RichText`,props:{html:{type:String,default:``}},setup(n){return(i,a)=>(e(),t(`div`,{class:`rich-text`,innerHTML:n.html},null,8,r))}},[[`__scopeId`,`data-v-b55289d2`]]);export{i as t};
