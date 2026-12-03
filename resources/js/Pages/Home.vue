@@ -1,88 +1,69 @@
 <template>
   <AppLayout>
     <!-- Hero: Stock List showcase -->
-    <section
-      class="relative w-full overflow-hidden bg-[rgba(2,48,128,1)]"
-      :class="hasHeroBg ? '' : 'flex min-h-[70svh] flex-col lg:min-h-[max(calc(100svh-5rem),760px)]'"
-    >
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#0b68d6] via-[#0445a6] to-[rgba(2,48,128,1)]">
+      <!-- Uncut 16:9 hero banner image: full width, natural aspect ratio on every device -->
       <img
-        v-if="hasHeroBg"
         :src="heroBackgroundUrl"
         alt=""
-        draggable="false"
-        class="pointer-events-none block h-auto w-full max-w-none select-none"
+        aria-hidden="true"
+        fetchpriority="high"
+        decoding="async"
         @error="heroBgFailed = true"
+        class="block w-full h-auto select-none"
       />
 
-      <div
-        class="z-10 flex w-full flex-col"
-        :class="hasHeroBg
-          ? 'absolute inset-0 px-3 py-[2.2%] sm:px-6 lg:px-8'
-          : 'relative mx-auto w-full max-w-[1480px] flex-1 px-4 py-8 sm:px-6 lg:px-8'"
-      >
-        <!-- Top corners: Left brand image (below navbar logo) + Right dynamic corner image -->
-        <div class="flex shrink-0 items-center justify-between gap-3">
-          <div class="min-w-0">
-            <img
-              :src="heroBrandLogoUrl"
-              alt="Bakuri Motor - Used Cars in Japan"
-              @error="heroBrandLogoFailed = true"
-              class="max-h-6 w-auto object-contain sm:max-h-10 md:max-h-14 lg:max-h-16 [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
-            />
-          </div>
+      <!-- Content: flows cleanly below the full uncut banner on mobile/tablet, overlays lower hero on desktop -->
+      <div class="relative z-10 lg:absolute lg:inset-0 flex flex-col">
+        <div class="relative w-full flex-1 flex flex-col max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-6 pb-10 sm:pb-12 lg:pb-8 xl:pb-[50px]">
+          <!-- Top corners (desktop only — mobile/tablet banner already displays the brand mark) -->
+          <div class="hidden lg:flex items-center justify-between gap-3">
+            <div class="min-w-0 lg:absolute lg:top-5 lg:left-4">
+              <img
+                :src="heroBrandLogoUrl"
+                alt="Bakuri Motor - Used Cars in Japan"
+                @error="heroBrandLogoFailed = true"
+                class="max-h-20 xl:max-h-24 w-auto object-contain [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
+              />
+            </div>
 
-          <div
-            v-if="heroCornerUrl && !heroCornerFailed"
-            class="min-w-0"
-          >
-            <img
-              :src="heroCornerUrl"
-              :alt="locale === 'ja' ? 'バクリモーター' : 'Bakuri Motor'"
-              @error="heroCornerFailed = true"
-              class="max-h-6 w-auto object-contain drop-shadow-md sm:max-h-10 md:max-h-14 lg:max-h-16"
-            />
-          </div>
-        </div>
-
-        <!-- Shifted-down hero content: headline, slider & CTA -->
-        <div class="flex min-h-0 flex-1 flex-col text-center">
-          <!-- Centered headline & subtitle -->
-          <div class="mx-auto max-w-5xl lg:px-52">
             <div
-              :class="[
-                'inline-block max-w-full',
-                hasHeroBg
-                  ? 'px-2 py-0.5 sm:px-10 sm:py-2 [background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]'
-                  : '',
-              ]"
+              v-if="heroCornerUrl && !heroCornerFailed"
+              class="min-w-0 lg:absolute lg:top-5 lg:right-4"
             >
-              <h1
-                :class="[
-                  'text-[clamp(0.8rem,2.5vw,2.25rem)] font-black tracking-tight leading-tight text-balance line-clamp-2',
-                  hasHeroBg
-                    ? 'text-[#0b1f4d] [text-shadow:0_0_18px_rgba(255,255,255,1),0_0_8px_rgba(255,255,255,1),0_1px_2px_rgba(255,255,255,1)]'
-                    : 'text-white',
-                ]"
-              >
-                {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
-              </h1>
-              <p
-                :class="[
-                  'mt-0.5 text-[clamp(0.62rem,1.5vw,1rem)] font-bold leading-tight text-balance line-clamp-2 sm:mt-1',
-                  hasHeroBg
-                    ? 'text-slate-900 [text-shadow:0_0_14px_rgba(255,255,255,1),0_0_6px_rgba(255,255,255,1)]'
-                    : 'text-blue-100',
-                ]"
-              >
-                {{ locale === 'ja' ? heroSubtitleJa : heroSubtitleEn }}
-              </p>
+              <img
+                :src="heroCornerUrl"
+                :alt="locale === 'ja' ? 'バクリモーター' : 'Bakuri Motor'"
+                @error="heroCornerFailed = true"
+                class="max-h-20 xl:max-h-24 w-auto object-contain drop-shadow-md"
+              />
             </div>
           </div>
+
+          <!-- Shifted-down hero content: headline, slider & CTA -->
+          <div class="lg:mt-auto">
+            <!-- Centered headline & subtitle -->
+            <div class="text-center max-w-5xl mx-auto lg:px-44">
+              <div
+                class="inline-block max-w-full lg:px-14 lg:py-3 lg:[background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]"
+              >
+                <h1
+                  class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance text-white lg:text-[#0b1f4d] lg:[text-shadow:0_0_18px_rgba(255,255,255,1),0_0_8px_rgba(255,255,255,1),0_1px_2px_rgba(255,255,255,1)]"
+                >
+                  {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
+                </h1>
+                <p
+                  class="text-sm sm:text-base font-bold mt-2 text-balance text-blue-100 lg:text-slate-900 lg:[text-shadow:0_0_14px_rgba(255,255,255,1),0_0_6px_rgba(255,255,255,1)]"
+                >
+                  {{ locale === 'ja' ? heroSubtitleJa : heroSubtitleEn }}
+                </p>
+              </div>
+            </div>
 
         <!-- Dynamic newly listed cars slider -->
         <div
           v-if="heroCars.length"
-          class="relative mt-auto mb-4"
+          class="mt-6 sm:mt-8 lg:mt-5 xl:mt-7 relative"
           @mouseenter="pauseHeroSlider"
           @mouseleave="resumeHeroSlider"
           @touchstart.passive="onHeroTouchStart"
@@ -127,7 +108,7 @@
                   :href="`/${locale}/cars/${car.id}`"
                   class="group bg-white rounded-xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col border border-white/80"
                 >
-                  <div class="relative h-[clamp(2.5rem,14vw,15rem)] w-full overflow-hidden bg-gray-100">
+                  <div class="relative h-52 sm:h-56 lg:h-48 xl:h-56 2xl:h-60 w-full overflow-hidden bg-gray-100">
                     <img
                       v-if="car.photos && car.photos.length"
                       :src="mediaUrl(car.photos[0])"
@@ -169,7 +150,7 @@
           </div>
 
           <!-- Dot indicators -->
-          <div v-if="heroMaxIndex > 0" class="mt-1.5 flex justify-center gap-1.5 sm:mt-3">
+          <div v-if="heroMaxIndex > 0" class="mt-4 flex justify-center gap-1.5">
             <button
               v-for="idx in heroMaxIndex + 1"
               :key="idx"
@@ -187,14 +168,15 @@
         </div>
 
         <!-- Centered CTA button -->
-        <div class="mt-1.5 flex justify-center sm:mt-3">
+        <div class="mt-6 sm:mt-7 lg:mt-5 xl:mt-7 flex justify-center">
           <Link
             :href="`/${locale}/cars`"
-            class="inline-flex items-center gap-2 rounded-full bg-blue-700 px-4 py-1.5 text-xs font-extrabold text-white shadow-lg transition-all hover:bg-blue-800 hover:shadow-xl sm:px-8 sm:py-3 sm:text-base"
+            class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-8 py-3 rounded-full text-sm sm:text-base shadow-lg hover:shadow-xl transition-all"
           >
             <span>{{ locale === 'ja' ? '在庫車両をもっと見る' : 'View More Cars' }}</span>
             <span aria-hidden="true">→</span>
           </Link>
+        </div>
         </div>
         </div>
       </div>
@@ -721,7 +703,7 @@
 </template>
 
 <script setup>
-import { reactive, ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { reactive, ref, computed, onMounted, onUnmounted } from 'vue'
 import { Link, usePage, router } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import CarCard from '@/Components/CarCard.vue'
@@ -764,14 +746,10 @@ const heroBrandLogoFailed = ref(false)
 const heroCornerFailed = ref(false)
 
 const heroBackgroundUrl = computed(() => (
-  props.heroBackgroundImage ? mediaUrl(props.heroBackgroundImage) : ''
+  props.heroBackgroundImage && !heroBgFailed.value
+    ? mediaUrl(props.heroBackgroundImage)
+    : '/images/hero-bg.webp'
 ))
-
-const hasHeroBg = computed(() => Boolean(heroBackgroundUrl.value) && !heroBgFailed.value)
-
-watch(heroBackgroundUrl, () => {
-  heroBgFailed.value = false
-})
 
 const heroCornerUrl = computed(() => (
   props.heroCornerImage ? mediaUrl(props.heroCornerImage) : ''
