@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\SalesReportController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\LlmsController;
 use App\Http\Controllers\SitemapController;
@@ -36,6 +37,11 @@ Route::get('/robots.txt', function () {
     ]);
 
     return response($body, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+});
+
+Route::middleware(['auth'])->prefix('admin/sales-report')->name('admin.sales-report.')->group(function () {
+    Route::get('/export', [SalesReportController::class, 'exportCsv'])->name('export');
+    Route::get('/print', [SalesReportController::class, 'print'])->name('print');
 });
 
 Route::prefix('{locale}')

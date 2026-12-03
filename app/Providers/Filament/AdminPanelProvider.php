@@ -3,14 +3,15 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\EditProfile;
+use App\Filament\Pages\Dashboard;
 use App\Http\Middleware\SecurityHeaders;
 use App\Filament\Resources\CarListingResource;
-use App\Filament\Widgets\AccountProfileWidget;
 use App\Filament\Widgets\DealershipStatsWidget;
 use App\Filament\Widgets\InventoryStatusChartWidget;
-use App\Filament\Widgets\MakeBreakdownChartWidget;
-use App\Filament\Widgets\RecentCarsWidget;
 use App\Filament\Widgets\LatestInquiriesWidget;
+use App\Filament\Widgets\MakeBreakdownChartWidget;
+use App\Filament\Widgets\MonthlySalesChartWidget;
+use App\Filament\Widgets\SalesReportTableWidget;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -47,14 +48,14 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
-                Pages\Dashboard::class,
+                Dashboard::class,
             ])
             ->widgets([
-                AccountProfileWidget::class,
                 DealershipStatsWidget::class,
+                MonthlySalesChartWidget::class,
                 InventoryStatusChartWidget::class,
                 MakeBreakdownChartWidget::class,
-                RecentCarsWidget::class,
+                SalesReportTableWidget::class,
                 LatestInquiriesWidget::class,
             ])
             ->navigationGroups([
