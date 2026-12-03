@@ -39,27 +39,36 @@
         <div class="mt-auto pt-16 sm:pt-24 md:pt-32 lg:pt-48 xl:pt-56">
           <!-- Centered headline & subtitle -->
           <div class="text-center max-w-5xl mx-auto lg:px-52">
-          <h1
-            :class="[
-              'text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance',
-              heroBackgroundUrl
-                ? 'text-[#0b1f4d] [text-shadow:0_0_14px_rgba(255,255,255,0.95),0_1px_3px_rgba(255,255,255,0.95)]'
-                : 'text-white',
-            ]"
-          >
-            {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
-          </h1>
-          <p
-            :class="[
-              'text-sm sm:text-base font-bold mt-2.5 text-balance',
-              heroBackgroundUrl
-                ? 'text-slate-900 [text-shadow:0_0_12px_rgba(255,255,255,0.95),0_1px_2px_rgba(255,255,255,0.95)]'
-                : 'text-gray-300',
-            ]"
-          >
-            {{ locale === 'ja' ? heroSubtitleJa : heroSubtitleEn }}
-          </p>
-        </div>
+            <div
+              :class="[
+                'inline-block max-w-full',
+                heroBackgroundUrl
+                  ? 'px-8 sm:px-14 py-3 sm:py-4 [background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]'
+                  : '',
+              ]"
+            >
+              <h1
+                :class="[
+                  'text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance',
+                  heroBackgroundUrl
+                    ? 'text-[#0b1f4d] [text-shadow:0_0_18px_rgba(255,255,255,1),0_0_8px_rgba(255,255,255,1),0_1px_2px_rgba(255,255,255,1)]'
+                    : 'text-white',
+                ]"
+              >
+                {{ locale === 'ja' ? heroHeadlineJa : heroHeadlineEn }}
+              </h1>
+              <p
+                :class="[
+                  'text-sm sm:text-base font-bold mt-2 text-balance',
+                  heroBackgroundUrl
+                    ? 'text-slate-900 [text-shadow:0_0_14px_rgba(255,255,255,1),0_0_6px_rgba(255,255,255,1)]'
+                    : 'text-gray-300',
+                ]"
+              >
+                {{ locale === 'ja' ? heroSubtitleJa : heroSubtitleEn }}
+              </p>
+            </div>
+          </div>
 
         <!-- Dynamic newly listed cars slider -->
         <div
@@ -109,7 +118,7 @@
                   :href="`/${locale}/cars/${car.id}`"
                   class="group bg-white rounded-xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col border border-white/80"
                 >
-                  <div class="relative h-44 sm:h-48 lg:h-52 w-full overflow-hidden bg-gray-100">
+                  <div class="relative h-52 sm:h-56 lg:h-60 w-full overflow-hidden bg-gray-100">
                     <img
                       v-if="car.photos && car.photos.length"
                       :src="mediaUrl(car.photos[0])"
