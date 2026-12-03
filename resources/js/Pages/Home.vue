@@ -107,7 +107,7 @@
                   :href="`/${locale}/cars/${car.id}`"
                   class="group bg-white rounded-xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col border border-white/80"
                 >
-                  <div class="relative aspect-[16/9] w-full overflow-hidden bg-gray-100">
+                  <div class="relative h-36 sm:h-40 lg:h-44 w-full overflow-hidden bg-gray-100">
                     <img
                       v-if="car.photos && car.photos.length"
                       :src="mediaUrl(car.photos[0])"
