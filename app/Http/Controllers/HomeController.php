@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\CarListing;
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -100,6 +99,7 @@ class HomeController extends Controller
 
         $normalized = ltrim($path, '/');
 
-        return Storage::disk('public')->exists($normalized) ? $normalized : null;
+        // Return without an existence check; CSS background-image and <img @error> handle missing files gracefully
+        return $normalized;
     }
 }
