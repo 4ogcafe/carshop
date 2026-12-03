@@ -40,11 +40,11 @@
         </div>
 
         <!-- Shifted-down hero content: headline, slider & CTA -->
-        <div class="mt-10 sm:mt-20 md:mt-28 lg:mt-auto">
+        <div class="mt-2 sm:mt-20 md:mt-28 lg:mt-auto">
           <!-- Centered headline & subtitle -->
           <div class="text-center max-w-5xl mx-auto lg:px-44">
             <div
-              class="inline-block max-w-full px-5 sm:px-10 lg:px-14 py-2 sm:py-3 [background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]"
+              class="inline-block max-w-full px-5 sm:px-10 lg:px-14 py-1 sm:py-3 [background:radial-gradient(ellipse_at_center,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.68)_42%,rgba(255,255,255,0)_74%)]"
             >
               <h1
                 class="text-xl sm:text-3xl md:text-4xl font-black tracking-tight leading-snug text-balance text-[#0b1f4d] [text-shadow:0_0_18px_rgba(255,255,255,1),0_0_8px_rgba(255,255,255,1),0_1px_2px_rgba(255,255,255,1)]"
@@ -62,7 +62,7 @@
           <!-- Dynamic newly listed cars slider -->
           <div
             v-if="heroCars.length"
-            class="mt-5 sm:mt-7 lg:mt-5 xl:mt-7"
+            class="mt-3 sm:mt-7 lg:mt-5 xl:mt-7"
             @mouseenter="pauseHeroSlider"
             @mouseleave="resumeHeroSlider"
             @touchstart.passive="onHeroTouchStart"
