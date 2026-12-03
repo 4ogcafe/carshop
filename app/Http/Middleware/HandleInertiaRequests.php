@@ -26,10 +26,12 @@ class HandleInertiaRequests extends Middleware
                 ...(new Ziggy)->toArray(),
                 'location' => $request->url(),
             ],
-            'phone'   => fn () => SiteSetting::get('phone', config('bakuri.phone')),
-            'line_id' => fn () => SiteSetting::get('line_id', config('bakuri.line_id')),
-            'address' => fn () => SiteSetting::get('address', config('bakuri.address')),
-            'map_url' => fn () => SiteSetting::get('map_url', config('bakuri.map_url')),
+            'phone'          => fn () => SiteSetting::get('phone', config('bakuri.phone')),
+            'line_id'        => fn () => SiteSetting::get('line_id', config('bakuri.line_id')),
+            'address'        => fn () => SiteSetting::get('address', config('bakuri.address')),
+            'map_url'        => fn () => SiteSetting::get('map_url', config('bakuri.map_url')),
+            'business_hours' => fn () => SiteSetting::get('business_hours', ''),
+            'carsensor_url'  => fn () => SiteSetting::get('carsensor_url', 'https://www.carsensor.net/shop/tochigi/329057001/#contents'),
             'footerPages' => fn () => Cache::remember('footer_pages', 600, fn (): array => Page::published()
                 ->where('show_in_footer', true)
                 ->orderBy('sort_order')

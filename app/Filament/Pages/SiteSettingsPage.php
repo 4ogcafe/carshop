@@ -41,7 +41,8 @@ class SiteSettingsPage extends Page implements HasForms
         $settings = SiteSetting::asArray();
 
         $this->form->fill(array_merge([
-            'notification_email' => config('bakuri.inquiry_email') ?: 'info@bakurimotor.jp',
+            'notification_email' => config('bakuri.inquiry_email') ?: 'bakurimotor@gmail.com',
+            'carsensor_url'      => 'https://www.carsensor.net/shop/tochigi/329057001/#contents',
             'smtp_enabled'       => false,
             'smtp_host'          => config('mail.mailers.smtp.host') ?: 'smtp.hostinger.com',
             'smtp_port'          => (string) (config('mail.mailers.smtp.port') ?: 465),
@@ -126,6 +127,12 @@ class SiteSettingsPage extends Page implements HasForms
                         ->placeholder('https://maps.google.com/...')
                         ->helperText('共有リンクか埋め込みURL。空のときは店舗住所から地図を表示します。')
                         ->columnSpanFull(),
+                    TextInput::make('carsensor_url')
+                        ->label('カーセンサー店舗URL')
+                        ->url()
+                        ->placeholder('https://www.carsensor.net/shop/tochigi/329057001/#contents')
+                        ->helperText('車両詳細ページのシェア欄およびSEO構造化データに表示されます。')
+                        ->columnSpanFull(),
                 ])->columns(2),
 
                 Section::make('SMTPメール送信設定')
@@ -206,6 +213,15 @@ class SiteSettingsPage extends Page implements HasForms
                         ->maxSize(5120)
                         ->helperText('トップページのヒーローセクション右上に表示される画像（ロゴやバナーなど）。未設定の場合は非表示になります。')
                         ->columnSpanFull(),
+                    FileUpload::make('hero_brand_logo')
+                        ->label('ヒーロー左上ブランドロゴ')
+                        ->disk('public')
+                        ->directory('hero')
+                        ->image()
+                        ->imageEditor()
+                        ->maxSize(5120)
+                        ->helperText('未設定の場合はデフォルトの Bakuri Motor ロゴが表示されます。')
+                        ->columnSpanFull(),
                 ])->columns(2),
             ])
             ->statePath('data');
@@ -222,7 +238,7 @@ class SiteSettingsPage extends Page implements HasForms
 
     public function save(): void
     {
-        $imageKeys = ['hero_background_image', 'hero_corner_image'];
+        $imageKeys = ['hero_background_image', 'hero_corner_image', 'hero_brand_logo'];
         $previousImages = SiteSetting::whereIn('key', $imageKeys)->pluck('value', 'key');
         $data = $this->form->getState();
 

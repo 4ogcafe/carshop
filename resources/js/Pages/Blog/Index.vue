@@ -1,12 +1,12 @@
 <template>
   <AppLayout>
-    <section class="bg-gray-950">
+    <section class="bg-[rgba(2,48,128,1)]">
       <div class="max-w-7xl mx-auto px-4 py-12 md:py-16">
-        <p class="text-blue-400 text-xs font-black uppercase tracking-[0.2em] mb-3">BLOG</p>
+        <p class="text-blue-200 text-xs font-black uppercase tracking-[0.2em] mb-3">BLOG</p>
         <h1 class="text-3xl md:text-5xl font-black text-white tracking-tight">
           {{ locale === 'ja' ? 'ブログ' : 'Blog' }}
         </h1>
-        <p class="text-gray-300 mt-4 max-w-xl font-medium">
+        <p class="text-blue-100 mt-4 max-w-xl font-medium">
           {{ locale === 'ja' ? '中古車の選び方、点検、納車までの読みもの。' : 'Notes on choosing, checking, and taking delivery of a used car.' }}
         </p>
       </div>

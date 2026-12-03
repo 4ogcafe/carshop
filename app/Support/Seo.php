@@ -163,9 +163,9 @@ class Seo
                     'name' => '栃木県',
                 ],
             ],
-            'sameAs' => [
-                'https://www.carsensor.net/shop/tochigi/329057001/#contents',
-            ],
+            'sameAs' => array_values(array_filter([
+                SiteSetting::get('carsensor_url', 'https://www.carsensor.net/shop/tochigi/329057001/#contents'),
+            ])),
         ];
         if ($phone) {
             $data['telephone'] = $phone;

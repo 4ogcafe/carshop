@@ -25,7 +25,7 @@
               <Link v-for="item in pages" :key="item.slug" :href="`/${locale}/pages/${item.slug}`"
                 :class="[
                   'px-3 py-2.5 rounded-xl text-sm font-bold leading-snug whitespace-nowrap lg:whitespace-normal shrink-0',
-                  item.slug === page.slug ? 'bg-gray-950 text-white' : 'text-gray-700 hover:bg-gray-50'
+                  item.slug === page.slug ? 'bg-[rgba(2,48,128,1)] text-white' : 'text-gray-700 hover:bg-gray-50'
                 ]">
                 {{ locale === 'ja' ? item.title_ja : item.title_en }}
               </Link>
@@ -40,7 +40,7 @@
               {{ locale === 'ja' ? '内容についてご不明な点は、店舗までお問い合わせください。' : 'If something here is unclear, ask us at the shop.' }}
             </p>
             <Link :href="`/${locale}/contact`"
-              class="shrink-0 inline-flex items-center justify-center bg-gray-950 hover:bg-gray-800 text-white font-black text-sm px-5 py-3 rounded-xl">
+              class="shrink-0 inline-flex items-center justify-center bg-[rgba(2,48,128,1)] hover:bg-[rgba(3,64,164,1)] text-white font-black text-sm px-5 py-3 rounded-xl transition-colors">
               {{ locale === 'ja' ? 'お問い合わせ' : 'Contact us' }}
             </Link>
           </div>

@@ -22,20 +22,20 @@
   <div class="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-white text-gray-900">
 
     <!-- Top contact bar -->
-    <div class="bg-gray-950 text-gray-300 text-xs">
+    <div class="bg-[rgba(2,48,128,1)] text-blue-100 text-xs">
       <div class="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">
         <div class="flex items-center gap-5">
           <span v-if="$page.props.phone" class="flex items-center gap-1.5">
-            <span class="text-blue-400 font-bold tracking-widest">TEL</span>
-            <a :href="`tel:${$page.props.phone}`" class="hover:text-white transition-colors font-semibold tracking-wide">{{ $page.props.phone }}</a>
+            <span class="text-blue-200 font-bold tracking-widest">TEL</span>
+            <a :href="`tel:${$page.props.phone}`" class="text-white hover:text-blue-200 transition-colors font-semibold tracking-wide">{{ $page.props.phone }}</a>
           </span>
           <span v-if="$page.props.line_id" class="hidden sm:flex items-center gap-1.5">
-            <span class="text-green-400 font-bold">LINE</span>
-            <span class="font-medium text-gray-400">{{ $page.props.line_id }}</span>
+            <span class="text-green-300 font-bold">LINE</span>
+            <span class="font-medium text-blue-100">{{ $page.props.line_id }}</span>
           </span>
         </div>
-        <span class="hidden sm:block text-gray-500 font-medium">
-          {{ locale === 'ja' ? '月〜土 9:00〜18:00' : 'Mon–Sat 9:00–18:00' }}
+        <span class="hidden sm:block text-blue-200 font-medium">
+          {{ businessHoursShort }}
         </span>
       </div>
     </div>
@@ -202,64 +202,64 @@
     <Teleport to="body">
       <Transition name="slide-up">
         <div v-if="compareIds.length > 0"
-          class="fixed bottom-0 left-0 right-0 z-40 bg-gray-950 border-t-2 border-blue-700 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          class="fixed bottom-0 left-0 right-0 z-40 bg-[rgba(2,48,128,1)] border-t-2 border-blue-400 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div class="max-w-7xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4">
             <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto min-w-0">
-              <span class="text-xs font-black text-blue-400 uppercase tracking-wider shrink-0">{{ locale === 'ja' ? '比較中' : 'Comparing' }}</span>
+              <span class="text-xs font-black text-blue-200 uppercase tracking-wider shrink-0">{{ locale === 'ja' ? '比較中' : 'Comparing' }}</span>
               <div class="flex gap-1.5 sm:gap-2">
                 <div v-for="id in compareIds" :key="id"
-                  class="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-gray-200 font-semibold flex items-center gap-2 shrink-0">
+                  class="bg-white/15 border border-white/25 rounded-lg px-2.5 py-1 text-xs text-white font-semibold flex items-center gap-2 shrink-0">
                   #{{ id }}
-                  <button @click="removeCompare(id)" class="text-gray-500 hover:text-white leading-none">×</button>
+                  <button @click="removeCompare(id)" class="text-blue-200 hover:text-white leading-none">×</button>
                 </div>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0 ml-auto">
-              <button @click="clearCompare" class="text-xs text-gray-500 hover:text-gray-300 font-semibold">{{ locale === 'ja' ? 'クリア' : 'Clear' }}</button>
+              <button @click="clearCompare" class="text-xs text-blue-200 hover:text-white font-semibold">{{ locale === 'ja' ? 'クリア' : 'Clear' }}</button>
               <Link v-if="compareIds.length >= 2" :href="`/${locale}/compare?ids=${compareIds.join(',')}`"
-                class="bg-blue-700 hover:bg-blue-800 text-white font-black text-xs px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
+                class="bg-white hover:bg-blue-50 text-[rgba(2,48,128,1)] font-black text-xs px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
                 {{ locale === 'ja' ? '比較する' : 'Compare' }} ({{ compareIds.length }})
               </Link>
-              <span v-else class="text-xs text-gray-500 whitespace-nowrap">{{ locale === 'ja' ? 'もう1台選んでください' : 'Select 1 more' }}</span>
+              <span v-else class="text-xs text-blue-200 whitespace-nowrap">{{ locale === 'ja' ? 'もう1台選んでください' : 'Select 1 more' }}</span>
             </div>
           </div>
         </div>
       </Transition>
     </Teleport>
 
-    <footer class="bg-[#10141c] text-gray-300" :class="compareIds.length > 0 ? 'pb-20 sm:pb-14' : ''">
+    <footer class="bg-[rgba(2,48,128,1)] text-blue-50" :class="compareIds.length > 0 ? 'pb-20 sm:pb-14' : ''">
       <div class="max-w-7xl mx-auto px-4 pt-10 pb-6">
-        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between border-b border-white/10 pb-8">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between border-b border-white/20 pb-8">
           <div>
             <Link :href="`/${locale}`" class="inline-flex items-center gap-3">
               <img src="/images/logo.webp" alt="Bakuri Motor" class="h-10 w-auto" />
               <span class="text-white text-2xl font-black tracking-tight">バクリモーター</span>
             </Link>
-            <p class="mt-3 text-sm text-gray-400 max-w-md leading-relaxed">
+            <p class="mt-3 text-sm text-blue-100 max-w-md leading-relaxed">
               {{ locale === 'ja' ? '栃木市の中古車店。在庫の確認から納車まで、店頭でご案内します。' : 'A used-car shop in Tochigi. We help from the first look through to delivery.' }}
             </p>
           </div>
           <div class="text-sm lg:text-right space-y-1">
-            <div class="text-white font-black">{{ locale === 'ja' ? '月〜土 9:00–18:00' : 'Mon–Sat 9:00–18:00' }}</div>
-            <div class="text-gray-500">{{ locale === 'ja' ? '日曜・祝日は定休' : 'Closed Sundays and holidays' }}</div>
-            <div v-if="address" class="text-gray-300 pt-1">{{ address }}</div>
-            <a v-if="$page.props.phone" :href="`tel:${$page.props.phone}`" class="block text-white font-black hover:text-blue-300">{{ $page.props.phone }}</a>
-            <a v-if="$page.props.line_id" :href="`https://line.me/ti/p/~${$page.props.line_id}`" target="_blank" rel="noopener noreferrer" class="block hover:text-white">LINE {{ $page.props.line_id }}</a>
+            <div class="text-white font-black whitespace-pre-line">{{ businessHours || (locale === 'ja' ? '月〜土 9:00–18:00' : 'Mon–Sat 9:00–18:00') }}</div>
+            <div v-if="!businessHours" class="text-blue-100/90">{{ locale === 'ja' ? '日曜・祝日は定休' : 'Closed Sundays and holidays' }}</div>
+            <div v-if="address" class="text-white/95 pt-1">{{ address }}</div>
+            <a v-if="$page.props.phone" :href="`tel:${$page.props.phone}`" class="block text-white font-black hover:text-blue-100">{{ $page.props.phone }}</a>
+            <a v-if="$page.props.line_id" :href="`https://line.me/ti/p/~${$page.props.line_id}`" target="_blank" rel="noopener noreferrer" class="block text-blue-100 hover:text-white">LINE {{ $page.props.line_id }}</a>
           </div>
         </div>
 
         <nav class="flex flex-wrap gap-x-6 gap-y-3 py-6 text-sm font-bold">
-          <Link :href="`/${locale}/cars`" class="text-white hover:text-blue-300">{{ locale === 'ja' ? '在庫一覧' : 'Inventory' }}</Link>
-          <Link :href="`/${locale}/blog`" class="text-white hover:text-blue-300">{{ locale === 'ja' ? 'ブログ' : 'Blog' }}</Link>
-          <Link :href="`/${locale}/favorites`" class="text-white hover:text-blue-300">{{ locale === 'ja' ? 'お気に入り' : 'Favourites' }}</Link>
-          <Link :href="`/${locale}/contact`" class="text-white hover:text-blue-300">{{ locale === 'ja' ? 'お問い合わせ' : 'Contact' }}</Link>
-          <span class="hidden sm:inline text-white/20">|</span>
-          <Link v-for="item in footerPages" :key="item.slug" :href="`/${locale}/pages/${item.slug}`" class="text-gray-400 hover:text-white">
+          <Link :href="`/${locale}/cars`" class="text-white hover:text-blue-100">{{ locale === 'ja' ? '在庫一覧' : 'Inventory' }}</Link>
+          <Link :href="`/${locale}/blog`" class="text-white hover:text-blue-100">{{ locale === 'ja' ? 'ブログ' : 'Blog' }}</Link>
+          <Link :href="`/${locale}/favorites`" class="text-white hover:text-blue-100">{{ locale === 'ja' ? 'お気に入り' : 'Favourites' }}</Link>
+          <Link :href="`/${locale}/contact`" class="text-white hover:text-blue-100">{{ locale === 'ja' ? 'お問い合わせ' : 'Contact' }}</Link>
+          <span class="hidden sm:inline text-white/30">|</span>
+          <Link v-for="item in footerPages" :key="item.slug" :href="`/${locale}/pages/${item.slug}`" class="text-blue-100 hover:text-white">
             {{ locale === 'ja' ? item.title_ja : item.title_en }}
           </Link>
         </nav>
 
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-gray-500 border-t border-white/10 pt-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-blue-100/90 border-t border-white/20 pt-4">
           <span>&copy; {{ new Date().getFullYear() }} Bakuri Motor</span>
           <span>bakurimotor.jp</span>
         </div>
@@ -277,6 +277,11 @@ const locale = computed(() => page.props.locale ?? 'ja')
 const footerPages = computed(() => page.props.footerPages ?? [])
 const seo = computed(() => page.props.seo ?? { title: 'バクリモーター', description: '', canonical: '', robots: 'index, follow', image: '', alternates: { ja: '', en: '' } })
 const address = computed(() => page.props.address || '')
+const businessHours = computed(() => (page.props.business_hours || '').trim())
+const businessHoursShort = computed(() => {
+  if (businessHours.value) return businessHours.value.split(/\r?\n/)[0]
+  return locale.value === 'ja' ? '月〜土 9:00〜18:00' : 'Mon–Sat 9:00–18:00'
+})
 
 // Favorites count from localStorage
 const favoriteCount  = ref(0)

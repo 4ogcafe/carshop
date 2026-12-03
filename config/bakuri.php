@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'inquiry_email' => env('INQUIRY_EMAIL', 'info@bakurimotor.jp'),
+    'inquiry_email' => env('INQUIRY_EMAIL', 'bakurimotor@gmail.com'),
     'line_notify_token' => env('LINE_NOTIFY_TOKEN', ''),
     'phone' => env('DEALERSHIP_PHONE', ''),
     'address' => env('DEALERSHIP_ADDRESS', ''),

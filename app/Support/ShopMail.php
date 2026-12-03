@@ -13,10 +13,12 @@ class ShopMail
     /** @return list<string> */
     public static function shopRecipients(): array
     {
-        return self::valid([
-            SiteSetting::get('notification_email'),
-            config('bakuri.inquiry_email'),
-        ]);
+        $configured = self::valid([SiteSetting::get('notification_email')]);
+        if ($configured !== []) {
+            return $configured;
+        }
+
+        return self::valid([config('bakuri.inquiry_email')]);
     }
 
     public static function replyToAddress(): string
@@ -25,12 +27,13 @@ class ShopMail
             ?? (string) config('mail.from.address', 'info@bakurimotor.jp');
     }
 
-    /** @return array{phone: string, address: string, url: string} */
+    /** @return array{phone: string, address: string, hours: string, url: string} */
     public static function shopInfo(): array
     {
         return [
             'phone'   => (string) SiteSetting::get('phone', config('bakuri.phone', '')),
             'address' => (string) SiteSetting::get('address', config('bakuri.address', '')),
+            'hours'   => trim((string) SiteSetting::get('business_hours', '')),
             'url'     => rtrim((string) config('app.url', 'https://bakurimotor.jp'), '/'),
         ];
     }

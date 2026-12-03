@@ -1,12 +1,12 @@
 <template>
   <AppLayout>
-    <section class="bg-gray-950">
+    <section class="bg-[rgba(2,48,128,1)]">
       <div class="max-w-7xl mx-auto px-4 pt-12 pb-24 md:pt-16 md:pb-28">
-        <p class="text-blue-400 text-xs font-black uppercase tracking-[0.2em] mb-3">CONTACT</p>
+        <p class="text-blue-200 text-xs font-black uppercase tracking-[0.2em] mb-3">CONTACT</p>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight tracking-tight">
           {{ locale === 'ja' ? 'お問い合わせ' : 'Contact Us' }}
         </h1>
-        <p class="text-gray-300 mt-4 max-w-xl text-base font-medium leading-relaxed">
+        <p class="text-blue-100 mt-4 max-w-xl text-base font-medium leading-relaxed">
           {{ locale === 'ja'
             ? '在庫・お見積り・ご来店のご相談を受け付けています。お電話、または下のフォームからご連絡ください。'
             : 'Ask about stock, a price, or a visit. Call us, or send a message with the form below.' }}
@@ -20,7 +20,7 @@
           class="bg-white border border-gray-200 rounded-2xl p-5 shadow-lg hover:border-blue-300 transition-colors">
           <div class="text-[10px] font-black text-blue-600 uppercase tracking-[0.18em] mb-2">{{ locale === 'ja' ? '電話' : 'Call' }}</div>
           <div class="text-xl font-black text-gray-900 tracking-tight">{{ phone }}</div>
-          <div class="text-xs text-gray-500 mt-1 font-medium">{{ locale === 'ja' ? '月〜土 9:00–18:00' : 'Mon–Sat 9:00–18:00' }}</div>
+          <div class="text-xs text-gray-500 mt-1 font-medium whitespace-pre-line">{{ businessHours || (locale === 'ja' ? '月〜土 9:00–18:00' : 'Mon–Sat 9:00–18:00') }}</div>
         </a>
         <div v-else class="bg-white border border-gray-200 rounded-2xl p-5 shadow-lg">
           <div class="text-[10px] font-black text-blue-600 uppercase tracking-[0.18em] mb-2">{{ locale === 'ja' ? '営業時間' : 'Hours' }}</div>
@@ -42,10 +42,10 @@
         </Link>
 
         <a :href="mapsLink" target="_blank" rel="noopener noreferrer"
-          class="bg-gray-950 border border-gray-950 rounded-2xl p-5 shadow-lg text-white hover:bg-gray-900 transition-colors">
-          <div class="text-[10px] font-black text-blue-400 uppercase tracking-[0.18em] mb-2">{{ locale === 'ja' ? '来店' : 'Visit' }}</div>
+          class="bg-[rgba(2,48,128,1)] border border-blue-900 rounded-2xl p-5 shadow-lg text-white hover:bg-[rgba(3,64,164,1)] transition-colors">
+          <div class="text-[10px] font-black text-blue-200 uppercase tracking-[0.18em] mb-2">{{ locale === 'ja' ? '来店' : 'Visit' }}</div>
           <div class="text-sm font-black leading-snug break-words">{{ address || (locale === 'ja' ? '地図を開く' : 'Open the map') }}</div>
-          <div class="text-xs text-gray-400 mt-2 font-medium">{{ locale === 'ja' ? 'Googleマップで経路を見る →' : 'Get directions →' }}</div>
+          <div class="text-xs text-blue-200 mt-2 font-medium">{{ locale === 'ja' ? 'Googleマップで経路を見る →' : 'Get directions →' }}</div>
         </a>
       </div>
 
@@ -121,7 +121,7 @@
               <div class="text-[10px] font-black text-gray-400 uppercase tracking-[0.18em]">{{ locale === 'ja' ? '店舗' : 'Shop' }}</div>
               <div class="font-black text-gray-900 mt-1">バクリモーター</div>
               <div v-if="address" class="text-sm text-gray-600 mt-1 font-medium">{{ address }}</div>
-              <div class="text-xs text-gray-500 mt-2 font-medium">{{ locale === 'ja' ? '月〜土 9:00–18:00　日・祝定休' : 'Mon–Sat 9:00–18:00 · Closed Sun & holidays' }}</div>
+              <div class="text-xs text-gray-500 mt-2 font-medium whitespace-pre-line">{{ businessHours || (locale === 'ja' ? '月〜土 9:00–18:00　日・祝定休' : 'Mon–Sat 9:00–18:00 · Closed Sun & holidays') }}</div>
             </div>
             <a :href="mapsLink" target="_blank" rel="noopener noreferrer"
               class="shrink-0 inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-black px-4 py-2.5 rounded-xl shadow-sm transition-colors">
@@ -148,6 +148,7 @@ const submitting = ref(false)
 const phone = computed(() => page.props.phone || '')
 const lineId = computed(() => page.props.line_id || '')
 const address = computed(() => page.props.address || '')
+const businessHours = computed(() => (page.props.business_hours || '').trim())
 const mapUrl = computed(() => (page.props.map_url || '').trim())
 
 const mapQuery = computed(() => address.value || 'バクリモーター')

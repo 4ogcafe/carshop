@@ -1,7 +1,7 @@
 <template>
   <AppLayout>
     <!-- Hero: Stock List showcase -->
-    <section class="relative overflow-hidden bg-gray-950">
+    <section class="relative overflow-hidden bg-[rgba(2,48,128,1)]">
       <img
         v-if="heroBackgroundUrl"
         :src="heroBackgroundUrl"
@@ -17,7 +17,7 @@
         <div class="flex items-center justify-between gap-3 mb-4 lg:mb-0">
           <div class="min-w-0 lg:absolute lg:top-6 lg:left-4">
             <img
-              src="/images/hero-brand-logo.png?v=2"
+              :src="heroBrandLogoUrl"
               alt="Bakuri Motor - Used Cars in Japan"
               class="max-h-12 sm:max-h-16 md:max-h-20 lg:max-h-24 w-auto object-contain [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.95))_drop-shadow(0_2px_12px_rgba(255,255,255,0.75))]"
             />
@@ -641,17 +641,17 @@
     </section>
 
     <!-- Why us -->
-    <section class="bg-gray-950 py-16">
+    <section class="bg-[rgba(2,48,128,1)] py-16">
       <div class="max-w-7xl mx-auto px-4">
         <div class="text-center mb-10">
-          <p class="text-xs font-black text-blue-400 uppercase tracking-[0.2em] mb-2">WHY CHOOSE US</p>
+          <p class="text-xs font-black text-blue-200 uppercase tracking-[0.2em] mb-2">WHY CHOOSE US</p>
           <h2 class="text-2xl font-black text-white tracking-tight">{{ locale === 'ja' ? 'バクリモーターが選ばれる理由' : 'Why Choose Bakuri Motor' }}</h2>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div v-for="item in whyUs" :key="item.title" class="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div v-for="item in whyUs" :key="item.title" class="bg-white/10 border border-white/15 rounded-2xl p-6">
             <div class="text-3xl mb-4">{{ item.icon }}</div>
             <h3 class="font-black text-white text-base mb-2 tracking-tight">{{ item.title }}</h3>
-            <p class="text-sm text-gray-400 leading-relaxed font-medium">{{ item.desc }}</p>
+            <p class="text-sm text-blue-100 leading-relaxed font-medium">{{ item.desc }}</p>
           </div>
         </div>
       </div>
@@ -733,6 +733,7 @@ const props = defineProps({
   heroSubtitleEn:      { type: String, default: 'Choose from a wide range of quality used cars.' },
   heroBackgroundImage: { type: String, default: null },
   heroCornerImage:     { type: String, default: null },
+  heroBrandLogo:       { type: String, default: null },
 })
 
 const heroBackgroundUrl = computed(() => (
@@ -741,6 +742,10 @@ const heroBackgroundUrl = computed(() => (
 
 const heroCornerUrl = computed(() => (
   props.heroCornerImage ? mediaUrl(props.heroCornerImage) : ''
+))
+
+const heroBrandLogoUrl = computed(() => (
+  props.heroBrandLogo ? mediaUrl(props.heroBrandLogo) : '/images/hero-brand-logo.png?v=2'
 ))
 
 const heroCars = computed(() => (

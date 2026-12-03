@@ -30,9 +30,9 @@
         <aside :class="['w-full lg:w-64 shrink-0', filterOpen ? 'block' : 'hidden lg:block']">
           <div class="border border-gray-200 rounded-xl overflow-hidden lg:sticky lg:top-20">
 
-            <div class="bg-gray-900 px-4 py-3 flex items-center justify-between">
+            <div class="bg-[rgba(2,48,128,1)] px-4 py-3 flex items-center justify-between">
               <h2 class="text-white text-sm font-bold">{{ locale === 'ja' ? '絞り込み条件' : 'Filters' }}</h2>
-              <button @click="clearFilters" class="text-gray-400 hover:text-white text-xs font-semibold transition-colors">
+              <button @click="clearFilters" class="text-blue-200 hover:text-white text-xs font-semibold transition-colors">
                 {{ locale === 'ja' ? 'リセット' : 'Clear all' }}
               </button>
             </div>
@@ -204,14 +204,14 @@
               <!-- View toggle -->
               <div class="flex border border-gray-300 rounded-lg overflow-hidden">
                 <button @click="setView('grid')"
-                  :class="['px-2.5 py-1.5 transition-colors', viewMode === 'grid' ? 'bg-gray-900 text-white' : 'bg-white text-gray-500 hover:bg-gray-50']"
+                  :class="['px-2.5 py-1.5 transition-colors', viewMode === 'grid' ? 'bg-[rgba(2,48,128,1)] text-white' : 'bg-white text-gray-500 hover:bg-gray-50']"
                   :title="locale === 'ja' ? 'グリッド表示' : 'Grid view'">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/>
                   </svg>
                 </button>
                 <button @click="setView('list')"
-                  :class="['px-2.5 py-1.5 border-l border-gray-300 transition-colors', viewMode === 'list' ? 'bg-gray-900 text-white' : 'bg-white text-gray-500 hover:bg-gray-50']"
+                  :class="['px-2.5 py-1.5 border-l border-gray-300 transition-colors', viewMode === 'list' ? 'bg-[rgba(2,48,128,1)] text-white' : 'bg-white text-gray-500 hover:bg-gray-50']"
                   :title="locale === 'ja' ? 'リスト表示' : 'List view'">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />

@@ -83,6 +83,7 @@ class HomeController extends Controller
             'heroSubtitleEn'      => SiteSetting::get('hero_subtitle_en', 'Choose from a wide range of quality used cars.'),
             'heroBackgroundImage' => SiteSetting::get('hero_background_image') ?: null,
             'heroCornerImage'     => SiteSetting::get('hero_corner_image') ?: null,
+            'heroBrandLogo'       => SiteSetting::get('hero_brand_logo') ?: null,
         ]);
     }
 }

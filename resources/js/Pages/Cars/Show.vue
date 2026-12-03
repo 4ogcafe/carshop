@@ -100,7 +100,7 @@
             </div>
             <div v-if="$page.props.phone || $page.props.line_id" class="grid gap-2" :class="$page.props.phone && $page.props.line_id ? 'grid-cols-2' : 'grid-cols-1'">
               <a v-if="$page.props.phone" :href="`tel:${$page.props.phone}`"
-                class="flex flex-col items-center justify-center gap-1 bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl text-center transition-colors">
+                class="flex flex-col items-center justify-center gap-1 bg-[rgba(2,48,128,1)] hover:bg-[rgba(3,64,164,1)] text-white py-3 rounded-xl text-center transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
@@ -173,7 +173,7 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 X (Twitter)
               </a>
-              <a href="https://www.carsensor.net/shop/tochigi/329057001/#contents" target="_blank" rel="noopener noreferrer"
+              <a v-if="$page.props.carsensor_url" :href="$page.props.carsensor_url" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 bg-[#f26522] hover:bg-[#d95518] text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 17a2 2 0 11-4 0 2 2 0 014 0zM20 17a2 2 0 11-4 0 2 2 0 014 0zM3 13l2-5a2 2 0 011.86-1.26h10.28A2 2 0 0119 8l2 5m-18 0h18v4h-2m-14 0H3v-4z" />
@@ -213,7 +213,7 @@
           <!-- Quick contacts -->
           <div v-if="$page.props.phone || $page.props.line_id" class="grid gap-2" :class="$page.props.phone && $page.props.line_id ? 'grid-cols-2' : 'grid-cols-1'">
             <a v-if="$page.props.phone" :href="`tel:${$page.props.phone}`"
-              class="flex flex-col items-center justify-center gap-1 bg-gray-900 hover:bg-gray-800 text-white py-4 rounded-xl text-center transition-colors">
+              class="flex flex-col items-center justify-center gap-1 bg-[rgba(2,48,128,1)] hover:bg-[rgba(3,64,164,1)] text-white py-4 rounded-xl text-center transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
@@ -230,10 +230,10 @@
 
           <!-- Inquiry form -->
           <div class="border border-gray-200 rounded-xl overflow-hidden">
-            <div class="bg-gray-900 px-4 py-3 flex items-center justify-between cursor-pointer"
+            <div class="bg-[rgba(2,48,128,1)] px-4 py-3 flex items-center justify-between cursor-pointer"
               @click="formOpen = !formOpen">
               <h3 class="text-white text-sm font-bold">{{ locale === 'ja' ? 'お問い合わせフォーム' : 'Inquiry Form' }}</h3>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-400 transition-transform"
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-200 transition-transform"
                 :class="formOpen ? 'rotate-180' : ''"
                 fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />

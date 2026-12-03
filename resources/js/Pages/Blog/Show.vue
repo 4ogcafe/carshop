@@ -1,12 +1,12 @@
 <template>
   <AppLayout>
     <article>
-      <section class="bg-gray-950">
+      <section class="bg-[rgba(2,48,128,1)]">
         <div class="max-w-3xl mx-auto px-4 py-12 md:py-16">
-          <Link :href="`/${locale}/blog`" class="text-blue-400 text-xs font-black uppercase tracking-[0.2em]">
+          <Link :href="`/${locale}/blog`" class="text-blue-200 hover:text-white text-xs font-black uppercase tracking-[0.2em]">
             {{ locale === 'ja' ? '← ブログ' : '← Blog' }}
           </Link>
-          <div class="text-gray-400 text-sm font-bold mt-4">{{ post.published_at }}</div>
+          <div class="text-blue-100 text-sm font-bold mt-4">{{ post.published_at }}</div>
           <h1 class="text-3xl md:text-4xl font-black text-white tracking-tight mt-2">{{ post.title }}</h1>
         </div>
       </section>

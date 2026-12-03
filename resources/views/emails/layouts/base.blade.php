@@ -37,7 +37,7 @@
               @if(!empty($shop['phone']))
                 <div>TEL: <a href="tel:{{ $shop['phone'] }}" style="color:#1d4ed8;text-decoration:none;">{{ $shop['phone'] }}</a></div>
               @endif
-              <div>{{ ($lang ?? 'ja') === 'en' ? 'Hours: Mon–Sat 9:00–18:00 (Closed Sun & Holidays)' : '営業時間: 月〜土 9:00〜18:00（日・祝定休）' }}</div>
+              <div style="white-space:pre-line;">{{ !empty($shop['hours']) ? $shop['hours'] : (($lang ?? 'ja') === 'en' ? 'Hours: Mon–Sat 9:00–18:00 (Closed Sun & Holidays)' : '営業時間: 月〜土 9:00〜18:00（日・祝定休）') }}</div>
               <div style="margin-top:6px;">
                 <a href="{{ $shop['url'] }}" style="color:#1d4ed8;text-decoration:none;font-weight:600;">{{ $shop['url'] }}</a>
               </div>
