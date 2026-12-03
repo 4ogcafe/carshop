@@ -197,7 +197,10 @@ class CarListingResource extends Resource
                                     ->required()
                                     ->default('available')
                                     ->native(false)
-                                    ->live(),
+                                    ->live()
+                                    ->helperText(fn (Get $get): ?string => $get('status') === 'sold'
+                                        ? '⚠ 売約済みに設定すると、90日後にこの車両の詳細・写真・履歴PDFは自動的に完全削除されます。'
+                                        : null),
                                 Forms\Components\Toggle::make('published')
                                     ->label('サイトに公開する')
                                     ->helperText(fn (): string => auth()->user()?->isManager()
@@ -399,16 +402,37 @@ class CarListingResource extends Resource
                     ->label(fn ($record) => $record->status === 'sold' ? '在庫に戻す' : '売約済')
                     ->icon(fn ($record) => $record->status === 'sold' ? 'heroicon-o-arrow-uturn-left' : 'heroicon-o-x-circle')
                     ->color(fn ($record) => $record->status === 'sold' ? 'gray' : 'danger')
+                    ->requiresConfirmation(fn ($record) => $record->status !== 'sold')
+                    ->modalHeading('売約済みに変更しますか？')
+                    ->modalDescription('売約済みにすると、90日後にこの車両の詳細データ・写真・履歴PDFは自動的に完全削除されます。')
+                    ->modalSubmitActionLabel('売約済みにする')
                     ->action(function ($record) {
                         if ($record->status === 'sold') {
                             $record->update(['status' => 'available', 'sold_at' => null]);
+
+                            Notification::make()
+                                ->title('在庫ありに戻しました')
+                                ->body('90日後の自動削除は解除されました。')
+                                ->success()
+                                ->send();
+
                             return;
                         }
 
+                        $soldAt = $record->sold_at ?? now();
+                        $deleteDate = $soldAt->copy()->addDays(90)->format('Y年m月d日');
+
                         $record->update([
                             'status' => 'sold',
-                            'sold_at' => $record->sold_at ?? now(),
+                            'sold_at' => $soldAt,
                         ]);
+
+                        Notification::make()
+                            ->title('売約済みに設定しました')
+                            ->body("この車両の詳細・写真・PDFは90日後（{$deleteDate}）に自動的に完全削除されます。")
+                            ->warning()
+                            ->persistent()
+                            ->send();
                     }),
                 Tables\Actions\Action::make('toggle_publish')
                     ->label(fn ($record) => $record->published ? '非公開' : '公開')
@@ -447,6 +471,11 @@ class CarListingResource extends Resource
 
         if ($record->is_popular) {
             $chips[] = $chip('人気', 'bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-400/10 dark:text-rose-300 dark:ring-rose-400/30');
+        }
+
+        if ($record->status === 'sold' && $record->sold_at) {
+            $daysLeft = max(0, (int) now()->diffInDays($record->sold_at->copy()->addDays(90), false));
+            $chips[] = $chip("自動削除まで残り{$daysLeft}日", 'bg-red-50 text-red-700 ring-red-200 dark:bg-red-400/10 dark:text-red-300 dark:ring-red-400/30');
         }
 
         return '<span class="inline-flex flex-wrap gap-1.5">'.implode('', $chips).'</span>';

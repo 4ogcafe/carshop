@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Models\CarListing;
 use App\Support\StockAlertMatcher;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 class CarListingObserver
@@ -39,5 +40,31 @@ class CarListingObserver
     {
         Cache::forget('home:make_counts');
         Cache::forget('home:body_counts');
+
+        if (is_array($car->photos)) {
+            foreach ($car->photos as $photo) {
+                if (! is_string($photo) || $photo === '' || preg_match('#^(https?:)?//#i', $photo)) {
+                    continue;
+                }
+
+                $path = preg_replace('#^/?(?:media|storage)/#', '', ltrim($photo, '/'));
+                if ($path !== '' && Storage::disk('public')->exists($path)) {
+                    $stillReferenced = CarListing::query()
+                        ->where('id', '!=', $car->id)
+                        ->where('photos', 'like', '%'.$path.'%')
+                        ->exists();
+
+                    if (! $stillReferenced) {
+                        Storage::disk('public')->delete($path);
+                    }
+                }
+            }
+        }
+
+        if (is_string($car->vehicle_history_pdf) && $car->vehicle_history_pdf !== '') {
+            if (Storage::disk('local')->exists($car->vehicle_history_pdf)) {
+                Storage::disk('local')->delete($car->vehicle_history_pdf);
+            }
+        }
     }
 }
