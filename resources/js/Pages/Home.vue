@@ -108,12 +108,12 @@
                   :href="`/${locale}/cars/${car.id}`"
                   class="group bg-white rounded-xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col border border-white/80"
                 >
-                  <div class="relative h-44 sm:h-56 lg:h-48 xl:h-56 2xl:h-60 w-full overflow-hidden bg-gray-100">
+                  <div class="relative h-56 sm:h-64 lg:h-60 xl:h-72 2xl:h-80 w-full overflow-hidden bg-gray-100">
                     <img
                       v-if="car.photos && car.photos.length"
                       :src="mediaUrl(car.photos[0])"
                       :alt="`${makeLabel(car.make, locale)} ${car.model}`"
-                      class="w-full h-full object-cover object-center scale-[1.15] group-hover:scale-[1.20] transition-transform duration-300"
+                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     />
                     <div
                       v-else
