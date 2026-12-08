@@ -197,7 +197,7 @@ class SiteSettingsPage extends Page implements HasForms
                     Textarea::make('business_hours')
                         ->label('営業時間')
                         ->rows(3)
-                        ->placeholder("月〜土 10:00〜19:00\n日・祝 10:00〜18:00"),
+                        ->placeholder("月〜土 10:00〜19:00"),
                 ]),
 
                 Section::make('トップページ設定')->schema([
